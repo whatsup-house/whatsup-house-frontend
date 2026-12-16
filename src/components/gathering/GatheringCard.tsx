@@ -29,9 +29,9 @@ export default function GatheringCard({ gathering, session }: GatheringCardProps
   return (
     <Link
       href={`/gatherings/${id}?session=${session.id}`}
-      className="block rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+      className="block h-full rounded-card focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
     >
-      <div className="rounded-card bg-card shadow-sm overflow-hidden transition-transform duration-150 ease-out active:scale-[0.98]">
+      <div className="flex h-full flex-col rounded-card bg-card shadow-sm overflow-hidden transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] lg:hover:shadow-md">
         {/* 썸네일 */}
         <div className="relative w-full aspect-video bg-tag-bg">
           {thumbnailUrl ? (
@@ -40,7 +40,7 @@ export default function GatheringCard({ gathering, session }: GatheringCardProps
               alt={title}
               className="object-cover"
               style={thumbnailPosition ? { objectPosition: thumbnailPosition } : undefined}
-              sizes="(max-width: 390px) 100vw, 390px"
+              sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 100vw"
             />
           ) : (
             <div className="w-full h-full bg-tag-bg" />
@@ -54,7 +54,7 @@ export default function GatheringCard({ gathering, session }: GatheringCardProps
         </div>
 
         {/* 내용 */}
-        <div className="p-4">
+        <div className="flex flex-1 flex-col p-4">
           <h3 className="font-semibold text-foreground text-base leading-snug mb-2 line-clamp-2">
             {title}
           </h3>
@@ -85,7 +85,7 @@ export default function GatheringCard({ gathering, session }: GatheringCardProps
             </div>
           </div>
 
-          <div className="flex items-center justify-between">
+          <div className="mt-auto flex items-center justify-between">
             <span className="font-bold text-foreground">{t('price', { price: price.toLocaleString(locale) })}</span>
             <span className="text-xs text-tag-text">{t('capacity', { count: maxAttendees })}</span>
           </div>
