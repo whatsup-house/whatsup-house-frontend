@@ -4,6 +4,7 @@ import { getTranslations } from 'next-intl/server'
 import { makeQueryClient } from '@/lib/utils/queryClient'
 import { prefetchHomeQueries } from '@/lib/hooks/useHome'
 import HeroCarousel from '@/components/home/HeroCarousel'
+import HomeCalendarSection from '@/components/home/HomeCalendarSection'
 import CuratedSection from '@/components/home/CuratedSection'
 import ReviewsSection from '@/components/home/ReviewsSection'
 import DiningStatusSummary from '@/components/home/DiningStatusSummary'
@@ -35,6 +36,7 @@ export default async function HomePage() {
       <div className="min-h-screen bg-background pb-6">
         <DiningStatusSummary />
         <HeroCarousel />
+        <HomeCalendarSection />
         <CuratedSection />
         <ReviewsSection />
       </div>

@@ -479,6 +479,21 @@
     "reviews": {
       "title": "参加者评价",
       "viewAll": "查看全部 ›"
+    },
+    "calendarSection": {
+      "title": "本月聚会日程",
+      "subtitle": "选择带有绿点的日期，即可提前查看即将举行的聚会",
+      "viewAll": "查看全部日程",
+      "legendOpen": "招募中",
+      "legendClosed": "已截止/已结束",
+      "todayButton": "今天",
+      "selectedDateTitle": "{date} 日程",
+      "sessionCount": "{count}场",
+      "sessionTabsLabel": "所选日期聚会列表",
+      "viewDetail": "查看详情",
+      "emptyTitle": "所选日期暂无聚会",
+      "emptyDescription": "点击带有绿点标记的日期查看聚会日程",
+      "browseGatherings": "浏览全部聚会"
     }
   },
   "pagination": {

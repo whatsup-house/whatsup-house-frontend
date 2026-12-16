@@ -479,6 +479,21 @@
     "reviews": {
       "title": "参加者のレビュー",
       "viewAll": "すべて見る ›"
+    },
+    "calendarSection": {
+      "title": "今月のギャザリング日程",
+      "subtitle": "緑の点がある日付を選ぶと、予定されているギャザリングを確認できます",
+      "viewAll": "すべてのスケジュールを見る",
+      "legendOpen": "募集中",
+      "legendClosed": "締切/終了",
+      "todayButton": "今日",
+      "selectedDateTitle": "{date}の日程",
+      "sessionCount": "{count}件",
+      "sessionTabsLabel": "選択日のギャザリング一覧",
+      "viewDetail": "詳しく見る",
+      "emptyTitle": "選択した日にはギャザリングがありません",
+      "emptyDescription": "緑の点が付いている日付を押してスケジュールを確認してみてください",
+      "browseGatherings": "ギャザリング一覧を見る"
     }
   },
   "pagination": {

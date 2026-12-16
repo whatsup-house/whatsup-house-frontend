@@ -479,6 +479,21 @@
     "reviews": {
       "title": "Reviews from guests",
       "viewAll": "View all ›"
+    },
+    "calendarSection": {
+      "title": "This month's gathering schedule",
+      "subtitle": "Select a date with a green dot to preview upcoming gatherings",
+      "viewAll": "View all schedules",
+      "legendOpen": "Open",
+      "legendClosed": "Closed/Past",
+      "todayButton": "Today",
+      "selectedDateTitle": "Schedule for {date}",
+      "sessionCount": "{count, plural, one {# session} other {# sessions}}",
+      "sessionTabsLabel": "Gatherings on selected date",
+      "viewDetail": "View details",
+      "emptyTitle": "No gatherings on the selected date",
+      "emptyDescription": "Select a date marked with a green dot to check scheduled gatherings",
+      "browseGatherings": "Browse all gatherings"
     }
   },
   "pagination": {
