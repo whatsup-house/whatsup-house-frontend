@@ -6,14 +6,9 @@ import { useTranslations } from 'next-intl'
 import { useDialogStore } from '@/lib/store/dialogStore'
 import Button from './Button'
 
-interface DialogHostProps {
-  /** AppShell 프레임 안에 마운트될 때 true — ToastHost 와 같은 기준으로 가운데 정렬한다. */
-  inFrame?: boolean
-}
-
-// 와썹이 알림창 호스트 (KAN-441). showAlert·showConfirm 이 큐에 넣은 창을 하나씩 띄운다.
-// 카드 모양은 ToastHost welcome 변형과 같다. Esc = 취소, Tab 은 창 안에서 돈다, 닫히면 원래 포커스로 돌아간다.
-export default function DialogHost({ inFrame = false }: DialogHostProps) {
+// 와썹이 알림창 호스트 (KAN-441). showAlert, showConfirm이 큐에 넣은 창을 하나씩 띄운다.
+// 카드 모양은 ToastHost welcome 변형과 같다. Esc = 취소, Tab은 창 안에서 돈다, 닫히면 원래 포커스로 돌아간다.
+export default function DialogHost() {
   const t = useTranslations('common')
   const current = useDialogStore((s) => s.queue[0])
   const close = useDialogStore((s) => s.close)
@@ -68,10 +63,9 @@ export default function DialogHost({ inFrame = false }: DialogHostProps) {
     ? [current.title, ...current.message.split('\n')]
     : current.message.split('\n')
   const body = bodyLines.filter(Boolean)
-  const position = inFrame ? 'fixed lg:absolute' : 'fixed'
 
   return (
-    <div className={`${position} inset-0 z-[110] flex items-center justify-center bg-foreground/30 px-6`}>
+    <div className="fixed inset-0 z-[110] flex items-center justify-center bg-foreground/30 px-6">
       <div
         ref={dialogRef}
         role="alertdialog"

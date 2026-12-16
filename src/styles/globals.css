@@ -54,52 +54,9 @@ h1, h2, h3 {
   font-family: var(--font-press-start), monospace;
 }
 
-/* 앱 레이아웃: 모바일 100% 너비, 데스크탑(md↑)에서 430px 중앙 프레임 */
+/* 하위 호환용 레이아웃 유틸리티 - 전체 너비 문서 흐름 */
 .mobile-layout {
   width: 100%;
-  margin: 0 auto;
-}
-
-@media (min-width: 768px) {
-  .mobile-layout {
-    max-width: 430px;
-    box-shadow: 0 0 0 1px var(--color-tag-bg), 0 12px 40px rgba(0, 0, 0, 0.08);
-  }
-}
-
-/* lg↑ AppShell 프레임 안에서는 페이지의 min-h-screen(100vh)을 내부 스크롤 영역(main) 높이로 바꾼다. (KAN-384)
-   main 은 고정 높이 flex 컨테이너의 flex-1 이라 % 가 해석된다. /welcome 본문은 lg 에서 숨김이라 영향 없다. */
-@media (min-width: 1024px) {
-  .mobile-layout .min-h-screen {
-    min-height: 100%;
-  }
-}
-
-/* 심사용 운영자 화면 미리보기(KAN-417·423): lg↑에서 열리면 오른쪽 패널 폭만큼 앱 프레임만 왼쪽으로 비켜 준다.
-   셸·브랜드 패널은 레이아웃을 그대로 두고, 프레임은 position:relative 의 left 로만 옮긴다(형제 배치·fixed 자식 기준에 영향 없음).
-   이동량 = min(0, 패널 왼쪽 끝 - 프레임 오른쪽 끝). 프레임 오른쪽 끝은 1120px 가운데 셸의 오른쪽 끝(min(100vw, 50vw + 560px)).
-   폭은 AdminDepositPreview 의 SIDE_PANEL_WIDTH 와 같다. 1270px 미만에선 프레임이 브랜드 문구를 덮게 되므로 그동안만 브랜드 패널을 흐리게 감춘다. */
-@media (min-width: 1024px) {
-  .app-shell > .mobile-layout {
-    left: 0;
-    transition: left 0.4s cubic-bezier(0.23, 1, 0.32, 1);
-  }
-  html[data-admin-preview] .app-shell > .mobile-layout {
-    left: min(0px, calc(100vw - 420px - min(100vw, 50vw + 560px)));
-  }
-  .app-shell > aside {
-    transition: opacity 0.3s ease;
-  }
-}
-@media (min-width: 1024px) and (max-width: 1269px) {
-  html[data-admin-preview] .app-shell > aside {
-    opacity: 0;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .app-shell > .mobile-layout {
-    transition: none;
-  }
 }
 
 /* 바텀시트 슬라이드업 애니메이션 */
