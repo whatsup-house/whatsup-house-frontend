@@ -18,14 +18,14 @@ export default function ChatMemberDrawer({ members, myUserId, renderMemberAction
   const tCommon = useTranslations('common')
 
   return (
-    <div className="fixed lg:absolute inset-0 z-50" onClick={onClose}>
+    <div className="fixed inset-0 z-50" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40" />
-      <div className="relative mx-auto flex h-full w-full justify-end md:max-w-[430px]">
+      <div className="relative flex h-full w-full justify-end">
         <aside
           role="dialog"
           aria-modal="true"
           aria-label={t('room.members')}
-          className="flex h-full w-[78%] max-w-[320px] flex-col bg-card"
+          className="flex h-full w-[min(80%,320px)] flex-col bg-card shadow-xl"
           onClick={(e) => e.stopPropagation()}
         >
           <div className="flex h-14 shrink-0 items-center justify-between border-b border-tag-bg pl-4 pr-2">

@@ -314,14 +314,14 @@ function PolicyModal({ policyId, onClose, onAgree }: PolicyModalProps) {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 px-4 pb-4 sm:items-center sm:pb-0 lg:absolute"
+      className="fixed inset-0 z-50 flex items-end justify-center bg-foreground/30 px-4 pb-4 sm:items-center sm:pb-0"
       onClick={onClose}
     >
       <section
         role="dialog"
         aria-modal="true"
         aria-labelledby="policy-modal-title"
-        className="animate-field-reveal flex max-h-[82vh] w-full max-w-[390px] flex-col overflow-hidden rounded-card bg-background shadow-lg"
+        className="animate-field-reveal flex max-h-[82vh] w-full max-w-[390px] sm:max-w-[480px] flex-col overflow-hidden rounded-card bg-background shadow-lg"
         onClick={(event) => event.stopPropagation()}
       >
         <header className="flex items-center justify-between border-b border-tag-bg px-5 py-4">

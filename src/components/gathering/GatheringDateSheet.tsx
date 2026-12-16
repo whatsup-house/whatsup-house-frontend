@@ -106,17 +106,17 @@ export default function GatheringDateSheet({ sessions, currentSessionId, onSelec
   const chipSessions = chipDate ? applicableOn(chipDate) : []
 
   return (
-    <div className="fixed lg:absolute inset-0 z-50 flex items-end justify-center" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40" />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={tDetail('viewOtherDate')}
-        className="relative w-full md:max-w-[430px] max-h-[85vh] overflow-y-auto rounded-t-2xl bg-card pb-[max(env(safe-area-inset-bottom),16px)] animate-slide-up"
+        className="relative w-full md:max-w-[460px] max-h-[85vh] overflow-y-auto rounded-t-2xl md:rounded-card bg-card pb-[max(env(safe-area-inset-bottom),16px)] shadow-xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-center pt-3 pb-1">
+        <div className="flex justify-center pt-3 pb-1 md:hidden">
           <div className="h-1 w-10 rounded-full bg-tag-bg" />
         </div>
 
