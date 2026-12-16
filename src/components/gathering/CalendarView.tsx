@@ -50,14 +50,24 @@ export default function CalendarView({
   }
 
   return (
-    <div className="bg-card rounded-card p-4 mx-4">
+    <div className="bg-card rounded-card p-4 mx-4 lg:mx-0 lg:p-6 lg:border lg:border-tag-bg/60 lg:shadow-sm">
       {/* 월 헤더 */}
       <div className="flex items-center justify-between mb-4">
-        <button onClick={handlePrev} className="p-1 min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={t('previousMonth')}>
+        <button
+          type="button"
+          onClick={handlePrev}
+          className="p-1 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full cursor-pointer transition-colors hover:bg-tag-bg/60"
+          aria-label={t('previousMonth')}
+        >
           <ChevronLeft size={20} className="text-tag-text" />
         </button>
-        <span className="font-semibold text-foreground">{t('monthTitle', { year, month })}</span>
-        <button onClick={handleNext} className="p-1 min-w-[44px] min-h-[44px] flex items-center justify-center" aria-label={t('nextMonth')}>
+        <span className="font-semibold text-foreground lg:text-lg">{t('monthTitle', { year, month })}</span>
+        <button
+          type="button"
+          onClick={handleNext}
+          className="p-1 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-full cursor-pointer transition-colors hover:bg-tag-bg/60"
+          aria-label={t('nextMonth')}
+        >
           <ChevronRight size={20} className="text-tag-text" />
         </button>
       </div>
@@ -88,12 +98,13 @@ export default function CalendarView({
           return (
             <button
               key={dateStr}
+              type="button"
               onClick={() => onSelectDate(dateStr)}
-              className="flex flex-col items-center py-1 gap-0.5 min-h-[44px] justify-center"
+              className="flex flex-col items-center py-1 gap-0.5 min-h-[44px] justify-center cursor-pointer"
             >
               <span
                 className={`w-8 h-8 flex items-center justify-center rounded-full text-sm transition-colors
-                  ${isSelected ? 'bg-primary text-white font-semibold' : ''}
+                  ${isSelected ? 'bg-primary text-white font-semibold' : 'hover:bg-tag-bg/70'}
                   ${!isSelected && isToday ? 'text-primary font-semibold' : ''}
                   ${!isSelected && !isToday && isSunday ? 'text-primary' : ''}
                   ${!isSelected && !isToday && !isSunday ? 'text-foreground' : ''}

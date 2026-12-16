@@ -20,8 +20,8 @@ export default function GatheringList({ date, gatherings, isLoading, isError, on
   const d = dayjs(date)
 
   return (
-    <div className="px-4">
-      <h2 className="text-base font-semibold text-foreground mb-3">
+    <div className="px-4 lg:px-0">
+      <h2 className="text-base lg:text-lg font-semibold text-foreground mb-3 lg:mb-4">
         {t('dateTitle', { month: d.month() + 1, day: d.date() })}
       </h2>
 
@@ -45,7 +45,7 @@ export default function GatheringList({ date, gatherings, isLoading, isError, on
       )}
 
       {!isLoading && !isError && gatherings && gatherings.length > 0 && (
-        <div className="flex flex-col gap-4">
+        <div className="flex flex-col gap-4 md:grid md:grid-cols-2 md:gap-4 lg:flex lg:flex-col xl:grid xl:grid-cols-2 xl:gap-5">
           {gatherings.map(({ gathering, session }) => (
             <GatheringCard key={session.id} gathering={gathering} session={session} />
           ))}

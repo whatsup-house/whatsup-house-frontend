@@ -57,7 +57,7 @@ function CompactDropdown<T extends string>({ value, options, onChange, ariaLabel
       <button
         type="button"
         onClick={() => setOpen((next) => !next)}
-        className="flex h-8 items-center gap-1.5 rounded-full border border-tag-bg/70 bg-card px-2.5 text-xs font-semibold text-tag-text shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary"
+        className="flex h-8 lg:h-9 items-center gap-1.5 rounded-full border border-tag-bg/70 bg-card px-2.5 lg:px-3.5 text-xs font-semibold text-tag-text shadow-sm cursor-pointer transition-colors hover:border-primary hover:text-primary focus:outline-none focus:ring-2 focus:ring-primary"
         aria-label={ariaLabel}
         aria-haspopup="listbox"
         aria-expanded={open}
@@ -81,7 +81,7 @@ function CompactDropdown<T extends string>({ value, options, onChange, ariaLabel
                       onChange(option.value)
                       setOpen(false)
                     }}
-                    className={`flex min-h-9 w-full items-center justify-between gap-2 px-3 text-left text-xs font-medium transition-colors ${selected ? 'bg-primary-light text-primary' : 'text-foreground'
+                    className={`flex min-h-9 w-full items-center justify-between gap-2 px-3 text-left text-xs font-medium cursor-pointer transition-colors ${selected ? 'bg-primary-light text-primary' : 'text-foreground hover:bg-tag-bg/50'
                       } ${index > 0 ? 'border-t border-tag-bg/40' : ''}`}
                   >
                     <span className="truncate">{option.label}</span>
@@ -94,6 +94,45 @@ function CompactDropdown<T extends string>({ value, options, onChange, ariaLabel
         </div>
       )}
     </div>
+  )
+}
+
+interface TagFilterChipsProps {
+  selectedTags: string[]
+  onToggleTag: (tag: string) => void
+  variant: 'popover' | 'inline'
+}
+
+function TagFilterChips({ selectedTags, onToggleTag, variant }: TagFilterChipsProps) {
+  const isInline = variant === 'inline'
+
+  return (
+    <>
+      {TAG_FILTERS.map((tag) => {
+        const selected = selectedTags.includes(tag)
+        const sizeClass = isInline ? 'h-9 px-3.5 border' : 'h-8 px-2.5'
+        const stateClass = selected
+          ? isInline
+            ? 'border-primary bg-primary text-white'
+            : 'bg-primary text-white'
+          : isInline
+            ? 'bg-card border-tag-bg text-tag-text hover:border-primary hover:text-primary'
+            : 'bg-tag-bg text-tag-text hover:bg-primary-light hover:text-primary'
+
+        return (
+          <button
+            key={tag}
+            type="button"
+            onClick={() => onToggleTag(tag)}
+            className={`flex items-center gap-1 rounded-full text-xs font-semibold cursor-pointer transition-colors ${sizeClass} ${stateClass}`}
+            aria-pressed={selected}
+          >
+            {selected && <Check size={12} />}
+            #{tag}
+          </button>
+        )
+      })}
+    </>
   )
 }
 
@@ -128,7 +167,7 @@ function TagFilterButton({ selectedTags, onToggleTag, onClear }: TagFilterButton
       <button
         type="button"
         onClick={() => setOpen((next) => !next)}
-        className={`relative flex h-8 min-w-8 items-center justify-center rounded-full border px-2 shadow-sm transition-colors focus:outline-none focus:ring-2 focus:ring-primary ${
+        className={`relative flex h-8 min-w-8 items-center justify-center rounded-full border px-2 shadow-sm cursor-pointer transition-colors focus:outline-none focus:ring-2 focus:ring-primary ${
           open ? 'z-40' : ''
         } ${
           selectedTags.length > 0
@@ -170,25 +209,11 @@ function TagFilterButton({ selectedTags, onToggleTag, onClear }: TagFilterButton
                 )}
               </div>
               <div className="flex flex-wrap gap-1.5">
-                {TAG_FILTERS.map((tag) => {
-                  const selected = selectedTags.includes(tag)
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => onToggleTag(tag)}
-                      className={`flex h-8 items-center gap-1 rounded-full px-2.5 text-xs font-semibold transition-colors ${
-                        selected
-                          ? 'bg-primary text-white'
-                          : 'bg-tag-bg text-tag-text hover:bg-primary-light hover:text-primary'
-                      }`}
-                      aria-pressed={selected}
-                    >
-                      {selected && <Check size={12} />}
-                      #{tag}
-                    </button>
-                  )
-                })}
+                <TagFilterChips
+                  selectedTags={selectedTags}
+                  onToggleTag={onToggleTag}
+                  variant="popover"
+                />
               </div>
             </div>
           </div>
@@ -224,33 +249,55 @@ export default function GatheringTypeCardView() {
   }
 
   return (
-    <div className="px-4">
-      <div className="mb-3">
-        <div className="mb-2 flex items-center gap-2">
-          <div className="w-1 h-[18px] rounded-full bg-primary" />
-          <h2 className="text-[20px] font-bold leading-snug text-foreground">{t('title')}</h2>
+    <div className="px-4 lg:px-0">
+      <div className="mb-3 lg:mb-0">
+        <div className="mb-2 lg:mb-3 flex items-center gap-2">
+          <div className="w-1 h-[18px] lg:h-6 rounded-full bg-primary" />
+          <h2 className="text-[20px] lg:text-2xl font-bold leading-snug text-foreground">{t('title')}</h2>
         </div>
-        <div className="mb-2 h-px bg-tag-bg" />
+        <div className="mb-2 lg:mb-4 h-px bg-tag-bg" />
 
         {/* 필터 / 정렬 */}
-        <div className="flex justify-end gap-1.5">
-          <CompactDropdown
-            value={filter}
-            options={filterOptions}
-            onChange={setFilter}
-            ariaLabel={t('filterLabel')}
-          />
-          <CompactDropdown
-            value={sort}
-            options={sortOptions}
-            onChange={setSort}
-            ariaLabel={t('sortLabel')}
-          />
-          <TagFilterButton
-            selectedTags={selectedTags}
-            onToggleTag={handleToggleTag}
-            onClear={() => setSelectedTags([])}
-          />
+        <div className="flex justify-end gap-1.5 lg:flex-wrap lg:items-center lg:justify-between lg:gap-4 lg:mb-5">
+          {/* 데스크탑 인라인 태그 필터 칩 바 */}
+          <div className="hidden lg:flex lg:flex-1 lg:min-w-0 lg:flex-wrap lg:items-center lg:gap-2" role="group" aria-label="태그 필터">
+            <TagFilterChips
+              selectedTags={selectedTags}
+              onToggleTag={handleToggleTag}
+              variant="inline"
+            />
+            {selectedTags.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setSelectedTags([])}
+                className="flex h-9 items-center rounded-full px-3 text-xs font-medium text-tag-text cursor-pointer transition-colors hover:bg-tag-bg"
+              >
+                초기화
+              </button>
+            )}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5 lg:gap-2">
+            <CompactDropdown
+              value={filter}
+              options={filterOptions}
+              onChange={setFilter}
+              ariaLabel={t('filterLabel')}
+            />
+            <CompactDropdown
+              value={sort}
+              options={sortOptions}
+              onChange={setSort}
+              ariaLabel={t('sortLabel')}
+            />
+            <div className="lg:hidden">
+              <TagFilterButton
+                selectedTags={selectedTags}
+                onToggleTag={handleToggleTag}
+                onClear={() => setSelectedTags([])}
+              />
+            </div>
+          </div>
         </div>
       </div>
 
@@ -269,13 +316,13 @@ export default function GatheringTypeCardView() {
       )}
 
       {!isLoading && !isError && cards.length > 0 && (
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4 lg:grid-cols-4 lg:gap-6">
           {cards.map((card) => (
             <button
               key={card.id}
               type="button"
               onClick={() => router.push(`/gatherings/${card.id}`)}
-              className="flex flex-col rounded-card bg-card shadow-sm overflow-hidden text-left transition-transform duration-150 ease-out active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+              className="flex flex-col rounded-card bg-card shadow-sm overflow-hidden text-left cursor-pointer transition-[transform,box-shadow] duration-150 ease-out active:scale-[0.98] lg:hover:shadow-md lg:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
             >
               <div className="relative w-full aspect-square bg-tag-bg">
                 {card.thumbnailUrl ? (
@@ -284,7 +331,7 @@ export default function GatheringTypeCardView() {
                     alt={card.title}
                     className="object-cover"
                     style={card.gatheringType === 'RANDOM_TABLE' ? { objectPosition: 'center 32%' } : undefined}
-                    sizes="(max-width: 390px) 50vw, 195px"
+                    sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
                   />
                 ) : (
                   <div className="h-full w-full bg-tag-bg" />
@@ -295,14 +342,14 @@ export default function GatheringTypeCardView() {
                 </div>
               </div>
 
-              <div className="flex flex-col gap-1 p-3">
-                <h3 className="text-sm font-semibold leading-snug text-foreground line-clamp-1">
+              <div className="flex w-full flex-1 flex-col gap-1 lg:gap-1.5 p-3 lg:p-4">
+                <h3 className="text-sm lg:text-base font-semibold leading-snug text-foreground line-clamp-1">
                   {card.title}
                 </h3>
                 {(card.tags?.length ?? 0) > 0 ? (
                   <div className="flex flex-wrap gap-1 -mt-0.5">
                     {card.tags?.map((tag) => (
-                      <span key={tag} className="rounded-full bg-tag-bg px-1.5 py-0.5 text-[11px] text-tag-text">
+                      <span key={tag} className="rounded-full bg-tag-bg px-1.5 py-0.5 lg:px-2 text-[11px] lg:text-xs text-tag-text">
                         #{tag}
                       </span>
                     ))}
@@ -319,7 +366,7 @@ export default function GatheringTypeCardView() {
                     {t('noOpen')}
                   </p>
                 )}
-                <p className="text-[11px] text-tag-text/70">
+                <p className="lg:mt-auto pt-0.5 text-[11px] lg:text-xs text-tag-text/70">
                   {t('scheduleCount', { count: card.totalCount })}
                 </p>
               </div>

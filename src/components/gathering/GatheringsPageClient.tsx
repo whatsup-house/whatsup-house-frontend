@@ -43,36 +43,38 @@ function GatheringsContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background pb-6">
-      <div className="pt-4">
-        <ViewToggle view={view} onChange={handleViewChange} />
-      </div>
+    <div className="min-h-screen bg-background">
+      <div className="pb-6 lg:max-w-[1280px] lg:mx-auto lg:px-8 lg:py-8">
+        <div className="pt-4 lg:pt-0">
+          <ViewToggle view={view} onChange={handleViewChange} />
+        </div>
 
-      {view === 'calendar' ? (
-        <>
-          <div className="pt-4 mb-5">
-            <CalendarView
-              year={currentYear}
-              month={currentMonth}
-              selectedDate={selectedDate}
-              dots={calendarDots}
-              onSelectDate={setSelectedDate}
-              onChangeMonth={handleChangeMonth}
+        {view === 'calendar' ? (
+          <div className="lg:mt-6 lg:grid lg:grid-cols-[400px_minmax(0,1fr)] lg:gap-8 lg:items-start">
+            <div className="pt-4 mb-5 lg:pt-0 lg:mb-0 lg:sticky lg:top-24">
+              <CalendarView
+                year={currentYear}
+                month={currentMonth}
+                selectedDate={selectedDate}
+                dots={calendarDots}
+                onSelectDate={setSelectedDate}
+                onChangeMonth={handleChangeMonth}
+              />
+            </div>
+            <GatheringList
+              date={selectedDate}
+              gatherings={gatherings}
+              isLoading={isLoading}
+              isError={isError}
+              onRetry={refetch}
             />
           </div>
-          <GatheringList
-            date={selectedDate}
-            gatherings={gatherings}
-            isLoading={isLoading}
-            isError={isError}
-            onRetry={refetch}
-          />
-        </>
-      ) : (
-        <div className="pt-4">
-          <GatheringTypeCardView />
-        </div>
-      )}
+        ) : (
+          <div className="pt-4 lg:pt-0 lg:mt-6">
+            <GatheringTypeCardView />
+          </div>
+        )}
+      </div>
     </div>
   )
 }
