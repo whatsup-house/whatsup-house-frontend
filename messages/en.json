@@ -465,7 +465,10 @@
       "previous": "Previous",
       "next": "Next",
       "pause": "Pause",
-      "play": "Play"
+      "play": "Play",
+      "viewDetail": "View details",
+      "viewAllSchedule": "View full schedule",
+      "goToSlide": "Go to slide {number}"
     },
     "curated": {
       "title": "Most viewed gatherings this week",

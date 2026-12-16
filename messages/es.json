@@ -465,7 +465,10 @@
       "previous": "Anterior",
       "next": "Siguiente",
       "pause": "Pausar",
-      "play": "Reproducir"
+      "play": "Reproducir",
+      "viewDetail": "Ver detalles",
+      "viewAllSchedule": "Ver toda la agenda",
+      "goToSlide": "Ir a la diapositiva {number}"
     },
     "curated": {
       "title": "Encuentros seleccionados",
