@@ -29,7 +29,7 @@ export default function ChatDialog({
   const canConfirm = !isPending && (!input || value.trim().length > 0)
 
   return (
-    <div className="fixed lg:absolute inset-0 z-50 flex items-center justify-center bg-foreground/30 px-6" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/30 px-6" onClick={onClose}>
       <div
         role="dialog"
         aria-modal="true"

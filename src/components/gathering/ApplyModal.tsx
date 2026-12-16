@@ -46,7 +46,7 @@ export default function ApplyModal({
   const formattedTime = formatTime(session.startTime)
 
   return (
-    <div className="fixed lg:absolute inset-0 z-50 flex items-end justify-center">
+    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6">
       {/* 오버레이 */}
       <div
         className="absolute inset-0 bg-black/50 transition-opacity"
@@ -54,9 +54,9 @@ export default function ApplyModal({
       />
 
       {/* 바텀시트 */}
-      <div className="relative w-full md:max-w-[430px] bg-card rounded-t-[24px] px-5 pt-6 pb-8 animate-slide-up">
+      <div className="relative w-full md:max-w-[460px] bg-card rounded-t-[24px] md:rounded-card px-5 pt-6 pb-8 shadow-xl animate-slide-up">
         {/* 핸들바 */}
-        <div className="flex justify-center mb-4">
+        <div className="flex justify-center mb-4 md:hidden">
           <div className="w-10 h-1 rounded-full bg-tag-bg" />
         </div>
 

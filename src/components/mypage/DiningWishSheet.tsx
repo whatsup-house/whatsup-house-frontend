@@ -102,17 +102,17 @@ export default function DiningWishSheet({ applicationId, gatheringId, initialSes
   const isError = gatheringQuery.isError || regionsQuery.isError
 
   return (
-    <div className="fixed lg:absolute inset-0 z-50 flex items-end justify-center" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40" />
       <div
         ref={dialogRef}
         role="dialog"
         aria-modal="true"
         aria-label={t('wishes.button')}
-        className="relative flex w-full md:max-w-[430px] max-h-[85vh] flex-col rounded-t-2xl bg-card animate-slide-up"
+        className="relative flex w-full md:max-w-[460px] max-h-[85vh] flex-col rounded-t-2xl md:rounded-card bg-card shadow-xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-center pt-3 pb-1">
+        <div className="flex justify-center pt-3 pb-1 md:hidden">
           <div className="h-1 w-10 rounded-full bg-tag-bg" />
         </div>
         <button
@@ -124,7 +124,7 @@ export default function DiningWishSheet({ applicationId, gatheringId, initialSes
         >
           <X size={18} />
         </button>
-        <h2 className="px-5 pt-2 pb-4 text-base font-bold text-foreground">{t('wishes.button')}</h2>
+        <h2 className="px-5 pt-2 md:pt-4 pb-4 text-base font-bold text-foreground">{t('wishes.button')}</h2>
 
         <div className="flex-1 overflow-y-auto px-5">
           {isLoading ? (

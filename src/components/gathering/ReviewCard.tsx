@@ -47,8 +47,8 @@ function DeleteConfirmDialog({
 }) {
   const t = useTranslations('review.card')
   return (
-    <div className="fixed lg:absolute inset-0 z-50 flex items-end justify-center bg-black/40 px-4 pb-6">
-      <div className="w-full max-w-sm bg-card rounded-2xl overflow-hidden shadow-xl">
+    <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/40 px-4 pb-6 md:items-center md:pb-0">
+      <div className="w-full max-w-sm md:max-w-[400px] bg-card rounded-2xl overflow-hidden shadow-xl">
         <div className="px-5 pt-6 pb-5 text-center">
           <p className="text-sm font-bold text-foreground mb-1.5">{t('deleteTitle')}</p>
           <p className="text-xs text-tag-text leading-relaxed">

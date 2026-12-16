@@ -529,7 +529,7 @@ export default function ChatRoom({ roomId, listHref = '/chat', memberActions, dr
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed lg:absolute inset-0 z-50 flex items-center justify-center bg-black/90"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
           onClick={() => setViewerUrl(null)}
         >
           {/* eslint-disable-next-line @next/next/no-img-element -- 서명 URL·로컬 blob 원본 보기 */}
@@ -537,7 +537,7 @@ export default function ChatRoom({ roomId, listHref = '/chat', memberActions, dr
           <button
             type="button"
             onClick={() => setViewerUrl(null)}
-            className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center text-white transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+            className="absolute right-3 top-3 lg:right-6 lg:top-5 flex h-10 w-10 items-center justify-center text-white transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
             aria-label={tCommon('close')}
           >
             <X size={24} />

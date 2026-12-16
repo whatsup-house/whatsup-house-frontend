@@ -15,15 +15,15 @@ interface ChatActionSheetProps {
 
 export default function ChatActionSheet({ actions, reactionEmojis, onSelectReaction, onClose }: ChatActionSheetProps) {
   return (
-    <div className="fixed lg:absolute inset-0 z-50 flex items-end justify-center" onClick={onClose}>
+    <div className="fixed inset-0 z-50 flex items-end justify-center md:items-center md:p-6" onClick={onClose}>
       <div className="absolute inset-0 bg-black/40" />
       <div
         role="dialog"
         aria-modal="true"
-        className="relative w-full md:max-w-[430px] rounded-t-2xl bg-card pb-[max(env(safe-area-inset-bottom),12px)] animate-slide-up"
+        className="relative w-full md:max-w-[460px] rounded-t-2xl md:rounded-card bg-card md:pt-2 pb-[max(env(safe-area-inset-bottom),12px)] shadow-xl animate-slide-up"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex justify-center pt-3 pb-1">
+        <div className="flex justify-center pt-3 pb-1 md:hidden">
           <div className="h-1 w-10 rounded-full bg-tag-bg" />
         </div>
         {reactionEmojis && onSelectReaction && (

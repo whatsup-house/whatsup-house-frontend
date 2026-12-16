@@ -33,7 +33,7 @@ export default function RefundAccountDialog({ title, description, confirmLabel, 
   }
 
   return (
-    <div className="fixed lg:absolute inset-0 z-50 flex items-center justify-center bg-foreground/30 px-6" onClick={close}>
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-foreground/30 px-6" onClick={close}>
       <div
         role="dialog"
         aria-modal="true"

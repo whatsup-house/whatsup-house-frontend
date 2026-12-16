@@ -366,7 +366,7 @@ export default function GatheringDetail({
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="fixed lg:absolute inset-0 z-50 flex items-center justify-center bg-black/90"
+        className="fixed inset-0 z-50 flex items-center justify-center bg-black/90"
         onClick={() => setIsViewerOpen(false)}
         {...swipeHandlers}
       >
@@ -381,7 +381,7 @@ export default function GatheringDetail({
         <button
           type="button"
           onClick={() => setIsViewerOpen(false)}
-          className="absolute right-3 top-3 flex h-10 w-10 items-center justify-center text-white transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className="absolute right-3 top-3 lg:right-6 lg:top-5 flex h-10 w-10 items-center justify-center text-white transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
           aria-label={tCommon('close')}
         >
           <X size={24} />
@@ -391,7 +391,7 @@ export default function GatheringDetail({
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); handlePrevPhoto() }}
-              className="absolute left-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/30 text-white"
+              className="absolute left-2 lg:left-6 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/30 text-white"
               aria-label={t('previousPhoto')}
             >
               <ChevronLeft size={24} />
@@ -399,7 +399,7 @@ export default function GatheringDetail({
             <button
               type="button"
               onClick={(e) => { e.stopPropagation(); handleNextPhoto() }}
-              className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/30 text-white"
+              className="absolute right-2 lg:right-6 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-black/30 text-white"
               aria-label={t('nextPhoto')}
             >
               <ChevronRight size={24} />
