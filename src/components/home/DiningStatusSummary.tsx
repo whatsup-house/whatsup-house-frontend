@@ -19,7 +19,7 @@ export default function DiningStatusSummary() {
   if (!active) return null
 
   return (
-    <div className="px-4 pt-4">
+    <div className="px-4 pt-4 lg:max-w-[1280px] lg:mx-auto lg:px-8 lg:pt-6">
       <DiningStatusCard
         summary
         applicationId={active.id}

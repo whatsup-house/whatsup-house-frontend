@@ -465,7 +465,10 @@
       "previous": "前へ",
       "next": "次へ",
       "pause": "一時停止",
-      "play": "再生"
+      "play": "再生",
+      "viewDetail": "詳しく見る",
+      "viewAllSchedule": "すべての予定を見る",
+      "goToSlide": "スライド{number}へ移動"
     },
     "curated": {
       "title": "今週よく見られたギャザリング",
