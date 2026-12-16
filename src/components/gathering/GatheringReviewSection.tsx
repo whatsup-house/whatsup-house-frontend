@@ -29,7 +29,7 @@ function HorizontalReviewCard({ review }: { review: ReviewItem }) {
   return (
     <Link
       href={`/reviews?highlight=${review.reviewId}&gathering=${review.gatheringId}`}
-      className="bg-card rounded-card border border-tag-bg/40 shadow-sm overflow-hidden flex flex-col active:opacity-70 transition-opacity"
+      className="h-full bg-card rounded-card border border-tag-bg/40 shadow-sm overflow-hidden flex flex-col active:opacity-70 lg:hover:border-primary/40 lg:hover:shadow-md transition-[opacity,border-color,box-shadow]"
     >
       {/* 이미지 영역 — 항상 고정 비율 */}
       <div className="relative w-full aspect-[4/3] bg-tag-bg overflow-hidden shrink-0">
@@ -38,7 +38,7 @@ function HorizontalReviewCard({ review }: { review: ReviewItem }) {
             src={review.images![0].imageUrl}
             alt=""
             className="object-cover"
-            sizes="260px"
+            sizes="(min-width: 1024px) 272px, 260px"
           />
         ) : (
           <ReviewImageFallback />
@@ -46,7 +46,7 @@ function HorizontalReviewCard({ review }: { review: ReviewItem }) {
       </div>
 
       {/* 텍스트 영역 */}
-      <div className="flex flex-col flex-1 px-3 pt-2.5 pb-3 min-h-[110px]">
+      <div className="flex flex-col flex-1 px-3 pt-2.5 pb-3 lg:px-3.5 lg:pt-3 lg:pb-3.5 min-h-[110px]">
         <p className="text-[11px] text-tag-text mb-1.5">
           <span className="font-medium">{review.nickname ?? t('anonymous')}</span>
           <span className="mx-1">·</span>
@@ -128,9 +128,9 @@ export default function GatheringReviewSection({ gatheringId, sessionIds, mileag
       {/* 리뷰 목록 — 가로 스크롤 */}
       {reviews.length > 0 && (
         <div className="relative">
-          <div ref={reviewScrollRef} className="flex gap-3 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-2 items-stretch">
+          <div ref={reviewScrollRef} className="flex gap-3 lg:gap-4 overflow-x-auto scrollbar-hide snap-x snap-mandatory pb-2 items-stretch">
             {reviews.map((review) => (
-              <div key={review.reviewId} className="flex-none w-[260px] snap-start">
+              <div key={review.reviewId} className="flex-none w-[260px] lg:w-[272px] snap-start">
                 <HorizontalReviewCard review={review} />
               </div>
             ))}

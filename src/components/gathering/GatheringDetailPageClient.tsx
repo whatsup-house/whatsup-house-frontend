@@ -5,8 +5,8 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
 import { useGatheringDetail } from '@/lib/hooks/useGatherings'
 import { useRequireAuth } from '@/lib/hooks/useRequireAuth'
-import { LoadingSpinner, ApiErrorMessage, Button } from '@/components/ui'
-import GatheringDetail from '@/components/gathering/GatheringDetail'
+import { LoadingSpinner, ApiErrorMessage } from '@/components/ui'
+import GatheringDetail, { GatheringApplyButton } from '@/components/gathering/GatheringDetail'
 import ApplyModal from '@/components/gathering/ApplyModal'
 import GatheringDateSheet from '@/components/gathering/GatheringDateSheet'
 import { getUpcomingSessions, isSessionApplicable } from '@/lib/utils/gatheringStatus'
@@ -106,7 +106,7 @@ export default function GatheringDetailPageClient({ id }: GatheringDetailPageCli
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-screen lg:min-h-0 flex-col bg-background">
       {/* 상세 본문 */}
       <div className="flex-1">
         <GatheringDetail
@@ -114,34 +114,29 @@ export default function GatheringDetailPageClient({ id }: GatheringDetailPageCli
           session={viewedSession ?? null}
           price={price}
           onShowOtherDates={hasOtherApplicable ? () => setIsDateSheetOpen(true) : undefined}
+          canApply={Boolean(selectedSession)}
+          hasOtherApplicable={hasOtherApplicable}
+          hasUpcomingSessions={upcomingSessions.length > 0}
+          onApply={handleApplyClick}
         />
       </div>
 
-      {/* 하단 고정 바 (앱 카드/뷰포트 하단에 고정) */}
-      <div className="sticky bottom-0 z-40 bg-card border-t border-tag-bg/50 px-4 py-3">
+      {/* 하단 고정 바 (모바일 전용, 데스크탑은 우측 스티키 패널 CTA 사용) */}
+      <div className="sticky bottom-0 z-40 bg-card border-t border-tag-bg/50 px-4 py-3 lg:hidden">
         <div className="flex items-center justify-between">
           <div>
             <p className="text-xs text-tag-text">{t('priceLabel')}</p>
             <p className="text-lg font-bold text-foreground">{t('price', { price: price.toLocaleString(locale) })}</p>
           </div>
-          {selectedSession ? (
-            <Button variant="primary" size="default" className="px-6" onClick={handleApplyClick}>
-              {t('apply')}
-            </Button>
-          ) : hasOtherApplicable ? (
-            <Button variant="outlined" size="default" className="px-6" onClick={() => setIsDateSheetOpen(true)}>
-              {t('selectOtherDate')}
-            </Button>
-          ) : (
-            <Button
-              variant="secondary"
-              size="default"
-              className="px-6"
-              disabled
-            >
-              {upcomingSessions.length === 0 ? t('noSchedule') : t('closed')}
-            </Button>
-          )}
+          <GatheringApplyButton
+            canApply={Boolean(selectedSession)}
+            hasOtherApplicable={hasOtherApplicable}
+            hasUpcomingSessions={upcomingSessions.length > 0}
+            onApply={handleApplyClick}
+            onShowOtherDates={() => setIsDateSheetOpen(true)}
+            size="default"
+            className="px-6"
+          />
         </div>
       </div>
 
