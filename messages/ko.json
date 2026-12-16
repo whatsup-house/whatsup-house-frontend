@@ -403,6 +403,29 @@
       "feed": "피드"
     }
   },
+  "footer": {
+    "description": "1인 가구 2030 청년을 위한 소규모 오프라인 소셜 게더링 플랫폼입니다.\n가벼운 대화와 따뜻한 만남이 기다리는 공간에서 새로운 인연을 만나보세요.",
+    "inquiryButton": "1:1 채팅 문의하기",
+    "instagramButton": "공식 인스타그램",
+    "groups": {
+      "explore": "서비스 탐색",
+      "info": "안내 및 조회"
+    },
+    "links": {
+      "schedule": "게더링 일정",
+      "browse": "게더링 모아보기",
+      "reviews": "다녀온 사람들의 후기",
+      "feed": "피드",
+      "story": "와썹하우스 이야기",
+      "guestLookup": "비회원 신청 조회"
+    },
+    "copyright": "COPYRIGHT (C) WHAT'S UP HOUSE. ALL RIGHTS RESERVED.",
+    "tagline": "잔잔한 게 좋은 사람들의 공간",
+    "floating": {
+      "inquiry": "1:1 문의",
+      "scrollTop": "맨 위로 이동"
+    }
+  },
   "desktopBrand": {
     "brand": "와썹하우스",
     "headlineLine1": "잔잔한 게 좋은",

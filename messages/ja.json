@@ -403,6 +403,29 @@
       "feed": "フィード"
     }
   },
+  "footer": {
+    "description": "一人暮らしの20代、30代のための少人数オフラインソーシャルギャザリングプラットフォームです。\n気軽な会話と温かい出会いが待つ空間で新しいご縁を見つけてください。",
+    "inquiryButton": "1:1チャットでお問い合わせ",
+    "instagramButton": "公式Instagram",
+    "groups": {
+      "explore": "サービスを探す",
+      "info": "案内と照会"
+    },
+    "links": {
+      "schedule": "ギャザリング日程",
+      "browse": "ギャザリングまとめ",
+      "reviews": "参加者のレビュー",
+      "feed": "フィード",
+      "story": "ワッツアップハウスのストーリー",
+      "guestLookup": "非会員の申請照会"
+    },
+    "copyright": "COPYRIGHT (C) WHAT'S UP HOUSE. ALL RIGHTS RESERVED.",
+    "tagline": "穏やかな雰囲気が好きな人たちの場所",
+    "floating": {
+      "inquiry": "1:1相談",
+      "scrollTop": "トップへ戻る"
+    }
+  },
   "desktopBrand": {
     "brand": "ワッツアップハウス",
     "headlineLine1": "穏やかな雰囲気が好きな",

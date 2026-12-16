@@ -403,6 +403,29 @@
       "feed": "Feed"
     }
   },
+  "footer": {
+    "description": "A small offline social gathering platform for 20s and 30s living solo.\nMeet new people in a warm space built for easy conversation.",
+    "inquiryButton": "1:1 Chat Inquiry",
+    "instagramButton": "Official Instagram",
+    "groups": {
+      "explore": "Explore",
+      "info": "About & Lookup"
+    },
+    "links": {
+      "schedule": "Gathering Schedule",
+      "browse": "Browse Gatherings",
+      "reviews": "Reviews from guests",
+      "feed": "Feed",
+      "story": "The Whatsup House Story",
+      "guestLookup": "Guest Application Lookup"
+    },
+    "copyright": "COPYRIGHT (C) WHAT'S UP HOUSE. ALL RIGHTS RESERVED.",
+    "tagline": "A calm place for people who like it easy",
+    "floating": {
+      "inquiry": "1:1 Inquiry",
+      "scrollTop": "Back to top"
+    }
+  },
   "desktopBrand": {
     "brand": "Whatsup House",
     "headlineLine1": "A calm place",

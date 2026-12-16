@@ -403,6 +403,29 @@
       "feed": "动态"
     }
   },
+  "footer": {
+    "description": "专为独居的20至30岁青年打造的线下小型社交聚会平台。\n在轻松交流与温暖相遇的空间里，结识新的朋友。",
+    "inquiryButton": "1对1聊天咨询",
+    "instagramButton": "官方 Instagram",
+    "groups": {
+      "explore": "探索服务",
+      "info": "介绍与查询"
+    },
+    "links": {
+      "schedule": "聚会日程",
+      "browse": "聚会汇总",
+      "reviews": "参加者评价",
+      "feed": "动态",
+      "story": "Whatsup House 的故事",
+      "guestLookup": "非会员申请查询"
+    },
+    "copyright": "COPYRIGHT (C) WHAT'S UP HOUSE. ALL RIGHTS RESERVED.",
+    "tagline": "适合喜欢平静氛围之人的空间",
+    "floating": {
+      "inquiry": "1对1咨询",
+      "scrollTop": "回到顶部"
+    }
+  },
   "desktopBrand": {
     "brand": "Whatsup House",
     "headlineLine1": "一个平静的地方",

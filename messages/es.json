@@ -403,6 +403,29 @@
       "feed": "Feed"
     }
   },
+  "footer": {
+    "description": "Plataforma de pequeños encuentros sociales presenciales para jóvenes de 20 y 30 años que viven solos.\nConoce gente nueva en un espacio cálido pensado para conversar sin presión.",
+    "inquiryButton": "Consulta por chat 1:1",
+    "instagramButton": "Instagram oficial",
+    "groups": {
+      "explore": "Explorar",
+      "info": "Información y consulta"
+    },
+    "links": {
+      "schedule": "Calendario de encuentros",
+      "browse": "Explorar encuentros",
+      "reviews": "Reseñas de participantes",
+      "feed": "Feed",
+      "story": "La historia de Whatsup House",
+      "guestLookup": "Consultar solicitud de invitado"
+    },
+    "copyright": "COPYRIGHT (C) WHAT'S UP HOUSE. ALL RIGHTS RESERVED.",
+    "tagline": "Un lugar tranquilo para quienes disfrutan lo sencillo",
+    "floating": {
+      "inquiry": "Chat 1:1",
+      "scrollTop": "Volver arriba"
+    }
+  },
   "desktopBrand": {
     "brand": "Whatsup House",
     "headlineLine1": "un lugar tranquilo",
