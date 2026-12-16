@@ -494,6 +494,12 @@
       "emptyTitle": "No hay encuentros en la fecha seleccionada",
       "emptyDescription": "Pulsa una fecha marcada con un punto verde para consultar los encuentros",
       "browseGatherings": "Explorar encuentros"
+    },
+    "storyBanner": {
+      "eyebrow": "What's up house",
+      "title": "Un lugar tranquilo para quienes disfrutan lo sencillo, nuestra historia",
+      "description": "Organizamos y dirigimos pequeños encuentros presenciales para jóvenes de 20 y 30 años que viven solos, convirtiendo conversaciones sencillas en noches cálidas.",
+      "cta": "Ver nuestra historia"
     }
   },
   "pagination": {
