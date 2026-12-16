@@ -72,7 +72,7 @@ export default function GlobalError({
   return (
     <html lang={copy.lang}>
       <body>
-        <div className="mobile-layout flex min-h-screen flex-col bg-background">
+        <div className="flex min-h-screen flex-col bg-background text-foreground">
           <header className="sticky top-0 z-30 border-b border-tag-bg bg-card/85 px-4 backdrop-blur-md">
             <div className="flex h-14 items-center">
               <span className="text-base font-bold text-foreground">{copy.brand}</span>

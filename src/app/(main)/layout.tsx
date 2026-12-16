@@ -12,7 +12,7 @@ export default function MainLayout({
     <AppShell>
       <HomeAuthRedirect />
       <TopNav />
-      <main className="flex-1 lg:min-h-0 lg:overflow-y-auto">{children}</main>
+      <main className="flex-1">{children}</main>
       <BottomNav />
     </AppShell>
   )

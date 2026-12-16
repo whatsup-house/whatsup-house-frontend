@@ -9,10 +9,10 @@ import ToastHost from '@/components/ui/ToastHost'
 export default function AuthLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname()
 
-  // /welcome은 자체 풀스크린 랜딩이라 데스크탑 셸에서 제외한다.
+  // /welcome은 TopNav, BottomNav가 없는 자체 풀스크린 랜딩이다.
   if (pathname === '/welcome') {
     return (
-      <div className="mobile-layout min-h-screen bg-background">
+      <div className="min-h-screen flex flex-col bg-background text-foreground">
         {children}
         <ToastHost />
       </div>
@@ -23,7 +23,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
     return (
       <AppShell>
         <TopNav />
-        <main className="flex-1 lg:min-h-0 lg:overflow-y-auto">{children}</main>
+        <main className="flex-1">{children}</main>
         <BottomNav />
       </AppShell>
     )
@@ -31,7 +31,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <AppShell>
-      <div className="flex-1 lg:min-h-0 lg:overflow-y-auto">{children}</div>
+      <div className="flex-1">{children}</div>
       {pathname === '/login' && <BottomNav />}
     </AppShell>
   )
