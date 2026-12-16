@@ -374,12 +374,15 @@
   },
   "nav": {
     "profileAlt": "个人资料",
+    "admin": "管理员",
     "tabs": {
       "home": "首页",
       "gatherings": "聚会",
       "my": "我的",
       "chat": "聊天",
-      "feed": "动态"
+      "feed": "动态",
+      "reviews": "评价",
+      "story": "故事"
     },
     "titles": {
       "home": "首页",

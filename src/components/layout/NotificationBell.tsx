@@ -123,8 +123,8 @@ export default function NotificationBell({ pollInterval }: NotificationBellProps
   }
 
   return (
-    // relative를 두지 않는다 → 팝오버가 sticky 헤더(폭 = 모바일 프레임 폭) 기준으로 배치된다. (KAN-367)
-    <div ref={ref}>
+    // 모바일(< lg)은 static으로 두어 스티키 헤더 폭 기준으로, lg 이상은 벨 래퍼 기준 우측 정렬 드롭다운으로 배치한다.
+    <div ref={ref} className="lg:relative">
       <button
         onClick={() => setOpen((prev) => !prev)}
         className="relative p-1 min-w-[36px] min-h-[36px] flex items-center justify-center text-foreground"
@@ -140,18 +140,17 @@ export default function NotificationBell({ pollInterval }: NotificationBellProps
 
       {open && (
         <>
-          {/* 폭: 헤더 좌우 16px 안쪽, 최대 390px, 오른쪽 정렬(ml-auto).
-              높이 상한(--popover-max): 헤더 아래(56px)부터 바텀 네비(65px) 위 8px까지.
-              모바일·태블릿은 화면(100dvh) 기준, lg는 프레임 높이(AppShell의 min(932px,100dvh-32px)) 기준. (KAN-367) */}
+          {/* 모바일/태블릿(< lg): 헤더 좌우 16px 안쪽, 최대 390px, 높이 상한은 100dvh 기준.
+              데스크탑(lg 이상): 벨 버튼 우측 정렬 380px 드롭다운, 뷰포트 높이(100dvh - 96px) 기준. */}
           <div
             role="dialog"
             aria-modal="true"
             aria-label={t('label')}
-            className="absolute inset-x-4 top-full z-[100] ml-auto flex h-[54vh] min-h-[min(320px,var(--popover-max))] max-h-[min(430px,var(--popover-max))] max-w-[390px] flex-col overflow-visible rounded-card border border-tag-bg bg-background shadow-lg [--popover-max:calc(100dvh-129px-env(safe-area-inset-bottom))] lg:h-[420px] lg:min-h-0 lg:[--popover-max:calc(min(932px,100dvh-32px)-129px)]"
+            className="absolute inset-x-4 top-full z-[100] ml-auto flex h-[54vh] min-h-[min(320px,var(--popover-max))] max-h-[min(430px,var(--popover-max))] max-w-[390px] flex-col overflow-visible rounded-card border border-tag-bg bg-background shadow-lg [--popover-max:calc(100dvh-129px-env(safe-area-inset-bottom))] lg:inset-x-auto lg:right-0 lg:top-[calc(100%+10px)] lg:w-[380px] lg:h-[min(460px,calc(100dvh-96px))] lg:min-h-0 lg:max-h-[var(--popover-max)] lg:[--popover-max:calc(100dvh-96px)]"
             onClick={(e) => e.stopPropagation()}
           >
             <span
-              className="absolute -top-2 right-4 h-4 w-4 rotate-45 bg-background border-l border-t border-tag-bg"
+              className="absolute -top-2 right-4 lg:right-2.5 h-4 w-4 rotate-45 bg-background border-l border-t border-tag-bg"
             />
             <div className="relative z-10 flex h-full flex-col overflow-hidden rounded-card bg-background">
               <div className="flex items-center justify-between px-5 py-4 border-b border-tag-bg">

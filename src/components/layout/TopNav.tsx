@@ -4,6 +4,7 @@ import { usePathname } from 'next/navigation'
 import { ArrowLeft } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useBackNavigation, useCanGoBack } from '@/lib/hooks/useBackNavigation'
+import DesktopHeader from './DesktopHeader'
 import LanguageSwitcher from './LanguageSwitcher'
 import NotificationBell from './NotificationBell'
 
@@ -55,9 +56,7 @@ export default function TopNav() {
   const hasHistory = useCanGoBack()
   const handleBack = useBackNavigation(getFallbackPath(pathname))
 
-  if (HIDDEN_PATTERNS.some((pattern) => pattern.test(pathname))) {
-    return null
-  }
+  const hideMobileHeader = HIDDEN_PATTERNS.some((pattern) => pattern.test(pathname))
 
   // 첫 진입 화면(루트 탭의 최초 진입)이 아니면 항상 뒤로가기를 노출한다.
   // - 브라우저에 앱 내 이전 기록이 있으면 루트 탭이어도 노출 (홈→게더링 이동 등)
@@ -68,25 +67,30 @@ export default function TopNav() {
   const title = titleKey ? t(`titles.${titleKey}`) : ''
 
   return (
-    <header className="sticky top-0 z-30 bg-card/85 backdrop-blur-md border-b border-tag-bg">
-      <div className="flex items-center justify-between h-14 px-4">
-        <div className="flex items-center gap-1">
-          {canGoBack && (
-            <button
-              onClick={handleBack}
-              className="-ml-1 p-1 min-w-[36px] min-h-[36px] flex items-center justify-center text-foreground"
-              aria-label={tCommon('back')}
-            >
-              <ArrowLeft size={20} />
-            </button>
-          )}
-          <span className="text-base font-bold text-foreground">{title}</span>
-        </div>
-        <div className="flex items-center gap-1">
-          <LanguageSwitcher />
-          <NotificationBell />
-        </div>
-      </div>
-    </header>
+    <>
+      <DesktopHeader />
+      {!hideMobileHeader && (
+        <header className="sticky top-0 z-30 lg:hidden bg-card/85 backdrop-blur-md border-b border-tag-bg">
+          <div className="flex items-center justify-between h-14 px-4">
+            <div className="flex items-center gap-1">
+              {canGoBack && (
+                <button
+                  onClick={handleBack}
+                  className="-ml-1 p-1 min-w-[36px] min-h-[36px] flex items-center justify-center text-foreground"
+                  aria-label={tCommon('back')}
+                >
+                  <ArrowLeft size={20} />
+                </button>
+              )}
+              <span className="text-base font-bold text-foreground">{title}</span>
+            </div>
+            <div className="flex items-center gap-1">
+              <LanguageSwitcher />
+              <NotificationBell />
+            </div>
+          </div>
+        </header>
+      )}
+    </>
   )
 }

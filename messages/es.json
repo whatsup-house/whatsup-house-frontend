@@ -374,12 +374,15 @@
   },
   "nav": {
     "profileAlt": "Perfil",
+    "admin": "Admin",
     "tabs": {
       "home": "Inicio",
       "gatherings": "Encuentros",
       "my": "Mi página",
       "chat": "Chat",
-      "feed": "Feed"
+      "feed": "Feed",
+      "reviews": "Reseñas",
+      "story": "Historia"
     },
     "titles": {
       "home": "Inicio",

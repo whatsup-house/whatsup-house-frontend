@@ -374,12 +374,15 @@
   },
   "nav": {
     "profileAlt": "プロフィール",
+    "admin": "管理者",
     "tabs": {
       "home": "ホーム",
       "gatherings": "ギャザリング",
       "my": "マイ",
       "chat": "チャット",
-      "feed": "フィード"
+      "feed": "フィード",
+      "reviews": "レビュー",
+      "story": "ストーリー"
     },
     "titles": {
       "home": "ホーム",

@@ -374,12 +374,15 @@
   },
   "nav": {
     "profileAlt": "프로필",
+    "admin": "관리자",
     "tabs": {
       "home": "홈",
       "gatherings": "게더링",
       "my": "마이",
       "chat": "채팅",
-      "feed": "피드"
+      "feed": "피드",
+      "reviews": "후기",
+      "story": "스토리"
     },
     "titles": {
       "home": "홈",
