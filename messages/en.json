@@ -494,6 +494,12 @@
       "emptyTitle": "No gatherings on the selected date",
       "emptyDescription": "Select a date marked with a green dot to check scheduled gatherings",
       "browseGatherings": "Browse all gatherings"
+    },
+    "storyBanner": {
+      "eyebrow": "What's up house",
+      "title": "A calm place for people who like it easy, our story",
+      "description": "We plan and host small offline gatherings for 20s and 30s living solo, turning simple conversations into warm evenings.",
+      "cta": "Read our story"
     }
   },
   "pagination": {

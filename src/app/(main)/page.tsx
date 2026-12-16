@@ -7,6 +7,7 @@ import HeroCarousel from '@/components/home/HeroCarousel'
 import HomeCalendarSection from '@/components/home/HomeCalendarSection'
 import CuratedSection from '@/components/home/CuratedSection'
 import ReviewsSection from '@/components/home/ReviewsSection'
+import HomeStoryBanner from '@/components/home/HomeStoryBanner'
 import DiningStatusSummary from '@/components/home/DiningStatusSummary'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -39,6 +40,7 @@ export default async function HomePage() {
         <HomeCalendarSection />
         <CuratedSection />
         <ReviewsSection />
+        <HomeStoryBanner />
       </div>
     </HydrationBoundary>
   )

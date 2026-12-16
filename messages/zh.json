@@ -494,6 +494,12 @@
       "emptyTitle": "所选日期暂无聚会",
       "emptyDescription": "点击带有绿点标记的日期查看聚会日程",
       "browseGatherings": "浏览全部聚会"
+    },
+    "storyBanner": {
+      "eyebrow": "What's up house",
+      "title": "属于喜欢安静氛围之人的空间，Whatsup House 的故事",
+      "description": "为了让独居的20至30岁青年轻松相聚，我们亲自策划并运营小型线下聚会，让简单的对话延续成温暖的夜晚。",
+      "cta": "查看品牌故事"
     }
   },
   "pagination": {
