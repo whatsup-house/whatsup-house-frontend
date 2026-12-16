@@ -479,6 +479,21 @@
     "reviews": {
       "title": "다녀온 사람들의 후기",
       "viewAll": "전체보기 ›"
+    },
+    "calendarSection": {
+      "title": "이번 달 게더링 일정",
+      "subtitle": "초록 점이 있는 날짜를 선택해 예정된 게더링을 미리 확인해 보세요",
+      "viewAll": "전체 일정 보기",
+      "legendOpen": "모집중 일정",
+      "legendClosed": "마감/지난 일정",
+      "todayButton": "오늘",
+      "selectedDateTitle": "{date} 일정",
+      "sessionCount": "{count}개 일정",
+      "sessionTabsLabel": "선택 날짜 게더링 목록",
+      "viewDetail": "자세히 보기",
+      "emptyTitle": "선택한 날짜에 게더링이 없어요",
+      "emptyDescription": "초록 점이 표시된 날짜를 눌러 일정을 확인해 보세요",
+      "browseGatherings": "게더링 모아보기"
     }
   },
   "pagination": {

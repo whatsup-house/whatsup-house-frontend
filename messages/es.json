@@ -479,6 +479,21 @@
     "reviews": {
       "title": "Reseñas de participantes",
       "viewAll": "Ver todo ›"
+    },
+    "calendarSection": {
+      "title": "Agenda de encuentros de este mes",
+      "subtitle": "Selecciona una fecha con punto verde para ver los próximos encuentros",
+      "viewAll": "Ver toda la agenda",
+      "legendOpen": "Abierto",
+      "legendClosed": "Cerrado/Pasado",
+      "todayButton": "Hoy",
+      "selectedDateTitle": "Agenda del {date}",
+      "sessionCount": "{count, plural, one {# sesión} other {# sesiones}}",
+      "sessionTabsLabel": "Encuentros de la fecha seleccionada",
+      "viewDetail": "Ver detalles",
+      "emptyTitle": "No hay encuentros en la fecha seleccionada",
+      "emptyDescription": "Pulsa una fecha marcada con un punto verde para consultar los encuentros",
+      "browseGatherings": "Explorar encuentros"
     }
   },
   "pagination": {
