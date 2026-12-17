@@ -1647,6 +1647,8 @@
     "lockHint": "向下滑动以锁定 2 倍速",
     "unlockHint": "向下滑动以恢复正常速度",
     "lockReleaseHint": "松开手指以锁定 2 倍速",
-    "unlockReleaseHint": "松开手指以恢复正常速度"
+    "unlockReleaseHint": "松开手指以恢复正常速度",
+    "prevPost": "上一条动态",
+    "nextPost": "下一条动态"
   }
 }

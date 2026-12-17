@@ -1651,6 +1651,8 @@
     "lockHint": "2배속을 고정하려면 아래로 미세요",
     "unlockHint": "보통 속도로 돌아가려면 아래로 미세요",
     "lockReleaseHint": "2배속으로 고정하려면 손가락을 떼세요",
-    "unlockReleaseHint": "보통 속도로 돌아가려면 손가락을 떼세요"
+    "unlockReleaseHint": "보통 속도로 돌아가려면 손가락을 떼세요",
+    "prevPost": "이전 게시물",
+    "nextPost": "다음 게시물"
   }
 }

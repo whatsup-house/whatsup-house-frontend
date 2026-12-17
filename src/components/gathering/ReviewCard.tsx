@@ -14,6 +14,7 @@ interface ReviewCardProps {
   review: ReviewItem
   isLoggedIn: boolean
   showGatheringTitle?: boolean
+  className?: string
   onToast: (msg: string) => void
   onDeleted?: () => void
 }
@@ -80,6 +81,7 @@ export default function ReviewCard({
   review,
   isLoggedIn,
   showGatheringTitle = false,
+  className,
   onToast,
   onDeleted,
 }: ReviewCardProps) {
@@ -148,9 +150,9 @@ export default function ReviewCard({
 
   return (
     <>
-      <div className="bg-card rounded-card border border-tag-bg/40 shadow-sm overflow-hidden mb-3.5">
+      <div className={`bg-card rounded-card border border-tag-bg/40 shadow-sm overflow-hidden flex flex-col ${className ?? 'mb-3.5'}`}>
         {/* 헤더: 아바타, 작성자·날짜 */}
-        <div className="flex items-center gap-2.5 px-4 pt-3.5 pb-2.5">
+        <div className="flex items-center gap-2.5 px-4 pt-3.5 pb-2.5 shrink-0">
           <div className="w-9 h-9 rounded-full bg-tag-bg flex items-center justify-center shrink-0">
             <User size={18} className="text-tag-text" />
           </div>
@@ -186,7 +188,7 @@ export default function ReviewCard({
 
         {/* 게더링 링크 칩 (전체 후기 모드) */}
         {showGatheringTitle && (
-          <div className="mx-4 mb-3">
+          <div className="mx-4 mb-3 shrink-0">
             <Link
               href={`/gatherings/${review.gatheringId}`}
               className="flex items-center gap-1.5 bg-tag-bg rounded-[10px] px-3 py-2 active:opacity-70 transition-opacity"
@@ -201,23 +203,23 @@ export default function ReviewCard({
 
         {/* 사진 (PHOTO 타입에 images가 있을 때만) */}
         {review.reviewType === 'PHOTO' && review.images?.[0]?.imageUrl && (
-          <div className="px-4 pb-3">
+          <div className="px-4 pb-3 shrink-0">
             <div className="relative w-full aspect-[4/3] overflow-hidden rounded-card">
               <AppImage
                 src={review.images[0].imageUrl}
                 alt=""
                 className="object-cover"
-                sizes="(max-width: 390px) 100vw, 390px"
+                sizes="(min-width: 1024px) 360px, (min-width: 768px) 45vw, 100vw"
               />
             </div>
           </div>
         )}
 
         {/* 본문 */}
-        <p className="px-5 pb-3.5 text-sm text-tag-text leading-relaxed">{review.reviewContent}</p>
+        <p className="flex-1 px-5 pb-3.5 text-sm text-tag-text leading-relaxed">{review.reviewContent}</p>
 
         {/* 하단: 추천 버튼 */}
-        <div className="border-t border-tag-bg/60 px-4 py-2.5">
+        <div className="mt-auto border-t border-tag-bg/60 px-4 py-2.5 shrink-0">
           <button
             onClick={handleLike}
             className="flex items-center gap-1.5 min-h-[36px]"

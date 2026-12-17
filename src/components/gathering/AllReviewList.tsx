@@ -34,7 +34,7 @@ function GatheringDropdown({ value, onChange, options }: {
     <div ref={ref} className="relative min-w-0">
       <button
         onClick={() => setOpen((o) => !o)}
-        className="flex w-fit items-center gap-1.5 px-3 py-2 rounded-full border border-tag-bg/60 bg-card text-sm font-semibold text-tag-text max-w-[220px]"
+        className="flex w-fit items-center gap-1.5 px-3 py-2 md:px-4 rounded-full border border-tag-bg/60 bg-card text-sm font-semibold text-tag-text max-w-[220px] md:max-w-[280px] lg:max-w-[320px] hover:border-primary/50 transition-colors cursor-pointer"
       >
         <span className="truncate">{current?.title ?? t('allGatherings')}</span>
         <ChevronDown size={14} className={`shrink-0 transition-transform ${open ? 'rotate-180' : ''}`} />
@@ -172,9 +172,9 @@ export default function AllReviewList() {
   }
 
   return (
-    <div className="relative px-4 py-5">
+    <div className="relative px-4 py-5 md:max-w-[1200px] md:mx-auto md:px-6 lg:px-8 lg:py-8">
       {/* 필터 바: 게더링 드롭다운 + 정렬 탭 + 포토리뷰 토글 (좁은 폭에선 줄바꿈) */}
-      <div className="flex flex-wrap items-center gap-2 mb-3">
+      <div className="flex flex-wrap items-center gap-2 mb-3 md:mb-4 lg:mb-6">
         <div className="min-w-0 mr-auto">
           <GatheringDropdown
             value={gatheringId ?? 'all'}
@@ -182,12 +182,12 @@ export default function AllReviewList() {
             options={gatheringOptions}
           />
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           {(['LIKES', 'LATEST'] as const).map((s) => (
             <button
               key={s}
               onClick={() => handleSort(s)}
-              className={`px-2.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
+              className={`px-2.5 py-1.5 md:px-3.5 text-sm font-medium rounded-full transition-colors cursor-pointer ${
                 sort === s ? 'bg-primary text-white' : 'bg-tag-bg text-tag-text'
               }`}
             >
@@ -197,7 +197,7 @@ export default function AllReviewList() {
           <button
             onClick={handlePhotoOnly}
             aria-pressed={photoOnly}
-            className={`flex items-center gap-1 px-2.5 py-1.5 text-sm font-medium rounded-full transition-colors ${
+            className={`flex items-center gap-1 px-2.5 py-1.5 md:px-3.5 text-sm font-medium rounded-full transition-colors cursor-pointer ${
               photoOnly ? 'bg-primary text-white' : 'bg-tag-bg text-tag-text'
             }`}
           >
@@ -220,20 +220,25 @@ export default function AllReviewList() {
       )}
 
       {/* 카드 목록 */}
-      {reviews.map((review) => (
-        <div key={review.reviewId} id={`review-${review.reviewId}`}>
-          <ReviewCard
-            review={{
-              ...review,
-              gatheringTitle: review.gatheringTitle ?? gatheringTitleById.get(review.gatheringId),
-            }}
-            isLoggedIn={isLoggedIn}
-            showGatheringTitle
-            onToast={showToast}
-            onDeleted={() => setDeletedIds((prev) => new Set([...prev, review.reviewId]))}
-          />
+      {reviews.length > 0 && (
+        <div className="md:grid md:grid-cols-2 md:gap-5 lg:grid-cols-3 lg:gap-6 md:items-stretch">
+          {reviews.map((review) => (
+            <div key={review.reviewId} id={`review-${review.reviewId}`} className="md:h-full">
+              <ReviewCard
+                review={{
+                  ...review,
+                  gatheringTitle: review.gatheringTitle ?? gatheringTitleById.get(review.gatheringId),
+                }}
+                isLoggedIn={isLoggedIn}
+                showGatheringTitle
+                className="mb-3.5 md:mb-0 md:h-full"
+                onToast={showToast}
+                onDeleted={() => setDeletedIds((prev) => new Set([...prev, review.reviewId]))}
+              />
+            </div>
+          ))}
         </div>
-      ))}
+      )}
 
       {/* 페이지네이션 */}
       <Pagination page={page} totalPages={totalPages} onChange={handlePage} />

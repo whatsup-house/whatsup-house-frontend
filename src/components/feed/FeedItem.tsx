@@ -28,7 +28,7 @@ interface FeedItemProps {
   onToggleSpeedLock: () => void
 }
 
-const MEDIA_SIZES = '(min-width: 1024px) 390px, 100vw'
+const MEDIA_SIZES = '(min-width: 1024px) 440px, 100vw'
 const pillCls = 'pointer-events-auto rounded-full bg-white/20 px-3 py-1.5 text-xs font-semibold text-white backdrop-blur-sm'
 
 export default function FeedItem({
