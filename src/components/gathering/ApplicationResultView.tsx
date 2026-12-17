@@ -60,8 +60,8 @@ export default function ApplicationResultView({
   }`
 
   return (
-    <div className="min-h-screen bg-background flex flex-col">
-      <div className="flex-1 flex flex-col items-center px-6 pt-16 pb-6">
+    <div className="min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background flex flex-col">
+      <div className="flex-1 w-full flex flex-col items-center px-6 pt-16 pb-6 md:max-w-[560px] md:mx-auto md:py-12 md:px-6">
         <div className="w-40 h-40 mb-6 flex items-center justify-center">
           <div className="relative">
             <div className="w-28 h-28 rounded-full bg-primary-light flex items-center justify-center">
@@ -73,10 +73,10 @@ export default function ApplicationResultView({
           </div>
         </div>
 
-        <h1 className="text-2xl font-bold text-foreground mb-2">{t(`headline.${mode}`)}</h1>
-        <p className="text-sm text-tag-text mb-8">{t(`subcopy.${mode}`)}</p>
+        <h1 className="text-2xl font-bold text-foreground mb-2 text-center">{t(`headline.${mode}`)}</h1>
+        <p className="text-sm text-tag-text mb-8 text-center">{t(`subcopy.${mode}`)}</p>
 
-        <Card className="w-full p-5 mb-4">
+        <Card className="w-full p-5 mb-4 lg:p-6 lg:border lg:border-tag-bg/60">
           <p className="text-xs text-tag-text mb-1">{t('appliedGathering')}</p>
           <h2 className="text-base font-bold text-foreground mb-4">{gathering.title}</h2>
 
@@ -124,7 +124,7 @@ export default function ApplicationResultView({
         </Card>
 
         {needsRandomTableTicket && (
-          <Card className="w-full p-5 mb-4 border border-primary/20 bg-primary-light">
+          <Card className="w-full p-5 mb-4 border border-primary/20 bg-primary-light lg:p-6 lg:shadow-none">
             <div className="flex items-start gap-3">
               <CreditCard size={18} className="text-primary shrink-0 mt-0.5" />
               <div>
@@ -171,7 +171,7 @@ export default function ApplicationResultView({
           <button
             type="button"
             onClick={() => router.push('/')}
-            className="text-sm text-tag-text underline py-3 min-h-[44px]"
+            className="text-sm text-tag-text underline py-3 min-h-[44px] cursor-pointer hover:text-foreground transition-colors"
           >
             {t('goHome')}
           </button>
@@ -184,7 +184,7 @@ export default function ApplicationResultView({
 function PaymentConfirmedCard() {
   return (
     <div className="w-full mb-4">
-      <div className="bg-primary-light rounded-card px-5 py-4 flex flex-col gap-2">
+      <div className="bg-primary-light rounded-card px-5 py-4 lg:px-6 lg:py-5 lg:border lg:border-primary/15 flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <CheckCircle size={16} className="text-primary shrink-0" />
           <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-primary">
@@ -203,7 +203,7 @@ function PaymentConfirmedCard() {
 function FreeConfirmedCard() {
   return (
     <div className="w-full mb-4">
-      <div className="bg-primary-light rounded-card px-5 py-4 flex flex-col gap-2">
+      <div className="bg-primary-light rounded-card px-5 py-4 lg:px-6 lg:py-5 lg:border lg:border-primary/15 flex flex-col gap-2">
         <div className="flex items-center gap-2">
           <CheckCircle size={16} className="text-primary shrink-0" />
           <span className="rounded-full bg-white px-2 py-0.5 text-xs font-semibold text-primary">
@@ -242,7 +242,7 @@ function PaymentAccountCard({ price, gathering }: {
 
   return (
     <div className="w-full mb-4">
-      <div className="bg-primary-light rounded-card px-5 py-4 flex flex-col gap-3">
+      <div className="bg-primary-light rounded-card px-5 py-4 lg:px-6 lg:py-5 lg:border lg:border-primary/15 flex flex-col gap-3">
         <div className="flex items-center gap-2">
           <CreditCard size={16} className="text-primary shrink-0" />
           <p className="text-xs text-tag-text">{t('paymentAccount')}</p>
@@ -257,7 +257,7 @@ function PaymentAccountCard({ price, gathering }: {
         <button
           type="button"
           onClick={handleCopy}
-          className="flex items-center justify-between gap-3 text-left"
+          className="flex items-center justify-between gap-3 text-left cursor-pointer"
         >
           <span className="text-base font-bold text-primary underline tracking-wide">
             {accountText}

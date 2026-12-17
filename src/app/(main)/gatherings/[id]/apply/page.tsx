@@ -32,7 +32,7 @@ export default function ApplyPage({
 
   if (!sessionId || isLoading) {
     return (
-      <div className="flex justify-center items-center min-h-screen bg-background">
+      <div className="flex justify-center items-center min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background">
         <LoadingSpinner size="lg" />
       </div>
     )
@@ -40,11 +40,13 @@ export default function ApplyPage({
 
   if (isError || !gathering || !session) {
     return (
-      <div className="min-h-screen bg-background px-4 pt-20">
-        <ApiErrorMessage
-          message={t('gatheringLoadFailed')}
-          onRetry={() => { refetch() }}
-        />
+      <div className="min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background px-4 pt-20 md:px-6">
+        <div className="md:max-w-[680px] lg:max-w-[720px] md:mx-auto">
+          <ApiErrorMessage
+            message={t('gatheringLoadFailed')}
+            onRetry={() => { refetch() }}
+          />
+        </div>
       </div>
     )
   }
@@ -53,9 +55,9 @@ export default function ApplyPage({
   const formattedTime = formatTime(session.startTime)
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="px-4 pt-4 pb-6">
-        <div className="flex items-center gap-3 bg-card rounded-card p-3 mb-5 shadow-sm">
+    <div className="min-h-screen lg:min-h-0 bg-background">
+      <div className="px-4 pt-4 pb-6 md:max-w-[680px] lg:max-w-[720px] md:mx-auto md:px-6 md:py-8 lg:py-10">
+        <div className="flex items-center gap-3 bg-card rounded-card p-3 mb-5 shadow-sm lg:p-4 lg:gap-4 lg:mb-6 lg:border lg:border-tag-bg/60">
           <div className="relative w-16 h-16 rounded-[12px] overflow-hidden shrink-0 bg-tag-bg">
             {gathering.thumbnailUrl ? (
               <AppImage
@@ -69,8 +71,8 @@ export default function ApplyPage({
             )}
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-bold text-foreground truncate">{gathering.title}</p>
-            <p className="text-xs text-tag-text mt-0.5">
+            <p className="text-sm lg:text-base font-bold text-foreground truncate">{gathering.title}</p>
+            <p className="text-xs lg:text-sm text-tag-text mt-0.5">
               📅 {formattedDate} {formattedTime}
             </p>
           </div>

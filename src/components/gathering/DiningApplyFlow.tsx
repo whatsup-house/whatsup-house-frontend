@@ -112,8 +112,10 @@ export default function DiningApplyFlow({ gatheringId, initialSessionId }: Dinin
 
   if (gatheringQuery.isError || !gathering) {
     return (
-      <div className="min-h-screen bg-background px-4 pt-20">
-        <ApiErrorMessage message={tForm('gatheringLoadFailed')} onRetry={() => { gatheringQuery.refetch() }} />
+      <div className="min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background px-4 pt-20 lg:px-6">
+        <div className="lg:max-w-[720px] lg:mx-auto">
+          <ApiErrorMessage message={tForm('gatheringLoadFailed')} onRetry={() => { gatheringQuery.refetch() }} />
+        </div>
       </div>
     )
   }
@@ -122,8 +124,10 @@ export default function DiningApplyFlow({ gatheringId, initialSessionId }: Dinin
 
   if (formQuery.isError) {
     return (
-      <div className="min-h-screen bg-background px-4 pt-20">
-        <ApiErrorMessage message={tForm('loadFailed')} onRetry={() => { formQuery.refetch() }} />
+      <div className="min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background px-4 pt-20 lg:px-6">
+        <div className="lg:max-w-[720px] lg:mx-auto">
+          <ApiErrorMessage message={tForm('loadFailed')} onRetry={() => { formQuery.refetch() }} />
+        </div>
       </div>
     )
   }
@@ -388,143 +392,148 @@ function DiningApplySteps({
 
   return (
     // 바텀 네비를 숨긴 화면이라 하단은 단계 이동 고정 바가 차지한다. 바는 흐름 안의 sticky 라 본문 끝을 가리지 않는다.
-    <div ref={rootRef} className="flex min-h-screen scroll-mt-16 flex-col bg-background" {...swipeHandlers}>
+    <div ref={rootRef} className="flex min-h-screen lg:min-h-[calc(100vh-4rem)] scroll-mt-16 lg:scroll-mt-20 flex-col bg-background" {...swipeHandlers}>
       {/* overflow-x-clip: 슬라이드 중 본문이 옆으로 삐져나와 가로 스크롤이 생기지 않게 (clip 은 sticky 를 깨지 않는다) */}
-      <div className="flex-1 overflow-x-clip px-4 pt-4 pb-6">
-        {/* 단계 표시 */}
-        <p className="text-base font-bold text-foreground truncate">{title}</p>
-        <div className="mt-3 mb-5">
-          <div className="flex items-center justify-between text-xs">
-            <span className="font-semibold text-primary">{t('stepProgress', { step })}</span>
-            <span className="text-tag-text">{t(`steps.${STEP_KEYS[step - 1]}`)}</span>
+      <div className="flex-1 overflow-x-clip px-4 pt-4 pb-6 lg:max-w-[720px] lg:w-full lg:mx-auto lg:px-6 lg:pt-8 lg:pb-10">
+        <div className="lg:rounded-card lg:bg-card lg:p-8 lg:border lg:border-tag-bg/60 lg:shadow-sm lg:[&_input.bg-card]:bg-background lg:[&_input.bg-card:not(.border-primary):not(:focus)]:border-tag-text/20 lg:[&_textarea.bg-card]:bg-background lg:[&_textarea.bg-card:not(.border-primary):not(:focus)]:border-tag-text/20 lg:[&_button[aria-haspopup='listbox']]:bg-background lg:[&_button[aria-haspopup='listbox']:not(:focus)]:border-tag-text/20">
+          {/* 단계 표시 */}
+          <p className="text-base lg:text-xl font-bold text-foreground truncate">{title}</p>
+          <div className="mt-3 mb-5 lg:mb-7">
+            <div className="flex items-center justify-between text-xs lg:text-sm">
+              <span className="font-semibold text-primary">{t('stepProgress', { step })}</span>
+              <span className="text-tag-text">{t(`steps.${STEP_KEYS[step - 1]}`)}</span>
+            </div>
+            <div className="mt-2 flex gap-1 lg:gap-1.5" aria-hidden>
+              {[1, 2, 3].map((n) => (
+                <div key={n} className={`h-1 lg:h-1.5 flex-1 rounded-full ${n <= step ? 'bg-primary' : 'bg-tag-bg'}`} />
+              ))}
+            </div>
           </div>
-          <div className="mt-2 flex gap-1" aria-hidden>
-            {[1, 2, 3].map((n) => (
-              <div key={n} className={`h-1 flex-1 rounded-full ${n <= step ? 'bg-primary' : 'bg-tag-bg'}`} />
-            ))}
-          </div>
-        </div>
 
-        <div key={step} className={slide === 'next' ? 'animate-step-next' : slide === 'prev' ? 'animate-step-prev' : undefined}>
-          {step === 1 && (
-            <>
-              {/* 희망 지역 복수 선택 — 모든 회차가 서울 4개 지역에서 열린다 (KAN-433) */}
-              <div className="mb-6">
-                <div className="flex items-center gap-2 mb-1">
-                  <div className="w-1 h-5 bg-primary rounded-full" />
-                  <h2 className="text-base font-bold text-foreground">{t('regionsTitle')}</h2>
-                  <span className="text-xs text-tag-text">{t('regionsMulti')}</span>
+          <div key={step} className={slide === 'next' ? 'animate-step-next' : slide === 'prev' ? 'animate-step-prev' : undefined}>
+            {step === 1 && (
+              <div className="lg:[&>div:last-child]:mb-0 lg:[&_[role='checkbox'][aria-checked='false']]:bg-background/60 lg:[&_[role='checkbox'][aria-checked='false']]:border-tag-text/20">
+                {/* 희망 지역 복수 선택 - 모든 회차가 서울 4개 지역에서 열린다 (KAN-433) */}
+                <div className="mb-6">
+                  <div className="flex items-center gap-2 mb-1">
+                    <div className="w-1 h-5 bg-primary rounded-full" />
+                    <h2 className="text-base font-bold text-foreground">{t('regionsTitle')}</h2>
+                    <span className="text-xs text-tag-text">{t('regionsMulti')}</span>
+                  </div>
+                  <div className="mb-3" />
+                  {regionOptions ? (
+                    <DiningRegionChips regions={regionOptions} selected={selectedRegions} label={t('regionsTitle')} onToggle={toggleRegion} />
+                  ) : regionsQuery.isError ? (
+                    <ApiErrorMessage message={t('regionsLoadFailed')} onRetry={() => { regionsQuery.refetch() }} />
+                  ) : (
+                    <div className="flex justify-center py-4"><LoadingSpinner /></div>
+                  )}
                 </div>
-                <div className="mb-3" />
-                {regionOptions ? (
-                  <DiningRegionChips regions={regionOptions} selected={selectedRegions} label={t('regionsTitle')} onToggle={toggleRegion} />
-                ) : regionsQuery.isError ? (
-                  <ApiErrorMessage message={t('regionsLoadFailed')} onRetry={() => { regionsQuery.refetch() }} />
-                ) : (
-                  <div className="flex justify-center py-4"><LoadingSpinner /></div>
-                )}
+                <GatheringSessionList
+                  sessions={upcomingSessions}
+                  selectedSessionId={null}
+                  onSelect={toggleSession}
+                  priorityIds={selectedIds}
+                />
               </div>
-              <GatheringSessionList
-                sessions={upcomingSessions}
-                selectedSessionId={null}
-                onSelect={toggleSession}
-                priorityIds={selectedIds}
-              />
-            </>
-          )}
+            )}
 
-          {step === 2 && (
-            <div className="flex flex-col gap-6">
-              {guideText && <p className="text-sm text-tag-text whitespace-pre-line">{guideText}</p>}
-              <div className="flex flex-col gap-7">
-                {visibleQuestions.map((question) => (
-                  <div key={question.questionId} id={`dining-question-${question.questionId}`}>
-                    <DynamicQuestionField
-                      question={question}
-                      value={getValue(question)}
-                      error={errors[question.questionId]}
-                      onChange={(value) => setAnswer(question.questionId, value)}
+            {step === 2 && (
+              <div className="flex flex-col gap-6">
+                {guideText && <p className="text-sm text-tag-text whitespace-pre-line">{guideText}</p>}
+                <div className="flex flex-col gap-7">
+                  {visibleQuestions.map((question) => (
+                    <div key={question.questionId} id={`dining-question-${question.questionId}`}>
+                      <DynamicQuestionField
+                        question={question}
+                        value={getValue(question)}
+                        error={errors[question.questionId]}
+                        onChange={(value) => setAnswer(question.questionId, value)}
+                      />
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {step === 3 && (
+              <>
+                <Card className="p-4 mb-4 lg:p-5 lg:bg-background/60 lg:border lg:border-tag-bg/60 lg:shadow-none">
+                  <p className="text-xs text-tag-text mb-2">{t('selectedSessionsTitle')}</p>
+                  <ol className="flex flex-col gap-2">
+                    {selectedSessions.map((session, index) => (
+                      <li key={session.id} className="flex items-center gap-2 text-sm text-foreground">
+                        <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+                          {index + 1}
+                        </span>
+                        {[
+                          `${formatLocalizedShortDate(session.eventDate, locale)} ${formatTime(session.startTime)}`.trim(),
+                          session.location?.name,
+                        ].filter(Boolean).join(' · ')}
+                      </li>
+                    ))}
+                  </ol>
+                  <p className="text-xs text-tag-text mt-4 mb-1">{t('selectedRegionsTitle')}</p>
+                  <p className="text-sm text-foreground">{selectedRegions.map((region, index) => `${index + 1}. ${region}`).join('  ')}</p>
+                </Card>
+                {needsTicket && (
+                  <>
+                    <TicketPassSection returnUrl={`/gatherings/${gatheringId}/apply/dining`} />
+                    {tickets?.totalRemaining === 0 && !findActiveMembership(tickets.passes) && (
+                      <p className="mb-4 rounded-input bg-tag-bg px-4 py-3 text-sm text-tag-text">{t('noTicketNotice')}</p>
+                    )}
+                  </>
+                )}
+                {depositRequired && (
+                  <div id="dining-refund-account" className="lg:[&>div]:shadow-none">
+                    <RefundAccountForm
+                      value={draft.refundAccount}
+                      errors={refundErrors}
+                      onChange={(refundAccount) => {
+                        setDraft((prev) => ({ ...prev, refundAccount }))
+                        setRefundErrors({})
+                      }}
                     />
                   </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {step === 3 && (
-            <>
-              <Card className="p-4 mb-4">
-                <p className="text-xs text-tag-text mb-2">{t('selectedSessionsTitle')}</p>
-                <ol className="flex flex-col gap-2">
-                  {selectedSessions.map((session, index) => (
-                    <li key={session.id} className="flex items-center gap-2 text-sm text-foreground">
-                      <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
-                        {index + 1}
-                      </span>
-                      {[
-                        `${formatLocalizedShortDate(session.eventDate, locale)} ${formatTime(session.startTime)}`.trim(),
-                        session.location?.name,
-                      ].filter(Boolean).join(' · ')}
-                    </li>
-                  ))}
-                </ol>
-                <p className="text-xs text-tag-text mt-4 mb-1">{t('selectedRegionsTitle')}</p>
-                <p className="text-sm text-foreground">{selectedRegions.map((region, index) => `${index + 1}. ${region}`).join('  ')}</p>
-              </Card>
-              {needsTicket && (
-                <>
-                  <TicketPassSection returnUrl={`/gatherings/${gatheringId}/apply/dining`} />
-                  {tickets?.totalRemaining === 0 && !findActiveMembership(tickets.passes) && (
-                    <p className="mb-4 rounded-input bg-tag-bg px-4 py-3 text-sm text-tag-text">{t('noTicketNotice')}</p>
-                  )}
-                </>
-              )}
-              {depositRequired && (
-                <div id="dining-refund-account">
-                  <RefundAccountForm
-                    value={draft.refundAccount}
-                    errors={refundErrors}
-                    onChange={(refundAccount) => {
-                      setDraft((prev) => ({ ...prev, refundAccount }))
-                      setRefundErrors({})
-                    }}
+                )}
+                <div className="lg:[&>div]:mb-0 lg:[&>div]:border lg:[&>div]:border-tag-bg/60 lg:[&>div]:bg-background/60 lg:[&>div]:shadow-none">
+                  <PaymentPolicyNotice
+                    confirmed={policyConfirmed}
+                    onConfirmedChange={setPolicyConfirmed}
+                    highlighted={policyHighlighted}
                   />
                 </div>
-              )}
-              <PaymentPolicyNotice
-                confirmed={policyConfirmed}
-                onConfirmedChange={setPolicyConfirmed}
-                highlighted={policyHighlighted}
-              />
-            </>
-          )}
+              </>
+            )}
+          </div>
         </div>
       </div>
 
-      {/* 단계 이동 — 하단 고정 바 (게더링 상세 신청 바와 같은 모양). lg 프레임에선 내부 스크롤(main) 하단에 붙는다.
-          두 버튼은 같은 크기, 이전은 outlined·다음은 primary 로만 구분(투명 테두리로 outlined 테두리 1px 까지 맞춤). 1단계는 다음만 전체 폭. */}
-      <div className="sticky bottom-0 z-40 flex gap-2 border-t border-tag-bg/50 bg-card px-4 pt-3 pb-[max(env(safe-area-inset-bottom),12px)]">
-        {step > 1 && (
-          <Button variant="outlined" className="flex-1" onClick={() => moveTo(step === 3 ? 2 : 1)}>
-            {t('prev')}
-          </Button>
-        )}
-        {step < 3 ? (
-          <Button variant="primary" className="flex-1 border border-transparent" disabled={!canProceed} onClick={handleNext}>
-            {t('next')}
-          </Button>
-        ) : (
-          // 미확인이어도 눌러서 안내를 받을 수 있게 disabled 대신 aria-disabled + 흐리게만 한다
-          <Button
-            variant="primary"
-            className={`flex-1 border border-transparent ${policyConfirmed ? '' : 'opacity-50 hover:opacity-50!'}`}
-            aria-disabled={!policyConfirmed}
-            isLoading={submitMutation.isPending}
-            onClick={handleSubmit}
-          >
-            {t('submit')}
-          </Button>
-        )}
+      {/* 단계 이동 - 하단 고정 바 (게더링 상세 신청 바와 같은 모양). 데스크탑에서는 본문 카드 폭과 좌우 라인을 맞춘다. */}
+      <div className="sticky bottom-0 z-40 border-t border-tag-bg/50 bg-card px-4 pt-3 pb-[max(env(safe-area-inset-bottom),12px)] lg:px-0 lg:py-4">
+        <div className="w-full flex gap-2 lg:gap-3 lg:max-w-[720px] lg:mx-auto lg:px-6">
+          {step > 1 && (
+            <Button variant="outlined" className="flex-1 cursor-pointer" onClick={() => moveTo(step === 3 ? 2 : 1)}>
+              {t('prev')}
+            </Button>
+          )}
+          {step < 3 ? (
+            <Button variant="primary" className="flex-1 border border-transparent cursor-pointer" disabled={!canProceed} onClick={handleNext}>
+              {t('next')}
+            </Button>
+          ) : (
+            // 미확인이어도 눌러서 안내를 받을 수 있게 disabled 대신 aria-disabled + 흐리게만 한다
+            <Button
+              variant="primary"
+              className={`flex-1 border border-transparent cursor-pointer ${policyConfirmed ? '' : 'opacity-50 hover:opacity-50!'}`}
+              aria-disabled={!policyConfirmed}
+              isLoading={submitMutation.isPending}
+              onClick={handleSubmit}
+            >
+              {t('submit')}
+            </Button>
+          )}
+        </div>
       </div>
     </div>
   )

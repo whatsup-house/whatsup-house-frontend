@@ -85,7 +85,13 @@ function PaymentContent() {
   const purchase = isGuestPurchase ? guestPurchase : memberPurchase
 
   if (!isInitialized || (!isGuestPurchase && !isLoggedIn) || isLoading) {
-    return <div className="flex justify-center py-24"><LoadingSpinner size="lg" /></div>
+    return (
+      <div className="min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background">
+        <div className="flex justify-center py-24 md:max-w-[680px] md:mx-auto md:px-6">
+          <LoadingSpinner size="lg" />
+        </div>
+      </div>
+    )
   }
 
   const products = productsQuery.data ?? []
@@ -156,163 +162,179 @@ function PaymentContent() {
   }
 
   return (
-    <div className="min-h-screen bg-background px-5 py-6">
-      <div className={`flex items-center gap-2 ${displayPass || isDepositFlow ? 'mb-5' : 'mb-2'}`}><Ticket size={22} className="text-primary" /><h1 className="text-xl font-bold">우연한 식탁 이용권</h1></div>
-      {!(displayPass || isDepositFlow) && <p className="text-sm text-tag-text mb-6">원하는 이용권을 선택해 주세요.</p>}
-      {displayPass ? (
-        isPaymentComplete ? (
-          <>
-            <Card className="p-5 mb-4 bg-primary-light">
-              <p className="text-xs font-bold text-primary mb-2">입금완료</p>
-              <p className="font-bold text-lg">{displayPass.productLabel} 결제가 완료됐어요</p>
-              {displayPass.applicationId && !displayPass.validUntil && <p className="text-sm text-tag-text mt-2">이번 모임에 이용권 1회가 자동 사용됐어요.</p>}
-            </Card>
-            <Card className="p-5 mb-5">
-              {displayPass.validUntil ? (
-                <div className="flex items-center justify-between gap-3">
-                  <span className="text-sm text-tag-text">{t('validUntil')}</span>
-                  <strong className="text-lg text-primary">{formatLocalizedShortDate(displayPass.validUntil, locale)}</strong>
-                </div>
-              ) : (
-                <div className="flex items-center justify-between">
-                  <span className="text-sm text-tag-text">남은 이용권</span>
-                  <strong className="text-lg text-primary">{displayPass.remainingCount}회</strong>
-                </div>
-              )}
-              {displayPass.applicationId && (
-                <div className="flex items-center justify-between border-t border-tag-bg pt-4 mt-4">
-                  <span className="text-sm text-tag-text">신청 상태</span>
-                  <strong>참가 확정</strong>
-                </div>
-              )}
-            </Card>
-            <Button
-              variant="primary"
-              size="lg"
-              className="w-full"
-              onClick={() => {
-                if (!displayPass.applicationId) {
-                  goBack()
-                } else if (data?.gatheringId) {
-                  const query = bookingNumber
-                    ? `bookingNumber=${encodeURIComponent(bookingNumber)}`
-                    : data.applicationId ? `applicationId=${encodeURIComponent(data.applicationId)}` : ''
-                  router.push(`/gatherings/${data.gatheringId}/apply/confirmed${query ? `?${query}` : ''}`)
-                }
-              }}
-              disabled={Boolean(displayPass.applicationId) && !data?.gatheringId}
-            >
-              {displayPass.applicationId ? '예약 확정 페이지로 이동' : t('backToApply')}
-            </Button>
-          </>
-        ) : (
-          <>
-            <Card className="p-5 mb-4">
-              <p className="font-bold text-lg">{displayPass.productLabel} 구매 요청이 접수됐어요</p>
-            </Card>
-            <PaymentPendingPanel
-              gatheringId={gatheringId}
-              payerName={profile?.name ?? null}
-              deadline={displayPass.paymentDeadline}
-              items={[
-                { label: displayPass.productLabel, amount: displayPass.purchaseAmount },
-                ...(depositDue > 0 ? [{ label: t('deposit'), amount: depositDue }] : []),
-              ]}
-            />
-          </>
-        )
-      ) : isDepositFlow ? (
-        deposit?.status === 'PENDING' ? (
-          <>
-            <Card className="p-5 mb-4">
-              <p className="font-bold text-lg">{t('depositOnlyTitle')}</p>
-              <p className="text-sm text-tag-text mt-2">{t('depositOnlyDescription')}</p>
-            </Card>
-            <PaymentPendingPanel
-              gatheringId={gatheringId}
-              payerName={profile?.name ?? null}
-              items={[{ label: t('deposit'), amount: deposit.amount }]}
-            />
-          </>
-        ) : (
-          <>
-            <Card className="p-5 mb-5 bg-primary-light">
-              <p className="text-xs font-bold text-primary mb-2">입금완료</p>
-              <p className="font-bold text-lg">{t('depositConfirmed')}</p>
-            </Card>
-            <Button variant="primary" size="lg" className="w-full" onClick={() => router.push('/mypage?tab=applications')}>
-              {t('viewMyApplications')}
-            </Button>
-          </>
-        )
-      ) : (
-        <>
-          {products.length === 0 ? (
-            <Card className="p-5 mb-5 text-sm text-tag-text">현재 구매 가능한 이용권 상품이 없어요.</Card>
-          ) : (
-          <div className="grid grid-cols-2 gap-3 mb-5" role="group" aria-label={t('selectLabel')}>
-            {membership?.validUntil && (
-              <button
-                type="button"
-                aria-pressed={useMembership}
-                onClick={() => setSelected(MEMBERSHIP_OPTION)}
-                className={`relative col-span-2 text-left rounded-card border p-4 ${useMembership ? 'border-primary bg-primary-light' : 'border-tag-bg bg-card'}`}
+    <div className="min-h-screen lg:min-h-0 bg-background">
+      <div className="px-5 py-6 md:max-w-[680px] md:mx-auto md:px-6 md:py-8 lg:py-10">
+        <div className={`flex items-center gap-2 ${displayPass || isDepositFlow ? 'mb-5' : 'mb-2'}`}><Ticket size={22} className="text-primary" /><h1 className="text-xl lg:text-2xl font-bold">우연한 식탁 이용권</h1></div>
+        {!(displayPass || isDepositFlow) && <p className="text-sm text-tag-text mb-6">원하는 이용권을 선택해 주세요.</p>}
+        {displayPass ? (
+          isPaymentComplete ? (
+            <>
+              <Card className="p-5 mb-4 bg-primary-light lg:p-6 lg:border lg:border-primary/20">
+                <p className="text-xs font-bold text-primary mb-2">입금완료</p>
+                <p className="font-bold text-lg">{displayPass.productLabel} 결제가 완료됐어요</p>
+                {displayPass.applicationId && !displayPass.validUntil && <p className="text-sm text-tag-text mt-2">이번 모임에 이용권 1회가 자동 사용됐어요.</p>}
+              </Card>
+              <Card className="p-5 mb-5 lg:p-6 lg:border lg:border-tag-bg/60">
+                {displayPass.validUntil ? (
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="text-sm text-tag-text">{t('validUntil')}</span>
+                    <strong className="text-lg text-primary">{formatLocalizedShortDate(displayPass.validUntil, locale)}</strong>
+                  </div>
+                ) : (
+                  <div className="flex items-center justify-between">
+                    <span className="text-sm text-tag-text">남은 이용권</span>
+                    <strong className="text-lg text-primary">{displayPass.remainingCount}회</strong>
+                  </div>
+                )}
+                {displayPass.applicationId && (
+                  <div className="flex items-center justify-between border-t border-tag-bg pt-4 mt-4">
+                    <span className="text-sm text-tag-text">신청 상태</span>
+                    <strong>참가 확정</strong>
+                  </div>
+                )}
+              </Card>
+              <Button
+                variant="primary"
+                size="lg"
+                className="w-full cursor-pointer"
+                onClick={() => {
+                  if (!displayPass.applicationId) {
+                    goBack()
+                  } else if (data?.gatheringId) {
+                    const query = bookingNumber
+                      ? `bookingNumber=${encodeURIComponent(bookingNumber)}`
+                      : data.applicationId ? `applicationId=${encodeURIComponent(data.applicationId)}` : ''
+                    router.push(`/gatherings/${data.gatheringId}/apply/confirmed${query ? `?${query}` : ''}`)
+                  }
+                }}
+                disabled={Boolean(displayPass.applicationId) && !data?.gatheringId}
               >
-                {useMembership && <Check size={16} className="absolute right-3 top-3 text-primary" />}
-                <p className="font-bold pr-5">{t('useMembership')}</p>
-                <p className="mt-1 text-sm text-primary font-semibold">
-                  {t('membershipRemaining', { date: formatLocalizedShortDate(membership.validUntil, locale), days: daysUntil(membership.validUntil) })}
-                </p>
-                <p className="mt-1 text-xs text-tag-text">{depositDue > 0 ? t('membershipDepositOnly', { amount: depositDue.toLocaleString() }) : t('membershipNoPayment')}</p>
-              </button>
+                {displayPass.applicationId ? '예약 확정 페이지로 이동' : t('backToApply')}
+              </Button>
+            </>
+          ) : (
+            <>
+              <Card className="p-5 mb-4 lg:p-6 lg:border lg:border-tag-bg/60">
+                <p className="font-bold text-lg">{displayPass.productLabel} 구매 요청이 접수됐어요</p>
+              </Card>
+              <PaymentPendingPanel
+                gatheringId={gatheringId}
+                payerName={profile?.name ?? null}
+                deadline={displayPass.paymentDeadline}
+                items={[
+                  { label: displayPass.productLabel, amount: displayPass.purchaseAmount },
+                  ...(depositDue > 0 ? [{ label: t('deposit'), amount: depositDue }] : []),
+                ]}
+              />
+            </>
+          )
+        ) : isDepositFlow ? (
+          deposit?.status === 'PENDING' ? (
+            <>
+              <Card className="p-5 mb-4 lg:p-6 lg:border lg:border-tag-bg/60">
+                <p className="font-bold text-lg">{t('depositOnlyTitle')}</p>
+                <p className="text-sm text-tag-text mt-2">{t('depositOnlyDescription')}</p>
+              </Card>
+              <PaymentPendingPanel
+                gatheringId={gatheringId}
+                payerName={profile?.name ?? null}
+                items={[{ label: t('deposit'), amount: deposit.amount }]}
+              />
+            </>
+          ) : (
+            <>
+              <Card className="p-5 mb-5 bg-primary-light lg:p-6 lg:border lg:border-primary/20">
+                <p className="text-xs font-bold text-primary mb-2">입금완료</p>
+                <p className="font-bold text-lg">{t('depositConfirmed')}</p>
+              </Card>
+              <Button variant="primary" size="lg" className="w-full cursor-pointer" onClick={() => router.push('/mypage?tab=applications')}>
+                {t('viewMyApplications')}
+              </Button>
+            </>
+          )
+        ) : (
+          <>
+            {products.length === 0 ? (
+              <Card className="p-5 mb-5 text-sm text-tag-text lg:p-6 lg:border lg:border-tag-bg/60">현재 구매 가능한 이용권 상품이 없어요.</Card>
+            ) : (
+            <div className="grid grid-cols-2 gap-3 lg:gap-4 mb-5" role="group" aria-label={t('selectLabel')}>
+              {membership?.validUntil && (
+                <button
+                  type="button"
+                  aria-pressed={useMembership}
+                  onClick={() => setSelected(MEMBERSHIP_OPTION)}
+                  className={`relative col-span-2 text-left rounded-card border p-4 lg:p-5 cursor-pointer transition-colors ${useMembership ? 'border-primary bg-primary-light' : 'border-tag-bg bg-card hover:border-primary/40'}`}
+                >
+                  {useMembership && <Check size={16} className="absolute right-3 top-3 text-primary" />}
+                  <p className="font-bold pr-5">{t('useMembership')}</p>
+                  <p className="mt-1 text-sm text-primary font-semibold">
+                    {t('membershipRemaining', { date: formatLocalizedShortDate(membership.validUntil, locale), days: daysUntil(membership.validUntil) })}
+                  </p>
+                  <p className="mt-1 text-xs text-tag-text">{depositDue > 0 ? t('membershipDepositOnly', { amount: depositDue.toLocaleString() }) : t('membershipNoPayment')}</p>
+                </button>
+              )}
+              {products.map((item) => {
+                const active = selectedProductId === item.id
+                const label = item.name.replace(/^우연한 식탁\s*/, '')
+                const isPeriod = isMembershipProduct(item) && !!item.periodMonths
+                const description = isPeriod
+                  ? t('periodDescription')
+                  : item.sessionCount === 1 ? '이번 모임만 가볍게 참여해요' : `${item.sessionCount}번 참여할 계획이라면 편리해요`
+                return <button key={item.id} type="button" aria-pressed={active} onClick={() => setSelected(item.id)} className={`relative text-left rounded-card border p-4 lg:p-5 cursor-pointer transition-colors ${active ? 'border-primary bg-primary-light' : 'border-tag-bg bg-card hover:border-primary/40'}`}>
+                  {active && <Check size={16} className="absolute right-3 top-3 text-primary" />}
+                  <p className="font-bold pr-5">{label}</p>
+                  <p className="text-lg font-bold text-primary mt-2">{item.price.toLocaleString()}원</p>
+                  {isPeriod && <p className="text-xs font-semibold text-foreground mt-1">{t('perMonth', { amount: Math.round(item.price / item.periodMonths!).toLocaleString() })}</p>}
+                  <p className="text-xs text-tag-text mt-2">{description}</p>
+                </button>
+              })}
+            </div>
             )}
-            {products.map((item) => {
-              const active = selectedProductId === item.id
-              const label = item.name.replace(/^우연한 식탁\s*/, '')
-              const isPeriod = isMembershipProduct(item) && !!item.periodMonths
-              const description = isPeriod
-                ? t('periodDescription')
-                : item.sessionCount === 1 ? '이번 모임만 가볍게 참여해요' : `${item.sessionCount}번 참여할 계획이라면 편리해요`
-              return <button key={item.id} type="button" aria-pressed={active} onClick={() => setSelected(item.id)} className={`relative text-left rounded-card border p-4 ${active ? 'border-primary bg-primary-light' : 'border-tag-bg bg-card'}`}>
-                {active && <Check size={16} className="absolute right-3 top-3 text-primary" />}
-                <p className="font-bold pr-5">{label}</p>
-                <p className="text-lg font-bold text-primary mt-2">{item.price.toLocaleString()}원</p>
-                {isPeriod && <p className="text-xs font-semibold text-foreground mt-1">{t('perMonth', { amount: Math.round(item.price / item.periodMonths!).toLocaleString() })}</p>}
-                <p className="text-xs text-tag-text mt-2">{description}</p>
-              </button>
-            })}
-          </div>
-          )}
-          {depositDue > 0 && !useMembership && (
-            <p className="mb-4 rounded-input bg-tag-bg px-4 py-3 text-sm text-tag-text">{t('depositNote', { amount: depositDue.toLocaleString() })}</p>
-          )}
-          <PaymentPolicyNotice />
-          {restriction && !useMembership && (
-            <Card className="p-4 mb-4 text-sm text-tag-text">{t(`restricted.${restriction}`)}</Card>
-          )}
-          <Button variant="primary" size="lg" className="w-full" disabled={!useMembership && (!canPurchase || !product)} isLoading={purchase.isPending} onClick={submit}>{useMembership ? t('applyWithMembership') : `${product?.name ?? '이용권'} 구매 요청`}</Button>
-        </>
-      )}
-      {profile?.isDemo && demoTarget && (
-        <DemoDepositButton
-          amount={demoTarget.amount}
-          applicationId={demoTarget.applicationId}
-          passId={demoTarget.passId}
-          isSettled={pendingDemoTarget === null}
-          onHoldChange={handleDemoHold}
-          targetName={(demoTarget.passId ? displayPass?.productLabel : (diningApplication?.gathering.title ?? gatheringDetail.data?.title)) ?? null}
-        />
-      )}
-      {/* 입금 완료 화면은 위 '돌아가기'가 같은 곳으로 가므로 겹쳐 그리지 않는다 */}
-      {validReturnUrl && !(isPaymentComplete && !displayPass?.applicationId) && (
-        <Button variant="outlined" size="lg" className="w-full mt-3" onClick={goBack}>
-          {validReturnUrl.includes('/apply') ? '신청 화면으로 돌아가기' : t('backToApply')}
-        </Button>
-      )}
+            {depositDue > 0 && !useMembership && (
+              <p className="mb-4 rounded-input bg-tag-bg px-4 py-3 text-sm text-tag-text">{t('depositNote', { amount: depositDue.toLocaleString() })}</p>
+            )}
+            <div className="lg:[&>div]:p-5 lg:[&>div]:border lg:[&>div]:border-tag-bg/60">
+              <PaymentPolicyNotice />
+            </div>
+            {restriction && !useMembership && (
+              <Card className="p-4 mb-4 text-sm text-tag-text lg:border lg:border-tag-bg/60">{t(`restricted.${restriction}`)}</Card>
+            )}
+            <Button variant="primary" size="lg" className="w-full cursor-pointer" disabled={!useMembership && (!canPurchase || !product)} isLoading={purchase.isPending} onClick={submit}>{useMembership ? t('applyWithMembership') : `${product?.name ?? '이용권'} 구매 요청`}</Button>
+          </>
+        )}
+        {profile?.isDemo && demoTarget && (
+          <DemoDepositButton
+            amount={demoTarget.amount}
+            applicationId={demoTarget.applicationId}
+            passId={demoTarget.passId}
+            isSettled={pendingDemoTarget === null}
+            onHoldChange={handleDemoHold}
+            targetName={(demoTarget.passId ? displayPass?.productLabel : (diningApplication?.gathering.title ?? gatheringDetail.data?.title)) ?? null}
+          />
+        )}
+        {/* 입금 완료 화면은 위 '돌아가기'가 같은 곳으로 가므로 겹쳐 그리지 않는다 */}
+        {validReturnUrl && !(isPaymentComplete && !displayPass?.applicationId) && (
+          <Button variant="outlined" size="lg" className="w-full mt-3 cursor-pointer" onClick={goBack}>
+            {validReturnUrl.includes('/apply') ? '신청 화면으로 돌아가기' : t('backToApply')}
+          </Button>
+        )}
+      </div>
     </div>
   )
 }
 
 export default function RandomTablePaymentPage() {
-  return <Suspense fallback={<div className="flex justify-center py-24"><LoadingSpinner size="lg" /></div>}><PaymentContent /></Suspense>
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background">
+          <div className="flex justify-center py-24 md:max-w-[680px] md:mx-auto md:px-6">
+            <LoadingSpinner size="lg" />
+          </div>
+        </div>
+      }
+    >
+      <PaymentContent />
+    </Suspense>
+  )
 }
