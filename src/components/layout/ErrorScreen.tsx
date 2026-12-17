@@ -1,5 +1,6 @@
 import AppShell from '@/components/layout/AppShell'
 import TopNav from '@/components/layout/TopNav'
+import DesktopFooter from '@/components/layout/DesktopFooter'
 import BottomNav from '@/components/layout/BottomNav'
 import ErrorView from '@/components/layout/ErrorView'
 
@@ -18,9 +19,10 @@ export default function ErrorScreen(props: ErrorScreenProps) {
   return (
     <AppShell>
       <TopNav />
-      <main className="flex-1">
+      <main className="flex-1 flex flex-col justify-center">
         <ErrorView {...props} />
       </main>
+      <DesktopFooter />
       <BottomNav />
     </AppShell>
   )

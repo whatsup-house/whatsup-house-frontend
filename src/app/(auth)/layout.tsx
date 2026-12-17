@@ -3,6 +3,8 @@
 import { usePathname } from 'next/navigation'
 import AppShell from '@/components/layout/AppShell'
 import BottomNav from '@/components/layout/BottomNav'
+import DesktopFooter from '@/components/layout/DesktopFooter'
+import DesktopHeader from '@/components/layout/DesktopHeader'
 import TopNav from '@/components/layout/TopNav'
 import ToastHost from '@/components/ui/ToastHost'
 
@@ -24,6 +26,7 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
       <AppShell>
         <TopNav />
         <main className="flex-1">{children}</main>
+        <DesktopFooter />
         <BottomNav />
       </AppShell>
     )
@@ -31,8 +34,9 @@ export default function AuthLayout({ children }: { children: React.ReactNode }) 
 
   return (
     <AppShell>
+      <DesktopHeader />
       <div className="flex-1">{children}</div>
-      {pathname === '/login' && <BottomNav />}
+      <DesktopFooter />
     </AppShell>
   )
 }

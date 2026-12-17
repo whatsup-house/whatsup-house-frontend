@@ -17,28 +17,34 @@ export default function WelcomePageClient() {
   const searchParams = useSearchParams()
   const returnUrl = searchParams.get('returnUrl')
   const redirectTo = safeReturnUrl(returnUrl)
+  const desktopRedirectTo = redirectTo.startsWith('/welcome') ? '/' : redirectTo
   const loginHref = returnUrl ? `/login?returnUrl=${encodeURIComponent(returnUrl)}` : '/login'
 
+  // 웰컴 랜딩은 모바일 전용. 데스크탑(lg 이상)에서 직접 진입하거나 뷰포트가 커지면 즉시 내보낸다.
   useEffect(() => {
     markWelcomeSeen()
-  }, [])
 
-  // 웰컴 랜딩은 모바일 전용. 데스크탑(lg↑)에서 직접 진입하면 즉시 내보낸다.
-  useEffect(() => {
-    if (isDesktopViewport()) {
-      router.replace(redirectTo)
+    const mediaQuery = window.matchMedia('(min-width: 1024px)')
+    const handleRedirectIfDesktop = () => {
+      if (mediaQuery.matches || isDesktopViewport()) {
+        router.replace(desktopRedirectTo)
+      }
     }
-  }, [router, redirectTo])
+
+    handleRedirectIfDesktop()
+    mediaQuery.addEventListener('change', handleRedirectIfDesktop)
+    return () => mediaQuery.removeEventListener('change', handleRedirectIfDesktop)
+  }, [router, desktopRedirectTo])
 
   return (
     <main className="relative min-h-screen overflow-hidden bg-foreground text-white lg:hidden">
-      <AuthOnlyRedirect redirectTo={redirectTo} />
+      <AuthOnlyRedirect redirectTo={desktopRedirectTo} />
       <Image
         src="/assets/host-1.jpg"
         alt={t('hostAlt')}
         fill
         priority
-        sizes="390px"
+        sizes="(max-width: 1023px) 100vw, 390px"
         className="object-cover object-[60%_center]"
       />
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[200px] bg-gradient-to-b from-black/45 to-transparent" />
@@ -53,7 +59,7 @@ export default function WelcomePageClient() {
         </p>
       </section>
 
-      <section className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 px-6 pb-9">
+      <section className="absolute inset-x-0 bottom-0 z-10 flex flex-col gap-2.5 px-6 pb-9 md:mx-auto md:w-full md:max-w-[420px]">
         <Link
           href={loginHref}
           className="flex min-h-[52px] w-full items-center justify-center rounded-button bg-primary px-5 py-4 text-[15px] font-bold text-white shadow-[0_6px_20px_rgba(0,0,0,0.18)]"

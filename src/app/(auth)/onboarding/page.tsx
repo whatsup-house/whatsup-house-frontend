@@ -115,8 +115,8 @@ export default function OnboardingPage() {
   if (!mounted || !step1Data) return null
 
   return (
-    <div className="min-h-screen bg-background">
-      <header className="sticky top-0 z-30 bg-card/85 backdrop-blur-md border-b border-tag-bg/50">
+    <div className="min-h-screen lg:min-h-0 bg-background">
+      <header className="sticky top-0 z-30 lg:hidden bg-card/85 backdrop-blur-md border-b border-tag-bg/50">
         <div className="flex items-center px-4 py-3">
           <button
             onClick={handleBack}
@@ -131,77 +131,99 @@ export default function OnboardingPage() {
         </div>
       </header>
 
-      <div className="flex justify-center gap-2 pt-6 pb-2">
-        <div className="w-2.5 h-2.5 rounded-full bg-primary opacity-30" />
-        <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-      </div>
+      <div className="md:flex md:flex-col md:px-6">
+        <div className="md:my-10 md:mx-auto md:w-full md:max-w-[520px] md:rounded-card md:border md:border-tag-bg/60 md:bg-card md:p-8 md:shadow-sm lg:my-12 lg:p-10">
+          <div className="hidden lg:flex items-center mb-3">
+            <button
+              type="button"
+              onClick={handleBack}
+              className="min-w-[44px] min-h-[44px] -ml-2 flex items-center justify-center rounded-full hover:bg-tag-bg/60 transition-colors cursor-pointer"
+              aria-label={tCommon('back')}
+            >
+              <ArrowLeft size={20} className="text-foreground" />
+            </button>
+            <h1 className="flex-1 text-center text-xl font-bold text-foreground pr-9">
+              {tCommon('register')}
+            </h1>
+          </div>
 
-      <div className="px-6 pt-4 pb-10 flex flex-col gap-6">
-        <p className="text-center text-sm text-tag-text">{t('intro')}</p>
+          <div className="flex justify-center gap-2 pt-6 pb-2 md:pt-0 md:pb-4">
+            <div className="w-2.5 h-2.5 rounded-full bg-primary opacity-30" />
+            <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+          </div>
 
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium text-foreground">
-            {t('bioLabel')} <span className="text-tag-text font-normal">{t('optional')}</span>
-          </label>
-          <input
-            value={bio}
-            onChange={(e) => setBio(e.target.value)}
-            placeholder={t('bioPlaceholder')}
-            maxLength={500}
-            className="w-full px-4 py-3 rounded-input border border-tag-bg bg-card text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-          />
-        </div>
+          <div className="px-6 pt-4 pb-10 md:p-0 flex flex-col gap-6">
+            <p className="text-center text-sm text-tag-text">{t('intro')}</p>
 
-        <div className="flex flex-col gap-1">
-          <label className="text-sm font-medium text-foreground">
-            {t('instagramLabel')} <span className="text-tag-text font-normal">{t('optional')}</span>
-          </label>
-          <input
-            value={instagramId}
-            onChange={(e) => setInstagramId(e.target.value)}
-            placeholder={t('instagramPlaceholder')}
-            maxLength={100}
-            className="w-full px-4 py-3 rounded-input border border-tag-bg bg-card text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
-          />
-        </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-sm font-medium text-foreground">
+                {t('bioLabel')} <span className="text-tag-text font-normal">{t('optional')}</span>
+              </label>
+              <input
+                value={bio}
+                onChange={(e) => setBio(e.target.value)}
+                placeholder={t('bioPlaceholder')}
+                maxLength={500}
+                className="w-full px-4 py-3 rounded-input border border-tag-bg md:border-tag-text/20 bg-card md:bg-background/60 text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+              />
+            </div>
 
-        <div>
-          <label className="text-sm font-medium text-foreground block mb-2">{t('jobLabel')}</label>
-          <JobSelect value={job} onChange={setJob} />
-        </div>
+            <div className="flex flex-col gap-1">
+              <label className="text-sm font-medium text-foreground">
+                {t('instagramLabel')} <span className="text-tag-text font-normal">{t('optional')}</span>
+              </label>
+              <input
+                value={instagramId}
+                onChange={(e) => setInstagramId(e.target.value)}
+                placeholder={t('instagramPlaceholder')}
+                maxLength={100}
+                className="w-full px-4 py-3 rounded-input border border-tag-bg md:border-tag-text/20 bg-card md:bg-background/60 text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+              />
+            </div>
 
-        <div>
-          <label className="text-sm font-medium text-foreground block mb-2">{t('mbtiLabel')}</label>
-          <MbtiSelector
-            value={mbti}
-            onSelect={handleMbtiSelect}
-            resultText={mbtiString ? t('mbtiResult', { mbti: mbtiString }) : undefined}
-          />
-        </div>
+            <div>
+              <label className="text-sm font-medium text-foreground block mb-2">{t('jobLabel')}</label>
+              <JobSelect
+                value={job}
+                onChange={setJob}
+                triggerClassName="md:bg-background/60 md:border-tag-text/20"
+              />
+            </div>
 
-        {formError && (
-          <p className="text-sm text-primary text-center">{formError}</p>
-        )}
+            <div>
+              <label className="text-sm font-medium text-foreground block mb-2">{t('mbtiLabel')}</label>
+              <MbtiSelector
+                value={mbti}
+                onSelect={handleMbtiSelect}
+                resultText={mbtiString ? t('mbtiResult', { mbti: mbtiString }) : undefined}
+              />
+            </div>
 
-        <div className="flex gap-3 mt-2">
-          <Button
-            type="button"
-            variant="outlined"
-            size="lg"
-            className="flex-1"
-            onClick={handleBack}
-          >
-            {tCommon('previous')}
-          </Button>
-          <Button
-            variant="primary"
-            size="lg"
-            className="flex-1"
-            onClick={handleSubmit}
-            isLoading={registerAndLogin.isPending}
-          >
-            {tCommon('start')}
-          </Button>
+            {formError && (
+              <p className="text-sm text-primary text-center">{formError}</p>
+            )}
+
+            <div className="flex gap-3 mt-2">
+              <Button
+                type="button"
+                variant="outlined"
+                size="lg"
+                className="flex-1 cursor-pointer"
+                onClick={handleBack}
+              >
+                {tCommon('previous')}
+              </Button>
+              <Button
+                variant="primary"
+                size="lg"
+                className="flex-1 cursor-pointer"
+                onClick={handleSubmit}
+                isLoading={registerAndLogin.isPending}
+              >
+                {tCommon('start')}
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
     </div>

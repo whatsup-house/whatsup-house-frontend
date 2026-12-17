@@ -9,11 +9,12 @@ interface JobSelectProps {
   value: string
   onChange: (code: string) => void
   placeholder?: string
+  triggerClassName?: string
 }
 
-// 검색형 직업 선택 콤보박스. 직업군 헤더로 그룹된 세부직업을 검색·선택한다. (KAN-270)
+// 검색형 직업 선택 콤보박스. 직업군 헤더로 그룹된 세부직업을 검색, 선택한다. (KAN-270)
 // value/onChange는 직업 "코드"를 다룬다(라벨이 아님). 미선택은 빈 문자열.
-export default function JobSelect({ value, onChange, placeholder }: JobSelectProps) {
+export default function JobSelect({ value, onChange, placeholder, triggerClassName }: JobSelectProps) {
   const t = useTranslations('auth.onboarding.jobSelect')
   const { data: groups } = useLocalizedJobs()
   const [open, setOpen] = useState(false)
@@ -67,7 +68,7 @@ export default function JobSelect({ value, onChange, placeholder }: JobSelectPro
       <button
         type="button"
         onClick={() => setOpen((prev) => !prev)}
-        className="w-full flex items-center justify-between gap-2 px-4 py-3 rounded-input border border-tag-bg bg-card min-h-[44px] text-left focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+        className={`w-full flex items-center justify-between gap-2 px-4 py-3 rounded-input border border-tag-bg bg-card min-h-[44px] text-left cursor-pointer focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${triggerClassName ?? ''}`}
         aria-haspopup="listbox"
         aria-expanded={open}
       >
@@ -101,7 +102,7 @@ export default function JobSelect({ value, onChange, placeholder }: JobSelectPro
       </button>
 
       {open && (
-        <div className="absolute z-20 mt-1 w-full rounded-input border border-tag-bg bg-card shadow-lg overflow-hidden">
+        <div className="absolute z-30 mt-1 w-full rounded-input border border-tag-bg md:border-tag-text/20 bg-card shadow-lg overflow-hidden">
           <div className="flex items-center gap-2 px-3 py-2 border-b border-tag-bg">
             <Search size={16} className="text-tag-text" />
             <input
@@ -129,8 +130,8 @@ export default function JobSelect({ value, onChange, placeholder }: JobSelectPro
                         role="option"
                         aria-selected={value === job.code}
                         onClick={() => handleSelect(job.code)}
-                        className={`w-full text-left px-4 py-2.5 text-sm min-h-[44px] ${
-                          value === job.code ? 'bg-tag-bg text-foreground font-medium' : 'text-foreground'
+                        className={`w-full text-left px-4 py-2.5 text-sm min-h-[44px] cursor-pointer transition-colors ${
+                          value === job.code ? 'bg-tag-bg text-foreground font-medium' : 'text-foreground hover:bg-tag-bg/50'
                         }`}
                       >
                         {job.label}

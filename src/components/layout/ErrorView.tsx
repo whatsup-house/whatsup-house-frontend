@@ -34,55 +34,57 @@ export default function ErrorView({
   const handleBack = useBackNavigation('/')
 
   const primaryCls =
-    'inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-button bg-primary px-6 text-[15px] font-bold text-white transition-opacity hover:opacity-90'
+    'inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-button bg-primary px-6 text-[15px] font-bold text-white transition-opacity hover:opacity-90'
   const outlineCls =
-    'inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-button border border-tag-bg bg-card px-6 text-[15px] font-bold text-tag-text transition-colors hover:bg-tag-bg'
+    'inline-flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-button border border-tag-bg md:border-tag-text/15 bg-card px-6 text-[15px] font-bold text-tag-text transition-colors hover:bg-tag-bg'
 
   return (
-    <div className="flex min-h-[70vh] w-full flex-col items-center justify-center px-7 py-10 text-center">
-      {code && (
-        <p className="font-pixel mb-5 text-[60px] leading-none text-tag-text">{code}</p>
-      )}
-      <h1 className="mb-3 text-xl font-extrabold leading-snug tracking-tight text-foreground">
-        {title}
-      </h1>
-      <p className="mb-6 whitespace-pre-line text-sm leading-relaxed text-tag-text">
-        {description}
-      </p>
-
-      {/* eslint-disable-next-line @next/next/no-img-element -- 에러 바운더리/global-error에서도 안전하게 동작하도록 일반 img 사용 */}
-      <img src="/assets/error.png" alt={t('imageAlt')} className="mb-7 w-full max-w-[220px]" />
-
-      <div className="flex w-full max-w-[320px] flex-col gap-2.5">
-        {onRetry ? (
-          <>
-            <button type="button" onClick={onRetry} className={primaryCls}>
-              <RotateCcw size={17} />
-              {t('retry')}
-            </button>
-            {showHome && (
-              <Link href="/" className={outlineCls}>
-                <Home size={17} />
-                {t('home')}
-              </Link>
-            )}
-          </>
-        ) : (
-          <>
-            {showHome && (
-              <Link href="/" className={primaryCls}>
-                <Home size={17} />
-                {t('home')}
-              </Link>
-            )}
-            {showBack && (
-              <button type="button" onClick={handleBack} className={outlineCls}>
-                <ArrowLeft size={17} />
-                {t('previousPage')}
-              </button>
-            )}
-          </>
+    <div className="flex min-h-[70vh] w-full flex-col items-center justify-center px-7 py-10 md:py-16 text-center">
+      <div className="mx-auto flex w-full max-w-[480px] flex-col items-center">
+        {code && (
+          <p className="font-pixel mb-5 text-[60px] md:text-[72px] leading-none text-tag-text">{code}</p>
         )}
+        <h1 className="mb-3 text-xl md:text-2xl font-extrabold leading-snug tracking-tight text-foreground">
+          {title}
+        </h1>
+        <p className="mb-6 whitespace-pre-line text-sm md:text-[15px] leading-relaxed text-tag-text">
+          {description}
+        </p>
+
+        {/* eslint-disable-next-line @next/next/no-img-element -- 에러 바운더리/global-error에서도 안전하게 동작하도록 일반 img 사용 */}
+        <img src="/assets/error.png" alt={t('imageAlt')} className="mb-7 w-full max-w-[220px] md:max-w-[240px]" />
+
+        <div className="flex w-full max-w-[320px] sm:mx-auto sm:max-w-[260px] flex-col gap-2.5">
+          {onRetry ? (
+            <>
+              <button type="button" onClick={onRetry} className={primaryCls}>
+                <RotateCcw size={17} />
+                {t('retry')}
+              </button>
+              {showHome && (
+                <Link href="/" className={outlineCls}>
+                  <Home size={17} />
+                  {t('home')}
+                </Link>
+              )}
+            </>
+          ) : (
+            <>
+              {showHome && (
+                <Link href="/" className={primaryCls}>
+                  <Home size={17} />
+                  {t('home')}
+                </Link>
+              )}
+              {showBack && (
+                <button type="button" onClick={handleBack} className={outlineCls}>
+                  <ArrowLeft size={17} />
+                  {t('previousPage')}
+                </button>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   )
