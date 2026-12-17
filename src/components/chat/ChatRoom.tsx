@@ -394,13 +394,15 @@ export default function ChatRoom({ roomId, listHref = '/chat', memberActions, dr
   return (
     // 모바일은 fixed 로 뷰포트에 고정해 문서 스크롤(키보드 개폐 후 잔존 오프셋)과 무관하게 한다.
     // iOS Safari 는 interactive-widget 미지원이라 키보드가 레이아웃 뷰포트를 줄이지 않는데, fixed 가 그 완화책이다. (KAN-363)
-    // md↑는 430px 컬럼(.mobile-layout) 안에 기존처럼 흐름 배치, lg↑는 데스크탑 목업 프레임을 채운다.
-    <div className="fixed inset-0 z-40 flex flex-col bg-card md:static md:h-dvh lg:h-full">
-      <header className="flex h-14 shrink-0 items-center gap-1 border-b border-tag-bg bg-card px-1">
+    // md 이상은 흐름 배치로 전환하고, lg 이상에서는 스플릿 뷰 우측 패널(또는 관리자 프레임) 높이를 채운다.
+    <div className="fixed inset-0 z-40 flex flex-col bg-card md:static md:h-dvh lg:h-full lg:z-auto">
+      <header className={`flex h-14 shrink-0 items-center gap-1 border-b border-tag-bg bg-card px-1 ${listHref === '/chat' ? 'lg:pl-4' : ''}`}>
         <button
           type="button"
           onClick={handleBack}
-          className="flex h-10 w-10 shrink-0 items-center justify-center text-foreground transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+          className={`flex h-10 w-10 shrink-0 items-center justify-center text-foreground transition-transform duration-150 ease-out active:scale-[0.97] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary ${
+            listHref === '/chat' ? 'lg:hidden' : ''
+          }`}
           aria-label={tCommon('back')}
         >
           <ArrowLeft size={20} />

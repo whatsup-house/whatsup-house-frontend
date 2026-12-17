@@ -1,6 +1,8 @@
 'use client'
 
-import { RotateCw, X } from 'lucide-react'
+import { useRef } from 'react'
+import type { MouseEvent, PointerEvent } from 'react'
+import { MoreHorizontal, RotateCw, X } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { useLongPress } from '@/lib/hooks/useLongPress'
 import { decodeHtmlEntities } from '@/lib/utils/decodeHtmlEntities'
@@ -57,6 +59,27 @@ export default function ChatMessageBubble({
 }: ChatMessageBubbleProps) {
   const t = useTranslations('chat.message')
   const longPress = useLongPress(() => onLongPress?.())
+  const lastPointerTypeRef = useRef('')
+
+  const longPressHandlers = onLongPress
+    ? {
+        ...longPress,
+        onPointerDown: (e: PointerEvent<HTMLDivElement>) => {
+          lastPointerTypeRef.current = e.pointerType
+          longPress.onPointerDown(e)
+        },
+        onContextMenu: (e: MouseEvent<HTMLDivElement>) => {
+          if (lastPointerTypeRef.current === 'touch') {
+            longPress.onContextMenu(e)
+            return
+          }
+          e.preventDefault()
+          onLongPress()
+        },
+      }
+    : undefined
+
+  const hasMeta = status === 'failed' || unreadCount > 0 || (isEdited && !isDeleted) || !!time
 
   const bubbleTone = isDeleted
     ? 'bg-tag-bg text-foreground/40'
@@ -81,7 +104,7 @@ export default function ChatMessageBubble({
   }
 
   return (
-    <div className={`flex gap-2 px-3 ${isMine ? 'justify-end' : 'justify-start'} ${showProfile ? 'mt-3' : 'mt-1'}`}>
+    <div className={`group flex gap-2 px-3 ${isMine ? 'justify-end' : 'justify-start'} ${showProfile ? 'mt-3' : 'mt-1'}`}>
       {!isMine &&
         (showProfile ? (
           <ChatAvatar name={senderName} avatarUrl={null} isHouse={isHouseSender || isAiGenerated} size="sm" />
@@ -99,45 +122,57 @@ export default function ChatMessageBubble({
         )}
         <div className={`flex max-w-full items-end gap-1 ${isMine ? 'flex-row-reverse' : ''}`}>
           <div
-            {...(onLongPress ? longPress : {})}
+            {...longPressHandlers}
             className={`min-w-0 select-none overflow-hidden rounded-[12px] [-webkit-touch-callout:none] ${bubbleTone} ${
               status === 'sending' ? 'opacity-50' : ''
             }`}
           >
             {body}
           </div>
-          <div className={`flex shrink-0 flex-col text-xs leading-tight ${isMine ? 'items-end' : 'items-start'}`}>
-            {status === 'failed' ? (
-              <div className="flex gap-1">
-                <button
-                  type="button"
-                  onClick={onRetry}
-                  className="relative flex h-6 w-6 items-center justify-center rounded-full after:absolute after:-inset-2.5 after:content-[''] bg-tag-bg text-primary"
-                  aria-label={t('retry')}
-                >
-                  <RotateCw size={12} />
-                </button>
-                <button
-                  type="button"
-                  onClick={onDiscard}
-                  className="relative flex h-6 w-6 items-center justify-center rounded-full after:absolute after:-inset-2.5 after:content-[''] bg-tag-bg text-tag-text"
-                  aria-label={t('discard')}
-                >
-                  <X size={12} />
-                </button>
-              </div>
-            ) : (
-              <>
-                {unreadCount > 0 && (
-                  <span className="font-bold text-primary" aria-label={t('unread', { count: unreadCount })}>
-                    {unreadCount}
-                  </span>
-                )}
-                {isEdited && !isDeleted && <span className="text-tag-text/70">{t('edited')}</span>}
-                {time && <span className="text-tag-text/70">{time}</span>}
-              </>
-            )}
-          </div>
+          {hasMeta && (
+            <div className={`flex shrink-0 flex-col text-xs leading-tight ${isMine ? 'items-end' : 'items-start'}`}>
+              {status === 'failed' ? (
+                <div className="flex gap-1">
+                  <button
+                    type="button"
+                    onClick={onRetry}
+                    className="relative flex h-6 w-6 items-center justify-center rounded-full after:absolute after:-inset-2.5 after:content-[''] bg-tag-bg text-primary"
+                    aria-label={t('retry')}
+                  >
+                    <RotateCw size={12} />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onDiscard}
+                    className="relative flex h-6 w-6 items-center justify-center rounded-full after:absolute after:-inset-2.5 after:content-[''] bg-tag-bg text-tag-text"
+                    aria-label={t('discard')}
+                  >
+                    <X size={12} />
+                  </button>
+                </div>
+              ) : (
+                <>
+                  {unreadCount > 0 && (
+                    <span className="font-bold text-primary" aria-label={t('unread', { count: unreadCount })}>
+                      {unreadCount}
+                    </span>
+                  )}
+                  {isEdited && !isDeleted && <span className="text-tag-text/70">{t('edited')}</span>}
+                  {time && <span className="text-tag-text/70">{time}</span>}
+                </>
+              )}
+            </div>
+          )}
+          {onLongPress && (
+            <button
+              type="button"
+              onClick={onLongPress}
+              aria-label={t('moreActions')}
+              className="hidden h-7 w-7 shrink-0 cursor-pointer items-center justify-center self-center rounded-full text-tag-text opacity-0 transition-opacity hover:bg-tag-bg hover:text-foreground group-hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary lg:inline-flex"
+            >
+              <MoreHorizontal size={16} />
+            </button>
+          )}
         </div>
         {status === 'failed' && <span className="mt-0.5 text-xs text-primary">{t('failed')}</span>}
         {linkPreview && !isDeleted && isHttpUrl(linkPreview.url) && (

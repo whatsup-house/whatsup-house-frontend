@@ -1566,7 +1566,10 @@
       "leaveConfirmTitle": "Leave this chat?",
       "leaveConfirmDescription": "Other members won't see that you left.",
       "hidden": "Hidden from your list",
-      "left": "You left the chat"
+      "left": "You left the chat",
+      "desktopEmptyTitle": "Select a conversation",
+      "desktopEmptyDescription": "Choose a chat from the list on the left or start a 1:1 inquiry",
+      "roomActions": "{name} chat options"
     },
     "room": {
       "members": "Members",
@@ -1589,7 +1592,8 @@
       "discard": "Cancel",
       "failed": "Failed to send",
       "unread": "{count} unread",
-      "aiLabel": "AI 자동응답"
+      "aiLabel": "AI 자동응답",
+      "moreActions": "More message actions"
     },
     "system": {
       "JOINED": "{nicknames} joined",

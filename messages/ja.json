@@ -1562,7 +1562,10 @@
       "leaveConfirmTitle": "チャットを退出しますか?",
       "leaveConfirmDescription": "他のメンバーに退出の記録は残りません。",
       "hidden": "一覧から非表示にしました",
-      "left": "チャットを退出しました"
+      "left": "チャットを退出しました",
+      "desktopEmptyTitle": "チャットを選択してください",
+      "desktopEmptyDescription": "左の一覧からチャットを選ぶか、1対1のお問い合わせを始めてみてください",
+      "roomActions": "{name} チャットオプション"
     },
     "room": {
       "members": "メンバー",
@@ -1585,7 +1588,8 @@
       "discard": "送信取消",
       "failed": "送信失敗",
       "unread": "未読 {count}人",
-      "aiLabel": "AI 자동응답"
+      "aiLabel": "AI 자동응답",
+      "moreActions": "メッセージメニュー"
     },
     "system": {
       "JOINED": "{nicknames}さんが参加しました",
