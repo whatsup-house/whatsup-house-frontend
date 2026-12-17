@@ -1562,7 +1562,10 @@
       "leaveConfirmTitle": "¿Salir de este chat?",
       "leaveConfirmDescription": "Los demás miembros no verán que saliste.",
       "hidden": "Ocultado de tu lista",
-      "left": "Saliste del chat"
+      "left": "Saliste del chat",
+      "desktopEmptyTitle": "Selecciona una conversación",
+      "desktopEmptyDescription": "Elige un chat de la lista de la izquierda o inicia una consulta 1 a 1",
+      "roomActions": "Opciones del chat {name}"
     },
     "room": {
       "members": "Miembros",
@@ -1585,7 +1588,8 @@
       "discard": "Cancelar",
       "failed": "Error al enviar",
       "unread": "{count} sin leer",
-      "aiLabel": "AI 자동응답"
+      "aiLabel": "AI 자동응답",
+      "moreActions": "Más acciones del mensaje"
     },
     "system": {
       "JOINED": "{nicknames} {count, plural, one {se unió} other {se unieron}}",

@@ -1562,7 +1562,10 @@
       "leaveConfirmTitle": "要退出聊天吗?",
       "leaveConfirmDescription": "其他成员不会看到你退出的记录。",
       "hidden": "已从列表中隐藏",
-      "left": "已退出聊天"
+      "left": "已退出聊天",
+      "desktopEmptyTitle": "请选择聊天室",
+      "desktopEmptyDescription": "从左侧列表选择聊天室,或发起 1 对 1 咨询",
+      "roomActions": "{name} 聊天选项"
     },
     "room": {
       "members": "聊天成员",
@@ -1585,7 +1588,8 @@
       "discard": "取消发送",
       "failed": "发送失败",
       "unread": "{count}人未读",
-      "aiLabel": "AI 자동응답"
+      "aiLabel": "AI 자동응답",
+      "moreActions": "更多消息操作"
     },
     "system": {
       "JOINED": "{nicknames}加入了聊天",
