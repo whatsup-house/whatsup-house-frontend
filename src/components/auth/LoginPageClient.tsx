@@ -51,11 +51,11 @@ export default function LoginPageClient() {
   const hasLoginError = loginMutation.isError
 
   return (
-    <div className="bg-background">
+    <div className="bg-background md:flex md:flex-col md:px-6">
       <AuthOnlyRedirect redirectTo={returnUrl} />
 
-      <div className="flex min-h-[calc(100vh-120px)] flex-col px-7 pb-4 pt-9 lg:min-h-0">
-        <section className="mb-9 flex flex-col items-center text-center">
+      <div className="flex min-h-[calc(100vh-120px)] flex-col px-7 pb-4 pt-9 md:my-10 md:mx-auto md:min-h-0 md:w-full md:max-w-[480px] md:rounded-card md:border md:border-tag-bg/60 md:bg-card md:p-8 md:shadow-sm lg:my-12 lg:p-10">
+        <section className="mb-9 flex flex-col items-center text-center md:mb-7">
           <Image
             src="/assets/whatsup-logo.png"
             alt={tCommon('brand')}
@@ -71,7 +71,7 @@ export default function LoginPageClient() {
 
         <form onSubmit={handleSubmit(onSubmit)} className="flex flex-col">
           {isWithdrawn && (
-            <div className="mb-4 rounded-card bg-card px-4 py-3 text-center text-xs font-medium text-tag-text">
+            <div className="mb-4 rounded-card bg-card px-4 py-3 text-center text-xs font-medium text-tag-text md:border md:border-tag-bg/60 md:bg-background">
               {t('withdrawnNotice')}
             </div>
           )}
@@ -84,8 +84,8 @@ export default function LoginPageClient() {
                 placeholder={t('emailPlaceholder')}
                 autoComplete="username"
                 aria-invalid={errors.email || hasLoginError ? true : undefined}
-                className={`w-full rounded-[10px] border bg-card px-4 py-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-tag-text/70 focus:border-primary focus:ring-2 focus:ring-primary/30 ${
-                  errors.email || hasLoginError ? 'border-primary' : 'border-tag-bg'
+                className={`w-full rounded-[10px] border bg-card px-4 py-3.5 text-sm text-foreground outline-none transition-colors placeholder:text-tag-text/70 focus:border-primary focus:ring-2 focus:ring-primary/30 md:bg-background/60 ${
+                  errors.email || hasLoginError ? 'border-primary' : 'border-tag-bg md:border-tag-text/20'
                 }`}
                 {...register('email')}
               />
@@ -99,8 +99,8 @@ export default function LoginPageClient() {
                   placeholder={t('passwordPlaceholder')}
                   autoComplete="current-password"
                   aria-invalid={errors.password || hasLoginError ? true : undefined}
-                  className={`w-full rounded-[10px] border bg-card py-3.5 pl-4 pr-12 text-sm text-foreground outline-none transition-colors placeholder:text-tag-text/70 focus:border-primary focus:ring-2 focus:ring-primary/30 ${
-                    errors.password || hasLoginError ? 'border-primary' : 'border-tag-bg'
+                  className={`w-full rounded-[10px] border bg-card py-3.5 pl-4 pr-12 text-sm text-foreground outline-none transition-colors placeholder:text-tag-text/70 focus:border-primary focus:ring-2 focus:ring-primary/30 md:bg-background/60 ${
+                    errors.password || hasLoginError ? 'border-primary' : 'border-tag-bg md:border-tag-text/20'
                   }`}
                   {...register('password')}
                 />
@@ -108,7 +108,7 @@ export default function LoginPageClient() {
                   type="button"
                   onClick={() => setShowPassword((v) => !v)}
                   aria-label={showPassword ? t('hidePassword') : t('showPassword')}
-                  className="absolute right-1 top-1/2 flex min-h-[44px] min-w-[44px] -translate-y-1/2 items-center justify-center text-tag-text"
+                  className="absolute right-1 top-1/2 flex min-h-[44px] min-w-[44px] -translate-y-1/2 cursor-pointer items-center justify-center text-tag-text"
                 >
                   {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                 </button>
@@ -132,10 +132,10 @@ export default function LoginPageClient() {
           )}
 
           <div className="mt-2 flex justify-end gap-3 text-xs font-medium text-tag-text">
-            <Link href="/find-email" className="underline decoration-tag-text/40 underline-offset-4">
+            <Link href="/find-email" className="underline decoration-tag-text/40 underline-offset-4 hover:text-foreground">
               {t('findEmail')}
             </Link>
-            <Link href="/password-reset" className="underline decoration-tag-text/40 underline-offset-4">
+            <Link href="/password-reset" className="underline decoration-tag-text/40 underline-offset-4 hover:text-foreground">
               {t('findPassword')}
             </Link>
           </div>
@@ -143,7 +143,7 @@ export default function LoginPageClient() {
           <button
             type="submit"
             disabled={loginMutation.isPending}
-            className="mt-5 flex min-h-[52px] w-full items-center justify-center rounded-button bg-primary px-5 py-4 text-[15px] font-bold text-white shadow-[0_4px_14px_rgba(200,57,43,0.25)] disabled:opacity-60"
+            className="mt-5 flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-button bg-primary px-5 py-4 text-[15px] font-bold text-white shadow-[0_4px_14px_rgba(200,57,43,0.25)] transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loginMutation.isPending ? t('submitting') : t('submit')}
           </button>
@@ -153,7 +153,7 @@ export default function LoginPageClient() {
           type="button"
           onClick={() => demoMutation.mutate()}
           disabled={demoMutation.isPending}
-          className="mt-3 flex min-h-[52px] w-full items-center justify-center rounded-button border border-primary px-5 py-4 text-[15px] font-bold text-primary disabled:opacity-60"
+          className="mt-3 flex min-h-[52px] w-full cursor-pointer items-center justify-center rounded-button border border-primary px-5 py-4 text-[15px] font-bold text-primary transition-colors hover:bg-primary-light disabled:cursor-not-allowed disabled:opacity-60"
         >
           {demoMutation.isPending ? t('demoStarting') : t('demoStart')}
         </button>
@@ -173,7 +173,7 @@ export default function LoginPageClient() {
 
         <Link
           href="/guest"
-          className="block w-full pb-5 text-center text-[13px] font-bold text-primary underline underline-offset-4"
+          className="block w-full pb-5 text-center text-[13px] font-bold text-primary underline underline-offset-4 md:pb-0"
         >
           비회원 이용내역 조회
         </Link>

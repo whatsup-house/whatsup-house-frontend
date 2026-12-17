@@ -181,13 +181,13 @@ function BirthDateCalendar({
   }
 
   return (
-    <div className={`bg-card rounded-card p-4 border ${error ? 'border-primary' : 'border-tag-bg/50'}`}>
+    <div className={`bg-card md:bg-background/60 rounded-card p-4 border ${error ? 'border-primary' : 'border-tag-bg/50 md:border-tag-text/20'}`}>
       <div className="flex items-center justify-between mb-4">
         <button
           type="button"
           onClick={() => moveMonth(firstDay.subtract(1, 'month'))}
           disabled={!canGoPrev}
-          className="p-1 min-w-[44px] min-h-[44px] flex items-center justify-center disabled:opacity-30"
+          className="p-1 min-w-[44px] min-h-[44px] flex items-center justify-center cursor-pointer disabled:cursor-not-allowed disabled:opacity-30"
           aria-label={t('previousMonth')}
         >
           <ChevronLeft size={20} className="text-tag-text" />
@@ -197,7 +197,7 @@ function BirthDateCalendar({
           <select
             value={year}
             onChange={(e) => changeYear(Number(e.target.value))}
-            className="h-9 rounded-input border border-tag-bg bg-background px-2 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            className="h-9 rounded-input border border-tag-bg md:border-tag-text/20 bg-background md:bg-card px-2 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             aria-label={t('yearSelect')}
           >
             {birthYears.map((birthYear) => (
@@ -207,7 +207,7 @@ function BirthDateCalendar({
           <select
             value={month}
             onChange={(e) => changeMonth(Number(e.target.value))}
-            className="h-9 rounded-input border border-tag-bg bg-background px-2 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
+            className="h-9 rounded-input border border-tag-bg md:border-tag-text/20 bg-background md:bg-card px-2 text-sm font-semibold text-foreground focus:outline-none focus:ring-2 focus:ring-primary"
             aria-label={t('monthSelect')}
           >
             {Array.from({ length: 12 }, (_, i) => i + 1).map((birthMonth) => {
@@ -691,317 +691,326 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="flex justify-center gap-2 pt-6 pb-2">
-        <div className="w-2.5 h-2.5 rounded-full bg-primary" />
-        <div className="w-2.5 h-2.5 rounded-full bg-primary opacity-30" />
-      </div>
+    <div className="min-h-screen lg:min-h-0 bg-background md:flex md:flex-col md:px-6">
+      <div className="md:my-10 md:mx-auto md:w-full md:max-w-[520px] md:rounded-card md:border md:border-tag-bg/60 md:bg-card md:p-8 md:shadow-sm lg:my-12 lg:p-10">
+        <h1 className="hidden lg:block text-center text-xl font-bold text-foreground mb-3">
+          {t('title')}
+        </h1>
+        <div className="flex justify-center gap-2 pt-6 pb-2 md:pt-0 md:pb-4">
+          <div className="w-2.5 h-2.5 rounded-full bg-primary" />
+          <div className="w-2.5 h-2.5 rounded-full bg-primary opacity-30" />
+        </div>
 
-      <div className="px-6 pt-4 pb-10">
-        <form onSubmit={handleSubmit(handleValid)} className="flex flex-col gap-5">
-          {/* 0. 이름 (항상 노출) */}
-          <Input
-            label={t('nameLabel')}
-            requiredMark
-            placeholder={t('namePlaceholder')}
-            {...register('name')}
-            error={errors.name?.message}
-          />
+        <div className="px-6 pt-4 pb-10 md:p-0">
+          <form onSubmit={handleSubmit(handleValid)} className="flex flex-col gap-5">
+            {/* 0. 이름 (항상 노출) */}
+            <Input
+              label={t('nameLabel')}
+              requiredMark
+              placeholder={t('namePlaceholder')}
+              {...register('name')}
+              error={errors.name?.message}
+              className={`md:bg-background/60 ${errors.name ? '' : 'md:border-tag-text/20'}`}
+            />
 
-          {/* 1. 성별 */}
-          {visible(1) && (
-            <div ref={(node) => { fieldRefs.current[1] = node }} className="animate-field-reveal flex flex-col gap-2">
-              <p id="register-gender-label" className="text-sm font-medium text-foreground">
-                {t('genderLabel')}<span className="text-primary"> *</span>
-              </p>
-              <div role="group" aria-labelledby="register-gender-label" className="flex gap-2">
-                {GENDER_OPTIONS.map((option) => (
-                  <button
-                    key={option.value}
-                    type="button"
-                    aria-pressed={genderValue === option.value}
-                    onClick={() => setValue('gender', option.value, { shouldValidate: true })}
-                    className={`flex-1 py-2.5 rounded-input text-sm font-medium transition-colors min-h-[44px] ${genderValue === option.value ? 'bg-primary text-white' : 'bg-tag-bg text-tag-text'}`}
-                  >
-                    {t(option.labelKey)}
-                  </button>
-                ))}
+            {/* 1. 성별 */}
+            {visible(1) && (
+              <div ref={(node) => { fieldRefs.current[1] = node }} className="animate-field-reveal flex flex-col gap-2">
+                <p id="register-gender-label" className="text-sm font-medium text-foreground">
+                  {t('genderLabel')}<span className="text-primary"> *</span>
+                </p>
+                <div role="group" aria-labelledby="register-gender-label" className="flex gap-2">
+                  {GENDER_OPTIONS.map((option) => (
+                    <button
+                      key={option.value}
+                      type="button"
+                      aria-pressed={genderValue === option.value}
+                      onClick={() => setValue('gender', option.value, { shouldValidate: true })}
+                      className={`flex-1 py-2.5 rounded-input text-sm font-medium transition-colors min-h-[44px] cursor-pointer ${genderValue === option.value ? 'bg-primary text-white' : 'bg-tag-bg text-tag-text hover:bg-tag-bg/80'}`}
+                    >
+                      {t(option.labelKey)}
+                    </button>
+                  ))}
+                </div>
+                {errors.gender && <p className="text-xs text-primary">{errors.gender.message}</p>}
               </div>
-              {errors.gender && <p className="text-xs text-primary">{errors.gender.message}</p>}
-            </div>
-          )}
+            )}
 
-          {/* 2. 생년월일 + 만 나이 표시 */}
-          {visible(2) && (
-            <div ref={(node) => { fieldRefs.current[2] = node }} className="animate-field-reveal flex flex-col gap-1">
-              <label htmlFor="register-birth-date" className="text-sm font-medium text-foreground">
-                {t('birthDateLabel')}<span className="text-primary"> *</span>
-              </label>
-              <input type="hidden" {...register('birthDate')} />
-              <div className="relative">
-                <input
-                  id="register-birth-date"
-                  aria-invalid={errors.birthDate ? true : undefined}
-                  value={birthDateInputValue}
-                  onChange={(e) => handleBirthDateInputChange(e.target.value)}
-                  inputMode="numeric"
-                  maxLength={10}
-                  placeholder="YYYY.MM.DD"
-                  className={`w-full px-4 py-3 pr-12 rounded-input border bg-card text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${errors.birthDate ? 'border-primary' : 'border-tag-bg'}`}
+            {/* 2. 생년월일 + 만 나이 표시 */}
+            {visible(2) && (
+              <div ref={(node) => { fieldRefs.current[2] = node }} className="animate-field-reveal flex flex-col gap-1">
+                <label htmlFor="register-birth-date" className="text-sm font-medium text-foreground">
+                  {t('birthDateLabel')}<span className="text-primary"> *</span>
+                </label>
+                <input type="hidden" {...register('birthDate')} />
+                <div className="relative">
+                  <input
+                    id="register-birth-date"
+                    aria-invalid={errors.birthDate ? true : undefined}
+                    value={birthDateInputValue}
+                    onChange={(e) => handleBirthDateInputChange(e.target.value)}
+                    inputMode="numeric"
+                    maxLength={10}
+                    placeholder="YYYY.MM.DD"
+                    className={`w-full px-4 py-3 pr-12 rounded-input border bg-card md:bg-background/60 text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${errors.birthDate ? 'border-primary' : 'border-tag-bg md:border-tag-text/20'}`}
+                  />
+                  <button
+                    type="button"
+                    onClick={toggleBirthCalendar}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center text-tag-text cursor-pointer"
+                    aria-label={isBirthCalendarOpen ? t('calendar.closeBirth') : t('calendar.openBirth')}
+                  >
+                    <CalendarDays size={19} />
+                  </button>
+                </div>
+                {isBirthCalendarOpen && (
+                  <div ref={birthCalendarPanelRef} className="animate-field-reveal pt-2">
+                    <BirthDateCalendar
+                      selectedDate={birthDateValue}
+                      calendarMonth={birthCalendarMonth}
+                      error={errors.birthDate?.message}
+                      onSelectDate={handleBirthDateSelect}
+                      onChangeMonth={(month) => setBirthCalendarMonthValue(month.format('YYYY-MM-DD'))}
+                    />
+                  </div>
+                )}
+                {errors.birthDate && (
+                  <p className="text-xs text-primary pl-1">{errors.birthDate.message}</p>
+                )}
+                {birthValid && (
+                  <p className="text-xs text-tag-text pl-1">{t('agePreview', { age: agePreview })}</p>
+                )}
+              </div>
+            )}
+
+            {/* 3. 닉네임 */}
+            {visible(3) && (
+              <div ref={(node) => { fieldRefs.current[3] = node }} className="animate-field-reveal flex flex-col gap-1">
+                <Input
+                  label={t('nicknameLabel')}
+                  requiredMark
+                  placeholder={t('nicknamePlaceholder')}
+                  {...register('nickname')}
+                  error={errors.nickname?.message}
+                  className={`md:bg-background/60 ${errors.nickname ? '' : 'md:border-tag-text/20'}`}
                 />
-                <button
-                  type="button"
-                  onClick={toggleBirthCalendar}
-                  className="absolute right-2 top-1/2 -translate-y-1/2 min-w-[40px] min-h-[40px] flex items-center justify-center text-tag-text"
-                  aria-label={isBirthCalendarOpen ? t('calendar.closeBirth') : t('calendar.openBirth')}
-                >
-                  <CalendarDays size={19} />
-                </button>
+                {debouncedNickname.length >= 2 && (
+                  isCheckingNickname ? (
+                    <p className="text-xs text-tag-text pl-1">{t('checking')}</p>
+                  ) : isNicknameCheckError ? (
+                    <p className="text-xs text-tag-text pl-1">{t('duplicateCheckFailed')}</p>
+                  ) : nicknameAvailable === true ? (
+                    <p className="text-xs text-green-600 pl-1">{t('nicknameAvailable')}</p>
+                  ) : nicknameAvailable === false ? (
+                    <p className="text-xs text-primary pl-1">{tCommon('errors.NICKNAME_ALREADY_EXISTS')}</p>
+                  ) : null
+                )}
               </div>
-              {isBirthCalendarOpen && (
-                <div ref={birthCalendarPanelRef} className="animate-field-reveal pt-2">
-                  <BirthDateCalendar
-                    selectedDate={birthDateValue}
-                    calendarMonth={birthCalendarMonth}
-                    error={errors.birthDate?.message}
-                    onSelectDate={handleBirthDateSelect}
-                    onChangeMonth={(month) => setBirthCalendarMonthValue(month.format('YYYY-MM-DD'))}
-                  />
-                </div>
-              )}
-              {errors.birthDate && (
-                <p className="text-xs text-primary pl-1">{errors.birthDate.message}</p>
-              )}
-              {birthValid && (
-                <p className="text-xs text-tag-text pl-1">{t('agePreview', { age: agePreview })}</p>
-              )}
-            </div>
-          )}
+            )}
 
-          {/* 3. 닉네임 */}
-          {visible(3) && (
-            <div ref={(node) => { fieldRefs.current[3] = node }} className="animate-field-reveal flex flex-col gap-1">
-              <Input
-                label={t('nicknameLabel')}
-                requiredMark
-                placeholder={t('nicknamePlaceholder')}
-                {...register('nickname')}
-                error={errors.nickname?.message}
-              />
-              {debouncedNickname.length >= 2 && (
-                isCheckingNickname ? (
-                  <p className="text-xs text-tag-text pl-1">{t('checking')}</p>
-                ) : isNicknameCheckError ? (
-                  <p className="text-xs text-tag-text pl-1">{t('duplicateCheckFailed')}</p>
-                ) : nicknameAvailable === true ? (
-                  <p className="text-xs text-green-600 pl-1">{t('nicknameAvailable')}</p>
-                ) : nicknameAvailable === false ? (
-                  <p className="text-xs text-primary pl-1">{tCommon('errors.NICKNAME_ALREADY_EXISTS')}</p>
-                ) : null
-              )}
-            </div>
-          )}
-
-          {/* 4. 이메일(아이디) */}
-          {visible(4) && (
-            <div ref={(node) => { fieldRefs.current[4] = node }} className="animate-field-reveal flex flex-col gap-1">
-              <Input
-                label={t('emailLabel')}
-                requiredMark
-                type="email"
-                placeholder={t('emailPlaceholder')}
-                {...register('email')}
-                error={errors.email?.message}
-              />
-              {!errors.email && debouncedEmail.length > 0 && (
-                isCheckingEmail ? (
-                  <p className="text-xs text-tag-text pl-1">{t('checking')}</p>
-                ) : isEmailCheckError ? (
-                  <p className="text-xs text-tag-text pl-1">{t('duplicateCheckFailed')}</p>
-                ) : emailAvailable === true ? (
-                  <p className="text-xs text-green-600 pl-1">{t('emailAvailable')}</p>
-                ) : emailAvailable === false ? (
-                  <p className="text-xs text-primary pl-1">{tCommon('errors.EMAIL_ALREADY_EXISTS')}</p>
-                ) : null
-              )}
-              {EMAIL_REGEX.test(emailValue) && emailAvailable === true && (
-                <div className="mt-2 flex flex-col gap-2">
-                  <Button
-                    type="button"
-                    variant="outlined"
-                    size="default"
-                    onClick={requestEmailCode}
-                    disabled={emailBusy || emailVerificationReady}
-                  >
-                    {emailVerificationReady ? '이메일 인증 완료' : emailRequested ? '인증번호 재발송' : '인증번호 요청'}
-                  </Button>
-                  {emailRequested && !emailVerificationReady && (
-                    <div className="flex flex-col gap-1">
-                      <div className="flex items-center gap-2">
-                        <div className="relative min-w-0 flex-1">
-                          <input
-                            value={emailCode}
-                            onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                            inputMode="numeric"
-                            placeholder="6자리 인증번호"
-                            className="w-full rounded-input border border-tag-bg bg-card px-4 py-3 pr-16 text-sm"
-                          />
-                          {secondsLeft > 0 && (
-                            <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold tabular-nums text-primary">
-                              {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
-                            </span>
-                          )}
+            {/* 4. 이메일(아이디) */}
+            {visible(4) && (
+              <div ref={(node) => { fieldRefs.current[4] = node }} className="animate-field-reveal flex flex-col gap-1">
+                <Input
+                  label={t('emailLabel')}
+                  requiredMark
+                  type="email"
+                  placeholder={t('emailPlaceholder')}
+                  {...register('email')}
+                  error={errors.email?.message}
+                  className={`md:bg-background/60 ${errors.email ? '' : 'md:border-tag-text/20'}`}
+                />
+                {!errors.email && debouncedEmail.length > 0 && (
+                  isCheckingEmail ? (
+                    <p className="text-xs text-tag-text pl-1">{t('checking')}</p>
+                  ) : isEmailCheckError ? (
+                    <p className="text-xs text-tag-text pl-1">{t('duplicateCheckFailed')}</p>
+                  ) : emailAvailable === true ? (
+                    <p className="text-xs text-green-600 pl-1">{t('emailAvailable')}</p>
+                  ) : emailAvailable === false ? (
+                    <p className="text-xs text-primary pl-1">{tCommon('errors.EMAIL_ALREADY_EXISTS')}</p>
+                  ) : null
+                )}
+                {EMAIL_REGEX.test(emailValue) && emailAvailable === true && (
+                  <div className="mt-2 flex flex-col gap-2">
+                    <Button
+                      type="button"
+                      variant="outlined"
+                      size="default"
+                      onClick={requestEmailCode}
+                      disabled={emailBusy || emailVerificationReady}
+                    >
+                      {emailVerificationReady ? '이메일 인증 완료' : emailRequested ? '인증번호 재발송' : '인증번호 요청'}
+                    </Button>
+                    {emailRequested && !emailVerificationReady && (
+                      <div className="flex flex-col gap-1">
+                        <div className="flex items-center gap-2">
+                          <div className="relative min-w-0 flex-1">
+                            <input
+                              value={emailCode}
+                              onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                              inputMode="numeric"
+                              placeholder="6자리 인증번호"
+                              className="w-full rounded-input border border-tag-bg md:border-tag-text/20 bg-card md:bg-background/60 px-4 py-3 pr-16 text-sm text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                            />
+                            {secondsLeft > 0 && (
+                              <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold tabular-nums text-primary">
+                                {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
+                              </span>
+                            )}
+                          </div>
+                          <Button
+                            type="button"
+                            variant="primary"
+                            size="default"
+                            onClick={confirmEmailCode}
+                            disabled={emailBusy || secondsLeft === 0}
+                          >
+                            확인
+                          </Button>
                         </div>
-                        <Button
-                          type="button"
-                          variant="primary"
-                          size="default"
-                          onClick={confirmEmailCode}
-                          disabled={emailBusy || secondsLeft === 0}
-                        >
-                          확인
-                        </Button>
+                        {secondsLeft === 0 && <p className="text-xs text-tag-text">인증번호가 만료됐어요. 재발송해주세요.</p>}
                       </div>
-                      {secondsLeft === 0 && <p className="text-xs text-tag-text">인증번호가 만료됐어요. 재발송해주세요.</p>}
-                    </div>
-                  )}
-                  {emailVerificationReady && <p className="text-xs text-green-600 pl-1">이메일 인증이 완료됐어요.</p>}
-                  {emailVerificationError && <p className="text-xs text-primary pl-1">{emailVerificationError}</p>}
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* 5. 비밀번호 + 비밀번호 확인 (동시 노출) */}
-          {visible(5) && (
-            <div ref={(node) => { fieldRefs.current[5] = node }} className="animate-field-reveal flex flex-col gap-5">
-              <div className="flex flex-col gap-1">
-                <label htmlFor="register-password" className="text-sm font-medium text-foreground">
-                  {t('passwordLabel')}<span className="text-primary"> *</span>
-                </label>
-                <div className="relative">
-                  <input
-                    id="register-password"
-                    type={showPassword ? 'text' : 'password'}
-                    placeholder={t('passwordPlaceholder')}
-                    className={`w-full px-4 py-3 pr-12 rounded-input border bg-card text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${password.length > 0 && !passwordValid ? 'border-primary' : 'border-tag-bg'}`}
-                    {...register('password')}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPassword(!showPassword)}
-                    aria-label={showPassword ? t('hidePassword') : t('showPassword')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-tag-text"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
-                </div>
-                {password.length > 0 && (
-                  passwordValid
-                    ? <p className="text-xs text-green-600 pl-1">{t('passwordAvailable')}</p>
-                    : <p className="text-xs text-primary pl-1">{t('validation.password')}</p>
+                    )}
+                    {emailVerificationReady && <p className="text-xs text-green-600 pl-1">이메일 인증이 완료됐어요.</p>}
+                    {emailVerificationError && <p className="text-xs text-primary pl-1">{emailVerificationError}</p>}
+                  </div>
                 )}
               </div>
+            )}
 
-              <div className="flex flex-col gap-1">
-                <label htmlFor="register-password-confirm" className="text-sm font-medium text-foreground">
-                  {t('passwordConfirmLabel')}<span className="text-primary"> *</span>
-                </label>
-                <div className="relative">
-                  <input
-                    id="register-password-confirm"
-                    type={showPasswordConfirm ? 'text' : 'password'}
-                    placeholder={t('passwordConfirmPlaceholder')}
-                    className={`w-full px-4 py-3 pr-12 rounded-input border bg-card text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${passwordConfirmValue.length > 0 && !confirmMatch ? 'border-primary' : 'border-tag-bg'}`}
-                    {...register('passwordConfirm')}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
-                    aria-label={showPasswordConfirm ? t('hidePassword') : t('showPassword')}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-tag-text"
-                  >
-                    {showPasswordConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
-                </div>
-                {passwordConfirmValue.length > 0 && (
-                  confirmMatch
-                    ? <p className="text-xs text-green-600 pl-1">{t('passwordMatch')}</p>
-                    : <p className="text-xs text-primary pl-1">{t('validation.passwordMismatch')}</p>
-                )}
-              </div>
-            </div>
-          )}
-
-          {/* 6. 연락처 (필수) */}
-          {visible(6) && (
-            <div ref={(node) => { fieldRefs.current[6] = node }} className="animate-field-reveal">
-              <Input
-                label={t('phoneLabel')}
-                requiredMark
-                type="tel"
-                placeholder={t('phonePlaceholder')}
-                {...register('phone')}
-                error={errors.phone?.message}
-              />
-            </div>
-          )}
-
-          {/* 7. 약관 동의 */}
-          {visible(7) && (
-            <div ref={(node) => { fieldRefs.current[7] = node }} className="animate-field-reveal bg-card rounded-card p-4 flex flex-col gap-3 border border-tag-bg/50">
-              <button
-                type="button"
-                onClick={toggleAll}
-                className="flex items-center gap-3 min-h-[44px]"
-              >
-                <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${allChecked ? 'border-primary bg-primary' : 'border-tag-bg'}`}>
-                  {allChecked && <span className="text-white text-xs">✓</span>}
-                </div>
-                <span className="text-sm font-semibold text-foreground">{t('terms.all')}</span>
-              </button>
-              <div className="h-px bg-tag-bg" />
-              {TERMS.map((term) => (
-                <div key={term.id} className="flex min-h-[44px] items-center gap-3">
-                  <button
-                    type="button"
-                    onClick={() => toggleTerm(term.id)}
-                    className="flex min-h-[44px] flex-1 items-center gap-3 text-left"
-                    aria-pressed={!!checkedTerms[term.id]}
-                  >
-                    <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${checkedTerms[term.id] ? 'border-primary bg-primary' : 'border-tag-bg'}`}>
-                      {checkedTerms[term.id] && <span className="text-white text-xs">✓</span>}
-                    </div>
-                    <span className="text-sm text-tag-text">{t(term.labelKey)}</span>
-                  </button>
-                  {term.policyId && (
+            {/* 5. 비밀번호 + 비밀번호 확인 (동시 노출) */}
+            {visible(5) && (
+              <div ref={(node) => { fieldRefs.current[5] = node }} className="animate-field-reveal flex flex-col gap-5">
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="register-password" className="text-sm font-medium text-foreground">
+                    {t('passwordLabel')}<span className="text-primary"> *</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="register-password"
+                      type={showPassword ? 'text' : 'password'}
+                      placeholder={t('passwordPlaceholder')}
+                      className={`w-full px-4 py-3 pr-12 rounded-input border bg-card md:bg-background/60 text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${password.length > 0 && !passwordValid ? 'border-primary' : 'border-tag-bg md:border-tag-text/20'}`}
+                      {...register('password')}
+                    />
                     <button
                       type="button"
-                      onClick={() => setPolicyModal(term.policyId ?? null)}
-                      className="min-h-[44px] shrink-0 text-xs font-semibold text-primary"
-                      aria-label={t(`policies.${term.policyId}.viewFullLabel`)}
+                      onClick={() => setShowPassword(!showPassword)}
+                      aria-label={showPassword ? t('hidePassword') : t('showPassword')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-tag-text cursor-pointer"
                     >
-                      {t('policies.viewFull')}
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                     </button>
+                  </div>
+                  {password.length > 0 && (
+                    passwordValid
+                      ? <p className="text-xs text-green-600 pl-1">{t('passwordAvailable')}</p>
+                      : <p className="text-xs text-primary pl-1">{t('validation.password')}</p>
                   )}
                 </div>
-              ))}
-            </div>
-          )}
 
-          {/* 다음 버튼 — 모든 필수 항목 충족 시에만 활성화 */}
-          {visible(7) && (
-            <Button
-              type="submit"
-              variant="primary"
-              size="lg"
-              className="w-full mt-2 animate-field-reveal"
-              disabled={!allFilled || (debouncedNickname.length >= 2 && isCheckingNickname) || isCheckingEmail}
-            >
-              {tCommon('next')}
-            </Button>
-          )}
-        </form>
+                <div className="flex flex-col gap-1">
+                  <label htmlFor="register-password-confirm" className="text-sm font-medium text-foreground">
+                    {t('passwordConfirmLabel')}<span className="text-primary"> *</span>
+                  </label>
+                  <div className="relative">
+                    <input
+                      id="register-password-confirm"
+                      type={showPasswordConfirm ? 'text' : 'password'}
+                      placeholder={t('passwordConfirmPlaceholder')}
+                      className={`w-full px-4 py-3 pr-12 rounded-input border bg-card md:bg-background/60 text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${passwordConfirmValue.length > 0 && !confirmMatch ? 'border-primary' : 'border-tag-bg md:border-tag-text/20'}`}
+                      {...register('passwordConfirm')}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => setShowPasswordConfirm(!showPasswordConfirm)}
+                      aria-label={showPasswordConfirm ? t('hidePassword') : t('showPassword')}
+                      className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-tag-text cursor-pointer"
+                    >
+                      {showPasswordConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                  {passwordConfirmValue.length > 0 && (
+                    confirmMatch
+                      ? <p className="text-xs text-green-600 pl-1">{t('passwordMatch')}</p>
+                      : <p className="text-xs text-primary pl-1">{t('validation.passwordMismatch')}</p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {/* 6. 연락처 (필수) */}
+            {visible(6) && (
+              <div ref={(node) => { fieldRefs.current[6] = node }} className="animate-field-reveal">
+                <Input
+                  label={t('phoneLabel')}
+                  requiredMark
+                  type="tel"
+                  placeholder={t('phonePlaceholder')}
+                  {...register('phone')}
+                  error={errors.phone?.message}
+                  className={`md:bg-background/60 ${errors.phone ? '' : 'md:border-tag-text/20'}`}
+                />
+              </div>
+            )}
+
+            {/* 7. 약관 동의 */}
+            {visible(7) && (
+              <div ref={(node) => { fieldRefs.current[7] = node }} className="animate-field-reveal bg-card md:bg-background/60 rounded-card p-4 flex flex-col gap-3 border border-tag-bg/50 md:border-tag-text/15">
+                <button
+                  type="button"
+                  onClick={toggleAll}
+                  className="flex items-center gap-3 min-h-[44px] cursor-pointer"
+                >
+                  <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${allChecked ? 'border-primary bg-primary' : 'border-tag-bg md:border-tag-text/30'}`}>
+                    {allChecked && <span className="text-white text-xs">✓</span>}
+                  </div>
+                  <span className="text-sm font-semibold text-foreground">{t('terms.all')}</span>
+                </button>
+                <div className="h-px bg-tag-bg md:bg-tag-text/15" />
+                {TERMS.map((term) => (
+                  <div key={term.id} className="flex min-h-[44px] items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => toggleTerm(term.id)}
+                      className="flex min-h-[44px] flex-1 items-center gap-3 text-left cursor-pointer"
+                      aria-pressed={!!checkedTerms[term.id]}
+                    >
+                      <div className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 ${checkedTerms[term.id] ? 'border-primary bg-primary' : 'border-tag-bg md:border-tag-text/30'}`}>
+                        {checkedTerms[term.id] && <span className="text-white text-xs">✓</span>}
+                      </div>
+                      <span className="text-sm text-tag-text">{t(term.labelKey)}</span>
+                    </button>
+                    {term.policyId && (
+                      <button
+                        type="button"
+                        onClick={() => setPolicyModal(term.policyId ?? null)}
+                        className="min-h-[44px] shrink-0 text-xs font-semibold text-primary cursor-pointer hover:underline"
+                        aria-label={t(`policies.${term.policyId}.viewFullLabel`)}
+                      >
+                        {t('policies.viewFull')}
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+
+            {/* 다음 버튼 - 모든 필수 항목 충족 시에만 활성화 */}
+            {visible(7) && (
+              <Button
+                type="submit"
+                variant="primary"
+                size="lg"
+                className="w-full mt-2 animate-field-reveal cursor-pointer"
+                disabled={!allFilled || (debouncedNickname.length >= 2 && isCheckingNickname) || isCheckingEmail}
+              >
+                {tCommon('next')}
+              </Button>
+            )}
+          </form>
+        </div>
       </div>
       <PolicyModal
         policyId={policyModal}
