@@ -10,7 +10,7 @@ test.describe('피드 탭', () => {
 
     const first = page.locator('[data-feed-index="0"]')
     await expect(first.getByText('whatsup.house')).toBeVisible()
-    await expect(page.locator('nav').getByRole('link', { name: '피드' })).toHaveClass(/text-primary/)
+    await expect(page.locator('nav:visible').getByRole('link', { name: '피드' })).toHaveClass(/text-primary/)
 
     // 캡션은 2줄로 잘리고(브라우저 기본 말줄임) 탭하면 펼쳐진다. 별도 '더 보기' 라벨은 없다
     const caption = first.getByTestId('feed-caption')

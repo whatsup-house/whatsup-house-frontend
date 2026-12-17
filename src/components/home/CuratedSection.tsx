@@ -129,7 +129,7 @@ export default function CuratedSection() {
                         className={`object-cover transition-transform duration-300 group-hover:scale-[1.03] ${
                           isRandomTable ? 'object-[center_32%]' : ''
                         }`}
-                        sizes="(min-width: 1024px) 290px, 45vw"
+                        sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, 47vw"
                       />
                     )}
                     <span

@@ -331,7 +331,7 @@ export default function GatheringTypeCardView() {
                     alt={card.title}
                     className="object-cover"
                     style={card.gatheringType === 'RANDOM_TABLE' ? { objectPosition: 'center 32%' } : undefined}
-                    sizes="(min-width: 1024px) 280px, (min-width: 768px) 33vw, 50vw"
+                    sizes="(min-width: 1280px) 290px, (min-width: 1024px) 23vw, (min-width: 768px) 33vw, 50vw"
                   />
                 ) : (
                   <div className="h-full w-full bg-tag-bg" />

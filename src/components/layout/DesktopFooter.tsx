@@ -154,7 +154,7 @@ export default function DesktopFooter() {
           </div>
         </div>
 
-        <div className="border-t border-tag-bg/60 pt-6 mt-10 flex items-center justify-between text-xs text-tag-text/80">
+        <div className="border-t border-tag-bg/60 pt-6 mt-10 flex items-center justify-between gap-4 text-xs text-tag-text/80">
           <p>{t('copyright')}</p>
           <p>{t('tagline')}</p>
         </div>

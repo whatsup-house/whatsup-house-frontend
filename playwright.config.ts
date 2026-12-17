@@ -1,5 +1,8 @@
 import { defineConfig, devices } from '@playwright/test'
 
+const PORT = process.env.PLAYWRIGHT_PORT ?? '3000'
+const BASE_URL = `http://localhost:${PORT}`
+
 export default defineConfig({
   testDir: './e2e',
   outputDir: './e2e/test-results',
@@ -9,7 +12,7 @@ export default defineConfig({
   workers: 1,
   reporter: [['html', { outputFolder: 'e2e/report', open: 'never' }]],
   use: {
-    baseURL: 'http://localhost:3000',
+    baseURL: BASE_URL,
     screenshot: 'on',
     video: 'on',
     trace: 'on-first-retry',
@@ -34,11 +37,17 @@ export default defineConfig({
       use: { ...devices['Desktop Chrome'], viewport: { width: 1280, height: 800 } },
       testMatch: ['**/admin/**'],
     },
+    // 반응형 및 다국어 데스크탑 레이아웃 검증 (기본 1440x900)
+    {
+      name: 'responsive',
+      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+      testMatch: ['**/responsive/**'],
+    },
   ],
   webServer: {
-    command: 'npm run dev',
-    url: 'http://localhost:3000',
-    reuseExistingServer: true,
+    command: `npx next dev --port ${PORT}`,
+    url: BASE_URL,
+    reuseExistingServer: !process.env.PLAYWRIGHT_PORT,
     timeout: 120_000,
   },
 })

@@ -160,7 +160,7 @@ function MobileHeroCarousel({
               src={slide.imageUrl}
               alt={slide.title}
               className="object-cover"
-              sizes="(max-width: 390px) 100vw, 390px"
+              sizes="(max-width: 1023px) 100vw, 390px"
               onError={hideBrokenImage}
             />
             <div
