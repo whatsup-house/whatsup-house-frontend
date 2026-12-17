@@ -240,9 +240,12 @@ export default function DynamicApplicationForm({ gathering, sessionId, forceGues
   }
 
   return (
-    <form onSubmit={onSubmit} className="flex flex-col gap-6">
+    <form
+      onSubmit={onSubmit}
+      className="flex flex-col gap-6 lg:rounded-card lg:bg-card lg:p-8 lg:border lg:border-tag-bg/60 lg:shadow-sm lg:[&_input.bg-card]:bg-background lg:[&_input.bg-card:not(.border-primary):not(:focus)]:border-tag-text/20 lg:[&_textarea.bg-card]:bg-background lg:[&_textarea.bg-card:not(.border-primary):not(:focus)]:border-tag-text/20 lg:[&_button[aria-haspopup='listbox']]:bg-background lg:[&_button[aria-haspopup='listbox']:not(:focus)]:border-tag-text/20"
+    >
       {isGuestMode ? (
-        <Card className="p-4 bg-tag-bg border border-tag-bg">
+        <Card className="p-4 bg-tag-bg border border-tag-bg lg:shadow-none">
           <div className="flex items-start gap-2.5">
             <AlertTriangle size={18} className="text-primary mt-0.5 shrink-0" />
             <p className="text-sm text-tag-text">
@@ -288,7 +291,7 @@ export default function DynamicApplicationForm({ gathering, sessionId, forceGues
                   <div className="flex gap-2 items-center">
                     <div className="relative flex-1 min-w-0">
                       <input value={emailCode} onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                        inputMode="numeric" placeholder="6자리 인증번호" className="w-full px-4 py-3 pr-16 rounded-input border border-tag-bg bg-card text-sm" />
+                        inputMode="numeric" placeholder="6자리 인증번호" className="w-full px-4 py-3 pr-16 rounded-input border border-tag-bg bg-card text-sm text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent lg:bg-background lg:border-tag-text/20" />
                       {secondsLeft > 0 && (
                         <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-primary tabular-nums">
                           {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
@@ -308,12 +311,12 @@ export default function DynamicApplicationForm({ gathering, sessionId, forceGues
 
       {submitError && <p className="text-sm text-primary text-center">{submitError}</p>}
 
-      <div className="pt-2 pb-4">
+      <div className="pt-2 pb-4 lg:pb-0">
         <Button
           type="submit"
           variant="primary"
           size="lg"
-          className="w-full"
+          className="w-full cursor-pointer"
           isLoading={isPending}
           disabled={!canSubmit}
         >

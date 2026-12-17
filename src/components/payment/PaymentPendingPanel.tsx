@@ -36,7 +36,7 @@ export default function PaymentPendingPanel({ gatheringId, payerName, items, dea
 
   return (
     <>
-      <Card className="p-5 mb-4">
+      <Card className="p-5 mb-4 lg:p-6 lg:border lg:border-tag-bg/60">
         <p className="mb-2 text-xs text-tag-text">{t('account')}</p>
         <p className="break-all font-semibold">{account.text}</p>
         {account.isFallback && <p className="mt-2 text-sm text-tag-text">{t('holder', { holder: tAccount('accountHolder') })}</p>}
@@ -55,7 +55,7 @@ export default function PaymentPendingPanel({ gatheringId, payerName, items, dea
         </dl>
       </Card>
 
-      <div className="mb-4 rounded-card border-2 border-primary bg-primary-light p-4 text-center">
+      <div className="mb-4 rounded-card border-2 border-primary bg-primary-light p-4 lg:p-6 text-center">
         <p className="text-xs font-bold text-primary">{t('payerNameLabel')}</p>
         <p className="mt-1 break-all text-2xl font-bold text-foreground">{payerName ?? t('payerNameFallback')}</p>
         {deadline && (
@@ -63,7 +63,9 @@ export default function PaymentPendingPanel({ gatheringId, payerName, items, dea
         )}
       </div>
 
-      <PaymentPolicyNotice />
+      <div className="lg:[&>div]:p-5 lg:[&>div]:border lg:[&>div]:border-tag-bg/60">
+        <PaymentPolicyNotice />
+      </div>
     </>
   )
 }
