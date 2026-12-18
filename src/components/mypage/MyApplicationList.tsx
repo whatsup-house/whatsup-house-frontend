@@ -70,10 +70,10 @@ export default function MyApplicationList() {
                 setFilterStatus(tab.value)
                 setConfirmingId(null)
               }}
-              className={`shrink-0 text-sm font-medium px-4 py-1.5 rounded-full transition-colors ${
+              className={`shrink-0 text-sm font-medium px-4 py-1.5 rounded-full transition-colors cursor-pointer ${
                 filterStatus === tab.value
                   ? 'bg-primary text-white'
-                  : 'bg-tag-bg text-tag-text'
+                  : 'bg-tag-bg text-tag-text lg:hover:bg-tag-bg/80'
               }`}
             >
               {t(tab.labelKey)}
@@ -84,25 +84,25 @@ export default function MyApplicationList() {
       </div>
 
       {isLoading ? (
-        <div className="flex items-center justify-center py-12">
+        <div className="flex items-center justify-center py-12 lg:bg-card lg:rounded-card lg:border lg:border-tag-bg/60 lg:py-16">
           <p className="text-sm text-tag-text">{t('loading')}</p>
         </div>
       ) : !applications || applications.length === 0 ? (
-        <div className="flex flex-col items-center justify-center py-12 gap-2">
+        <div className="flex flex-col items-center justify-center py-12 gap-2 lg:bg-card lg:rounded-card lg:border lg:border-tag-bg/60 lg:py-16">
           <p className="text-sm text-tag-text">
             {filterStatus ? t('emptyFiltered') : t('empty')}
           </p>
           {!filterStatus && (
             <button
               onClick={() => router.push('/gatherings')}
-              className="text-sm text-primary font-medium underline"
+              className="text-sm text-primary font-medium underline cursor-pointer"
             >
               {t('browseGatherings')}
             </button>
           )}
         </div>
       ) : (
-        <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 lg:gap-4">
           {applications.map((item) => {
             const dining = item.gathering.gatheringType === 'RANDOM_TABLE' ? diningById.get(item.id) : undefined
             if (dining) {
@@ -148,7 +148,7 @@ export default function MyApplicationList() {
             return (
             <div
               key={item.id}
-              className={`bg-card rounded-card p-4 ${
+              className={`bg-card rounded-card p-4 lg:p-5 lg:border lg:border-tag-bg/60 lg:shadow-sm ${
                 clickable ? 'cursor-pointer transition-colors hover:bg-card/80' : ''
               }`}
               onClick={clickable ? goDetail : undefined}
@@ -208,14 +208,14 @@ export default function MyApplicationList() {
                       <div className="flex gap-2">
                         <button
                           onClick={() => setConfirmingId(null)}
-                          className="text-xs text-tag-text px-3 py-1.5 rounded-full bg-tag-bg"
+                          className="text-xs text-tag-text px-3 py-1.5 rounded-full bg-tag-bg cursor-pointer"
                         >
                           {t('goBack')}
                         </button>
                         <button
                           onClick={() => handleCancelConfirm(item.id)}
                           disabled={cancelMutation.isPending}
-                          className="text-xs text-primary font-medium px-3 py-1.5 rounded-full bg-primary-light disabled:opacity-50"
+                          className="text-xs text-primary font-medium px-3 py-1.5 rounded-full bg-primary-light disabled:opacity-50 cursor-pointer"
                         >
                           {cancelMutation.isPending ? t('cancelling') : t('confirmCancel')}
                         </button>
@@ -224,7 +224,7 @@ export default function MyApplicationList() {
                   ) : (
                     <button
                       onClick={() => handleCancelClick(item.id)}
-                      className="text-xs text-tag-text underline"
+                      className="text-xs text-tag-text underline hover:text-foreground transition-colors cursor-pointer"
                     >
                       {t('cancelApplication')}
                     </button>

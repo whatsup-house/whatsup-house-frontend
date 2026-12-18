@@ -1,9 +1,10 @@
 'use client'
 
 import { use } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { Calendar, ClipboardList, Clock } from 'lucide-react'
-import { useLocale } from 'next-intl'
+import { ArrowLeft, Calendar, ClipboardList, Clock } from 'lucide-react'
+import { useLocale, useTranslations } from 'next-intl'
 import { Button, Card, LoadingSpinner } from '@/components/ui'
 import { useMyApplicationDetail } from '@/lib/hooks/useApplications'
 import { useLocalizedJobs } from '@/lib/hooks/useLocalizedJobs'
@@ -54,12 +55,14 @@ function formatAnswerValue(
 function MyApplicationDetailContent({ id }: { id: string }) {
   const router = useRouter()
   const locale = useLocale()
+  const tCommon = useTranslations('common')
+  const tApp = useTranslations('mypage.applications')
   const { data: jobGroups } = useLocalizedJobs()
   const { data: detail, isLoading, isError, refetch } = useMyApplicationDetail(id)
 
   if (isLoading) {
     return (
-      <div className="flex min-h-screen items-center justify-center bg-background">
+      <div className="flex min-h-screen lg:min-h-[calc(100vh-4rem)] items-center justify-center bg-background">
         <LoadingSpinner size="lg" />
       </div>
     )
@@ -67,18 +70,30 @@ function MyApplicationDetailContent({ id }: { id: string }) {
 
   if (isError || !detail) {
     return (
-      <main className="min-h-screen bg-background px-5 py-8">
-        <Card className="p-5">
-          <p className="text-sm text-tag-text">신청 내역을 불러오지 못했어요.</p>
-          <div className="mt-5 grid grid-cols-2 gap-2">
-            <Button variant="outlined" onClick={() => router.push('/mypage?tab=applications')}>
-              목록으로
-            </Button>
-            <Button onClick={() => refetch()}>
-              다시 시도
-            </Button>
+      <main className="min-h-screen lg:min-h-0 bg-background px-5 py-8 md:px-6 lg:py-8">
+        <div className="md:max-w-[760px] md:mx-auto">
+          <div className="hidden lg:flex items-center gap-2 mb-6">
+            <Link
+              href="/mypage?tab=applications"
+              className="inline-flex h-10 w-10 -ml-2 items-center justify-center rounded-full text-foreground hover:bg-card transition-colors"
+              aria-label={tCommon('back')}
+            >
+              <ArrowLeft size={20} />
+            </Link>
+            <span className="text-2xl font-bold text-foreground">{tApp('bookingNumber')}</span>
           </div>
-        </Card>
+          <Card className="p-5 md:p-6 md:border md:border-tag-bg/60">
+            <p className="text-sm text-tag-text">신청 내역을 불러오지 못했어요.</p>
+            <div className="mt-5 grid grid-cols-2 gap-2">
+              <Button variant="outlined" className="cursor-pointer" onClick={() => router.push('/mypage?tab=applications')}>
+                목록으로
+              </Button>
+              <Button className="cursor-pointer" onClick={() => refetch()}>
+                다시 시도
+              </Button>
+            </div>
+          </Card>
+        </div>
       </main>
     )
   }
@@ -95,66 +110,79 @@ function MyApplicationDetailContent({ id }: { id: string }) {
   )
 
   return (
-    <main className="min-h-screen bg-background px-5 py-7">
-      <section className="space-y-4">
-        <Card className="border border-primary/20 bg-primary-light p-5">
-          <p className="text-xs font-bold text-primary">{status.label}</p>
-          <h1 className="mt-2 text-xl font-bold leading-snug text-foreground">{status.title}</h1>
-          <p className="mt-2 text-sm leading-relaxed text-tag-text">{status.description}</p>
-        </Card>
+    <main className="min-h-screen lg:min-h-0 bg-background px-5 py-7 md:px-6 lg:py-8">
+      <div className="md:max-w-[760px] md:mx-auto">
+        <div className="hidden lg:flex items-center gap-2 mb-6">
+          <Link
+            href="/mypage?tab=applications"
+            className="inline-flex h-10 w-10 -ml-2 items-center justify-center rounded-full text-foreground hover:bg-card transition-colors"
+            aria-label={tCommon('back')}
+          >
+            <ArrowLeft size={20} />
+          </Link>
+          <span className="text-2xl font-bold text-foreground">{tApp('bookingNumber')}</span>
+        </div>
 
-        <Card className="p-5">
-          <p className="text-xs text-tag-text">신청한 게더링</p>
-          <h2 className="mt-2 text-lg font-bold text-foreground">{detail.gathering.title}</h2>
+        <section className="space-y-4">
+          <Card className="border border-primary/20 bg-primary-light p-5 md:p-6">
+            <p className="text-xs font-bold text-primary">{status.label}</p>
+            <h1 className="mt-2 text-xl font-bold leading-snug text-foreground">{status.title}</h1>
+            <p className="mt-2 text-sm leading-relaxed text-tag-text">{status.description}</p>
+          </Card>
 
-          <div className="mt-5 space-y-3 text-sm">
-            {eventDate && (
-              <div className="flex gap-3">
-                <Calendar size={17} className="mt-0.5 shrink-0 text-tag-text" />
-                <div>
-                  <p className="text-xs text-tag-text">날짜</p>
-                  <p className="font-medium text-foreground">{eventDate}</p>
+          <Card className="p-5 md:p-6 md:border md:border-tag-bg/60">
+            <p className="text-xs text-tag-text">신청한 게더링</p>
+            <h2 className="mt-2 text-lg font-bold text-foreground">{detail.gathering.title}</h2>
+
+            <div className="mt-5 space-y-3 text-sm">
+              {eventDate && (
+                <div className="flex gap-3">
+                  <Calendar size={17} className="mt-0.5 shrink-0 text-tag-text" />
+                  <div>
+                    <p className="text-xs text-tag-text">날짜</p>
+                    <p className="font-medium text-foreground">{eventDate}</p>
+                  </div>
                 </div>
-              </div>
-            )}
-            {startTime && (
-              <div className="flex gap-3">
-                <Clock size={17} className="mt-0.5 shrink-0 text-tag-text" />
-                <div>
-                  <p className="text-xs text-tag-text">시작 시간</p>
-                  <p className="font-medium text-foreground">{startTime}</p>
+              )}
+              {startTime && (
+                <div className="flex gap-3">
+                  <Clock size={17} className="mt-0.5 shrink-0 text-tag-text" />
+                  <div>
+                    <p className="text-xs text-tag-text">시작 시간</p>
+                    <p className="font-medium text-foreground">{startTime}</p>
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-        </Card>
-
-        <Card className="p-5">
-          <div className="mb-4 flex items-center gap-2">
-            <ClipboardList size={18} className="text-primary" />
-            <h2 className="font-bold text-foreground">내가 제출한 답변</h2>
-          </div>
-
-          {detail.answers.length === 0 ? (
-            <p className="text-sm text-tag-text">제출된 답변이 없어요.</p>
-          ) : (
-            <div className="divide-y divide-tag-bg">
-              {detail.answers.map((answer) => (
-                <div key={`${answer.questionKey}-${answer.label}`} className="py-3 first:pt-0 last:pb-0">
-                  <p className="text-xs font-medium text-tag-text">{answer.label}</p>
-                  <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold leading-relaxed text-foreground">
-                    {formatAnswerValue(answer, jobLabels)}
-                  </p>
-                </div>
-              ))}
+              )}
             </div>
-          )}
-        </Card>
-      </section>
+          </Card>
 
-      <Button className="mt-6 w-full" variant="outlined" onClick={() => router.push('/mypage?tab=applications')}>
-        신청 내역으로 돌아가기
-      </Button>
+          <Card className="p-5 md:p-6 md:border md:border-tag-bg/60">
+            <div className="mb-4 flex items-center gap-2">
+              <ClipboardList size={18} className="text-primary" />
+              <h2 className="font-bold text-foreground">내가 제출한 답변</h2>
+            </div>
+
+            {detail.answers.length === 0 ? (
+              <p className="text-sm text-tag-text">제출된 답변이 없어요.</p>
+            ) : (
+              <div className="divide-y divide-tag-bg">
+                {detail.answers.map((answer) => (
+                  <div key={`${answer.questionKey}-${answer.label}`} className="py-3 first:pt-0 last:pb-0">
+                    <p className="text-xs font-medium text-tag-text">{answer.label}</p>
+                    <p className="mt-1 whitespace-pre-wrap break-words text-sm font-semibold leading-relaxed text-foreground">
+                      {formatAnswerValue(answer, jobLabels)}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </Card>
+        </section>
+
+        <Button className="mt-6 w-full cursor-pointer" variant="outlined" onClick={() => router.push('/mypage?tab=applications')}>
+          신청 내역으로 돌아가기
+        </Button>
+      </div>
     </main>
   )
 }

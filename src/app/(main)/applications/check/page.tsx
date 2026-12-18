@@ -4,8 +4,10 @@ import ApplicationCheckContent from '@/components/mypage/ApplicationCheckContent
 
 export default function ApplicationCheckPage() {
   return (
-    <Suspense fallback={<div className="flex justify-center py-20"><LoadingSpinner /></div>}>
-      <ApplicationCheckContent />
-    </Suspense>
+    <div className="min-h-screen lg:min-h-[calc(100vh-4rem)] bg-background">
+      <Suspense fallback={<div className="flex min-h-[60vh] items-center justify-center py-20"><LoadingSpinner /></div>}>
+        <ApplicationCheckContent />
+      </Suspense>
+    </div>
   )
 }

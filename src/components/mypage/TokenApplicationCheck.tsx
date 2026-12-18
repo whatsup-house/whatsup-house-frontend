@@ -16,7 +16,7 @@ export default function TokenApplicationCheck({ token }: TokenApplicationCheckPr
   }, [router, token])
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
+    <div className="flex min-h-screen lg:min-h-[calc(100vh-4rem)] items-center justify-center bg-background">
       <LoadingSpinner size="lg" />
     </div>
   )

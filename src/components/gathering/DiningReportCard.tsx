@@ -41,7 +41,7 @@ export default function DiningReportCard({ tableId, peers }: DiningReportCardPro
   }
 
   return (
-    <Card className="p-5">
+    <Card className="p-5 lg:p-6 lg:border lg:border-tag-bg/60">
       <h2 className="mb-2 flex items-center gap-2 font-bold text-foreground">
         <ShieldAlert size={18} className="text-primary" />
         {t('title')}
@@ -52,14 +52,14 @@ export default function DiningReportCard({ tableId, peers }: DiningReportCardPro
             value={targetId}
             onChange={(e) => setTargetId(e.target.value)}
             aria-label={t('selectLabel')}
-            className="min-h-[44px] min-w-0 flex-1 rounded-input border border-tag-bg bg-card px-3 text-sm text-foreground outline-none focus:border-primary"
+            className="min-h-[44px] min-w-0 flex-1 rounded-input border border-tag-bg bg-card lg:bg-background lg:border-tag-text/20 px-3 text-sm text-foreground outline-none focus:border-primary"
           >
             <option value="">{t('selectPlaceholder')}</option>
             {peers.map((peer) => (
               <option key={peer.userId} value={peer.userId}>{peer.nickname}</option>
             ))}
           </select>
-          <Button variant="outlined" size="sm" disabled={!target} onClick={() => setConfirming(true)}>
+          <Button variant="outlined" size="sm" className="cursor-pointer" disabled={!target} onClick={() => setConfirming(true)}>
             {t('button')}
           </Button>
         </div>
