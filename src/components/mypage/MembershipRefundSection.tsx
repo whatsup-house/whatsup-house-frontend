@@ -12,7 +12,7 @@ export function MembershipRefundStatus({ pass }: { pass: TicketPass }) {
   const t = useTranslations('payment.membershipRefund')
   if (!pass.refundStatus) return null
   return (
-    <div className="bg-card rounded-card px-5 py-4 flex items-center justify-between gap-3">
+    <div className="bg-card rounded-card px-5 py-4 flex items-center justify-between gap-3 lg:border lg:border-tag-bg/60 lg:shadow-sm">
       <span className="min-w-0 text-sm font-medium text-foreground">{t('statusLabel', { name: pass.productLabel })}</span>
       <span className="shrink-0 text-xs font-medium px-2 py-1 rounded-full bg-tag-bg text-tag-text">{t(`status.${pass.refundStatus}`)}</span>
     </div>
@@ -27,7 +27,7 @@ export default function MembershipRefundSection({ pass }: { pass: TicketPass }) 
   const [open, setOpen] = useState(false)
 
   return (
-    <div className="bg-card rounded-card px-5 py-4">
+    <div className="bg-card rounded-card px-5 py-4 lg:border lg:border-tag-bg/60 lg:shadow-sm">
       <div className="flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-medium text-foreground">{pass.productLabel}</p>
@@ -35,7 +35,7 @@ export default function MembershipRefundSection({ pass }: { pass: TicketPass }) 
             <p className="mt-0.5 text-xs text-tag-text">{t('validUntil', { date: formatLocalizedShortDate(pass.validUntil, locale) })}</p>
           )}
         </div>
-        <button type="button" onClick={() => setOpen(true)} className="shrink-0 min-h-[44px] px-2 text-xs text-tag-text underline">
+        <button type="button" onClick={() => setOpen(true)} className="shrink-0 min-h-[44px] px-2 text-xs text-tag-text underline hover:text-foreground transition-colors cursor-pointer">
           {t('button')}
         </button>
       </div>

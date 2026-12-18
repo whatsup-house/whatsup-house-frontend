@@ -69,7 +69,7 @@ function ResultCard({ item }: { item: ApplicationListItem }) {
           : undefined
       }
     >
-      <Card className="w-full p-5">
+      <Card className="w-full p-5 md:p-6 md:border md:border-tag-bg/60">
         <div className="flex items-center justify-end mb-4">
           <div className="flex items-center gap-1.5">
             <PaymentStatusBadge status={!isDepositPending && (item.status === 'CONFIRMED' || item.status === 'ATTENDED') ? item.paymentStatus : null} />
@@ -95,6 +95,7 @@ function ResultCard({ item }: { item: ApplicationListItem }) {
 
 export default function GuestApplicationCheck() {
   const t = useTranslations('mypage.guestApplication')
+  const tNav = useTranslations('nav.titles')
   const restoredSession = readGuestLookupSession()
 
   const [phone, setPhone] = useState(restoredSession?.phone ?? '')
@@ -183,96 +184,102 @@ export default function GuestApplicationCheck() {
   }
 
   return (
-    <div className="px-5 py-8">
-      <p className="text-sm text-tag-text mb-8">전화번호와 이메일 인증으로 신청 내역을 조회할 수 있어요.</p>
+    <div className="px-5 py-8 md:max-w-[640px] md:mx-auto md:px-6 lg:py-10">
+      <h1 className="hidden lg:block text-2xl font-bold text-foreground mb-6">{tNav('applicationCheck')}</h1>
 
-      <div className="flex flex-col gap-4">
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-1.5">{t('phone')}</label>
-          <Input
-            value={phone}
-            onChange={(e) => {
-              setPhone(normalizeGuestPhone(e.target.value))
-              if (emailVerified) {
+      <div className="md:rounded-card md:bg-card md:p-8 md:border md:border-tag-bg/60 md:shadow-sm md:[&_input.bg-card]:bg-background md:[&_input.bg-card:not(.border-primary):not(:focus)]:border-tag-text/20">
+        <p className="text-sm text-tag-text mb-8 md:mb-6">전화번호와 이메일 인증으로 신청 내역을 조회할 수 있어요.</p>
+
+        <div className="flex flex-col gap-4">
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-1.5">{t('phone')}</label>
+            <Input
+              value={phone}
+              onChange={(e) => {
+                setPhone(normalizeGuestPhone(e.target.value))
+                if (emailVerified) {
+                  setEmailVerified(false)
+                  setOverview(null)
+                  clearGuestLookupSession()
+                }
+              }}
+              placeholder="01012345678"
+              inputMode="tel"
+              className="w-full"
+              disabled={emailVerified}
+            />
+          </div>
+
+          <div>
+            <label className="block text-sm font-medium text-foreground mb-1.5">이메일</label>
+            <Input
+              value={email}
+              onChange={(e) => {
+                setEmail(e.target.value)
+                setEmailRequested(false)
                 setEmailVerified(false)
+                setEmailCode('')
+                setSecondsLeft(0)
                 setOverview(null)
                 clearGuestLookupSession()
-              }
-            }}
-            placeholder="01012345678"
-            inputMode="tel"
-            className="w-full"
-            disabled={emailVerified}
-          />
-        </div>
-
-        <div>
-          <label className="block text-sm font-medium text-foreground mb-1.5">이메일</label>
-          <Input
-            value={email}
-            onChange={(e) => {
-              setEmail(e.target.value)
-              setEmailRequested(false)
-              setEmailVerified(false)
-              setEmailCode('')
-              setSecondsLeft(0)
-              setOverview(null)
-              clearGuestLookupSession()
-            }}
-            placeholder="guest@example.com"
-            inputMode="email"
-            className="w-full"
-            disabled={emailVerified}
-          />
-        </div>
-
-        <Button
-          type="button"
-          variant="outlined"
-          size="default"
-          onClick={requestCode}
-          disabled={emailBusy || emailVerified}
-        >
-          {emailVerified ? '이메일 인증 완료' : emailRequested ? '인증번호 재발송' : '인증번호 요청'}
-        </Button>
-
-        {emailRequested && !emailVerified && (
-          <div className="flex flex-col gap-1">
-            <div className="flex gap-2 items-center">
-              <div className="relative flex-1 min-w-0">
-                <input
-                  value={emailCode}
-                  onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
-                  inputMode="numeric"
-                  placeholder="6자리 인증번호"
-                  className="w-full px-4 py-3 pr-16 rounded-input border border-tag-bg bg-card text-sm"
-                />
-                {secondsLeft > 0 && (
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-primary tabular-nums">
-                    {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
-                  </span>
-                )}
-              </div>
-              <Button
-                type="button"
-                variant="primary"
-                size="default"
-                onClick={confirmCode}
-                disabled={emailBusy || secondsLeft === 0}
-              >
-                {emailBusy ? '조회 중' : '조회'}
-              </Button>
-            </div>
-            {secondsLeft === 0 && <p className="text-xs text-tag-text">인증번호가 만료됐어요. 재발송해주세요.</p>}
+              }}
+              placeholder="guest@example.com"
+              inputMode="email"
+              className="w-full"
+              disabled={emailVerified}
+            />
           </div>
-        )}
 
-        {emailError && <p className="text-xs text-primary">{emailError}</p>}
+          <Button
+            type="button"
+            variant="outlined"
+            size="default"
+            className="cursor-pointer"
+            onClick={requestCode}
+            disabled={emailBusy || emailVerified}
+          >
+            {emailVerified ? '이메일 인증 완료' : emailRequested ? '인증번호 재발송' : '인증번호 요청'}
+          </Button>
+
+          {emailRequested && !emailVerified && (
+            <div className="flex flex-col gap-1">
+              <div className="flex gap-2 items-center">
+                <div className="relative flex-1 min-w-0">
+                  <input
+                    value={emailCode}
+                    onChange={(e) => setEmailCode(e.target.value.replace(/\D/g, '').slice(0, 6))}
+                    inputMode="numeric"
+                    placeholder="6자리 인증번호"
+                    className="w-full px-4 py-3 pr-16 rounded-input border border-tag-bg bg-card md:bg-background md:border-tag-text/20 text-sm text-foreground placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+                  />
+                  {secondsLeft > 0 && (
+                    <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-semibold text-primary tabular-nums">
+                      {Math.floor(secondsLeft / 60)}:{String(secondsLeft % 60).padStart(2, '0')}
+                    </span>
+                  )}
+                </div>
+                <Button
+                  type="button"
+                  variant="primary"
+                  size="default"
+                  className="cursor-pointer"
+                  onClick={confirmCode}
+                  disabled={emailBusy || secondsLeft === 0}
+                >
+                  {emailBusy ? '조회 중' : '조회'}
+                </Button>
+              </div>
+              {secondsLeft === 0 && <p className="text-xs text-tag-text">인증번호가 만료됐어요. 재발송해주세요.</p>}
+            </div>
+          )}
+
+          {emailError && <p className="text-xs text-primary">{emailError}</p>}
+        </div>
       </div>
 
       {overview !== null && (
         <>
-          <Card className="mt-6 p-5 bg-primary-light">
+          <Card className="mt-6 p-5 bg-primary-light md:p-6 md:border md:border-primary/15">
             <div className="flex items-center gap-2 text-primary">
               <Ticket size={20} />
               <strong>보유 이용권</strong>
@@ -287,7 +294,7 @@ export default function GuestApplicationCheck() {
           {overview.applications.length === 0 ? (
           <p className="text-sm text-tag-text text-center mt-8">{t('notFound')}</p>
         ) : (
-          <div className="mt-6 flex flex-col gap-3">
+          <div className="mt-6 flex flex-col gap-3 md:gap-4">
             {overview.applications.map((item) => (
               <ResultCard key={item.id} item={item} />
             ))}

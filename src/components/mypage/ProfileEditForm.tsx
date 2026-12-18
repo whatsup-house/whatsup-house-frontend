@@ -133,9 +133,9 @@ export default function ProfileEditForm({ profile, onDone }: ProfileEditFormProp
   }
 
   return (
-    <form onSubmit={handleSubmit(onSubmit)} className="px-4 py-5 flex flex-col gap-5 pb-10">
+    <form onSubmit={handleSubmit(onSubmit)} className="px-4 py-5 flex flex-col gap-5 pb-10 md:px-0 md:py-6 lg:pt-0 lg:pb-8">
       {/* 기본 정보 */}
-      <div>
+      <div className="md:bg-card md:rounded-card md:p-6 md:border md:border-tag-bg/60 md:shadow-sm md:[&_input.bg-card]:bg-background md:[&_input.bg-card:not(.border-primary):not(:focus)]:border-tag-text/20">
         <h2 className="mb-4 text-base font-bold text-foreground">{t('basicInfo')}</h2>
         <div className="flex flex-col gap-4">
           <Input
@@ -158,10 +158,10 @@ export default function ProfileEditForm({ profile, onDone }: ProfileEditFormProp
                   key={option.value}
                   type="button"
                   onClick={() => { setUserGender(option.value); setGenderError(null) }}
-                  className={`flex-1 py-2.5 rounded-input text-sm font-medium transition-colors min-h-[44px] ${
+                  className={`flex-1 py-2.5 rounded-input text-sm font-medium transition-colors min-h-[44px] cursor-pointer ${
                     gender === option.value
                       ? 'bg-primary text-white'
-                      : 'bg-tag-bg text-tag-text'
+                      : 'bg-tag-bg text-tag-text md:hover:bg-tag-bg/80'
                   }`}
                 >
                   {t(option.labelKey)}
@@ -187,7 +187,7 @@ export default function ProfileEditForm({ profile, onDone }: ProfileEditFormProp
       </div>
 
       {/* 추가 정보 */}
-      <div>
+      <div className="md:bg-card md:rounded-card md:p-6 md:border md:border-tag-bg/60 md:shadow-sm md:[&_input.bg-card]:bg-background md:[&_input.bg-card:not(.border-primary):not(:focus)]:border-tag-text/20 md:[&_button[aria-haspopup='listbox']]:bg-background md:[&_button[aria-haspopup='listbox']:not(:focus)]:border-tag-text/20">
         <h2 className="mb-4 text-base font-bold text-foreground">
           {t('additionalInfo')} <span className="text-sm font-normal text-tag-text">{t('optional')}</span>
         </h2>
@@ -197,7 +197,7 @@ export default function ProfileEditForm({ profile, onDone }: ProfileEditFormProp
             <textarea
               placeholder={t('bioPlaceholder')}
               {...register('bio')}
-              className="w-full px-4 py-3 rounded-input border border-tag-bg bg-card text-foreground text-sm placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none min-h-[80px]"
+              className="w-full px-4 py-3 rounded-input border border-tag-bg bg-card md:bg-background md:border-tag-text/20 text-foreground text-sm placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none min-h-[80px]"
               rows={3}
             />
             {errors.bio && <p className="text-xs text-primary pl-1">{errors.bio.message}</p>}
@@ -235,13 +235,13 @@ export default function ProfileEditForm({ profile, onDone }: ProfileEditFormProp
                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addInterest() } }}
                 placeholder={t('interestPlaceholder')}
                 maxLength={20}
-                className="flex-1 px-4 py-2.5 rounded-input border border-tag-bg bg-card text-foreground text-sm placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent min-h-[44px]"
+                className="flex-1 px-4 py-2.5 rounded-input border border-tag-bg bg-card md:bg-background md:border-tag-text/20 text-foreground text-sm placeholder:text-tag-text focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent min-h-[44px]"
               />
               <button
                 type="button"
                 onClick={addInterest}
                 disabled={!interestInput.trim() || interests.length >= 10}
-                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-input bg-tag-bg text-tag-text disabled:opacity-40"
+                className="min-w-[44px] min-h-[44px] flex items-center justify-center rounded-input bg-tag-bg text-tag-text disabled:opacity-40 cursor-pointer"
                 aria-label={t('addInterest')}
               >
                 <Plus size={18} />
@@ -258,7 +258,7 @@ export default function ProfileEditForm({ profile, onDone }: ProfileEditFormProp
                     <button
                       type="button"
                       onClick={() => removeInterest(interest)}
-                      className="ml-0.5 text-tag-text"
+                      className="ml-0.5 text-tag-text cursor-pointer"
                       aria-label={t('removeInterest', { interest })}
                     >
                       <X size={12} />
@@ -280,7 +280,7 @@ export default function ProfileEditForm({ profile, onDone }: ProfileEditFormProp
         type="submit"
         variant="primary"
         size="lg"
-        className="w-full"
+        className="w-full cursor-pointer"
         isLoading={updateMutation.isPending}
       >
         {t('submit')}

@@ -1,8 +1,9 @@
 'use client'
 
 import { useState, useEffect, useMemo } from 'react'
+import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ChevronDown, ArrowDownUp } from 'lucide-react'
+import { ArrowLeft, ChevronDown, ArrowDownUp } from 'lucide-react'
 import { useLocale, useTranslations } from 'next-intl'
 import dayjs from 'dayjs'
 import { Button } from '@/components/ui'
@@ -33,7 +34,7 @@ function BalanceBlock({ balance, isLoading }: { balance: number | null; isLoadin
   const formatted = isLoading || balance === null ? '—' : balance.toLocaleString(locale)
 
   return (
-    <section className="px-1">
+    <section className="px-1 md:bg-card md:rounded-card md:p-6 md:border md:border-tag-bg/60 md:shadow-sm">
       <h2 className="text-sm font-medium text-tag-text">{t('balanceLabel')}</h2>
       <p className="mt-1 flex items-baseline gap-1.5">
         <span className="text-4xl font-bold tracking-tight text-foreground tabular-nums">{formatted}</span>
@@ -50,11 +51,11 @@ function EarnSection() {
   const [open, setOpen] = useState(false)
 
   return (
-    <section className="rounded-card bg-card">
+    <section className="rounded-card bg-card md:border md:border-tag-bg/60 md:shadow-sm">
       <button
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full min-h-[52px] items-center justify-between px-4 text-left"
+        className="flex w-full min-h-[52px] items-center justify-between px-4 md:px-6 text-left cursor-pointer"
       >
         <span className="text-sm font-semibold text-foreground">{t('howToEarnTitle')}</span>
         <ChevronDown
@@ -64,7 +65,7 @@ function EarnSection() {
       </button>
 
       {open && (
-        <ul className="border-t border-tag-bg px-4 py-1">
+        <ul className="border-t border-tag-bg px-4 md:px-6 py-1">
           {methods.map((method) => (
             <li key={method.title} className="py-3 [&+&]:border-t [&+&]:border-tag-bg">
               <p className="text-sm font-semibold text-foreground">{method.title}</p>
@@ -172,8 +173,8 @@ function LogSection({ enabled }: { enabled: boolean }) {
               type="button"
               aria-pressed={filter === opt.value}
               onClick={() => handleFilterChange(opt.value)}
-              className={`min-h-[36px] rounded-full px-3.5 text-sm font-medium transition-colors ${
-                filter === opt.value ? 'bg-foreground text-background' : 'bg-card text-tag-text'
+              className={`min-h-[36px] rounded-full px-3.5 text-sm font-medium transition-colors cursor-pointer ${
+                filter === opt.value ? 'bg-foreground text-background' : 'bg-card text-tag-text md:border md:border-tag-bg/60'
               }`}
             >
               {t(opt.labelKey)}
@@ -183,14 +184,14 @@ function LogSection({ enabled }: { enabled: boolean }) {
         <button
           type="button"
           onClick={() => setSort((s) => (s === 'desc' ? 'asc' : 'desc'))}
-          className="inline-flex min-h-[36px] items-center gap-1 px-2 text-sm text-tag-text"
+          className="inline-flex min-h-[36px] items-center gap-1 px-2 text-sm text-tag-text hover:text-foreground transition-colors cursor-pointer"
         >
           <ArrowDownUp size={14} />
           {sort === 'desc' ? t('sortLatest') : t('sortOldest')}
         </button>
       </div>
 
-      <div className="rounded-card bg-card px-4">
+      <div className="rounded-card bg-card px-4 md:px-6 md:border md:border-tag-bg/60 md:shadow-sm">
         {isLoading ? (
           <p className="py-10 text-center text-sm text-tag-text">{tCommon('loading')}</p>
         ) : filteredItems.length > 0 ? (
@@ -229,6 +230,7 @@ function LogSection({ enabled }: { enabled: boolean }) {
 // ── MileagePage ────────────────────────────────────────────
 export default function MileagePage() {
   const tCommon = useTranslations('common')
+  const tNav = useTranslations('nav.titles')
   const router = useRouter()
   const { isLoggedIn, isInitialized } = useRequireAuth()
   const enabled = isLoggedIn && isInitialized
@@ -250,8 +252,18 @@ export default function MileagePage() {
   }
 
   return (
-    <div className="min-h-screen bg-background">
-      <div className="px-4 pt-6 pb-24 flex flex-col gap-6">
+    <div className="min-h-screen lg:min-h-0 bg-background">
+      <div className="px-4 pt-6 pb-24 flex flex-col gap-6 md:max-w-[760px] md:mx-auto md:px-6 lg:py-8 lg:pb-12">
+        <div className="hidden lg:flex items-center gap-2">
+          <Link
+            href="/mypage"
+            className="inline-flex h-10 w-10 -ml-2 items-center justify-center rounded-full text-foreground hover:bg-card transition-colors"
+            aria-label={tCommon('back')}
+          >
+            <ArrowLeft size={20} />
+          </Link>
+          <h1 className="text-2xl font-bold text-foreground">{tNav('mileage')}</h1>
+        </div>
         <BalanceBlock
           balance={balanceData?.mileage ?? null}
           isLoading={balanceLoading}

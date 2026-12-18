@@ -29,26 +29,30 @@ export default function MyReviewList() {
 
   if (isLoading) {
     return (
-      <p className="py-8 text-center text-sm text-tag-text">{t('loading')}</p>
+      <div className="px-4 py-5 lg:p-0">
+        <p className="py-8 text-center text-sm text-tag-text lg:bg-card lg:rounded-card lg:border lg:border-tag-bg/60 lg:py-16">{t('loading')}</p>
+      </div>
     )
   }
 
   if (reviews.length === 0) {
     return (
-      <p className="py-8 text-center text-sm text-tag-text">{t('empty')}</p>
+      <div className="px-4 py-5 lg:p-0">
+        <p className="py-8 text-center text-sm text-tag-text lg:bg-card lg:rounded-card lg:border lg:border-tag-bg/60 lg:py-16">{t('empty')}</p>
+      </div>
     )
   }
 
   return (
-    <div className="relative px-4 py-5">
+    <div className="relative px-4 py-5 lg:p-0">
       {/* 정렬 탭 */}
       <div className="flex gap-2 mb-4">
         {(['latest', 'recommended'] as const).map((s) => (
           <button
             key={s}
             onClick={() => { setSort(s); setPage(0) }}
-            className={`px-3 py-1.5 text-sm font-medium rounded-full transition-colors ${
-              sort === s ? 'bg-primary text-white' : 'bg-tag-bg text-tag-text'
+            className={`px-3 py-1.5 text-sm font-medium rounded-full transition-colors cursor-pointer ${
+              sort === s ? 'bg-primary text-white' : 'bg-tag-bg text-tag-text lg:hover:bg-tag-bg/80'
             }`}
           >
             {s === 'latest' ? tReview('sort.latest') : tReview('sort.likes')}
@@ -57,22 +61,25 @@ export default function MyReviewList() {
       </div>
 
       {/* 카드 목록 (게더링 제목 칩 포함) */}
-      {reviews.map((review) => (
-        <ReviewCard
-          key={review.reviewId}
-          review={review}
-          isLoggedIn={isLoggedIn}
-          showGatheringTitle
-          onToast={showToast}
-          onDeleted={() => setDeletedIds((prev) => new Set([...prev, review.reviewId]))}
-        />
-      ))}
+      <div className="lg:grid lg:grid-cols-2 lg:gap-4 lg:items-stretch">
+        {reviews.map((review) => (
+          <ReviewCard
+            key={review.reviewId}
+            review={review}
+            isLoggedIn={isLoggedIn}
+            showGatheringTitle
+            className="mb-3.5 lg:mb-0 lg:h-full"
+            onToast={showToast}
+            onDeleted={() => setDeletedIds((prev) => new Set([...prev, review.reviewId]))}
+          />
+        ))}
+      </div>
 
       {/* 페이지네이션 */}
       {totalPages > 1 && page < totalPages - 1 && (
         <button
           onClick={() => setPage((p) => p + 1)}
-          className="w-full py-3 text-sm font-medium text-tag-text border border-tag-bg rounded-card"
+          className="w-full py-3 text-sm font-medium text-tag-text border border-tag-bg rounded-card lg:mt-4 lg:bg-card lg:hover:bg-tag-bg/40 transition-colors cursor-pointer"
         >
           {t('more')}
         </button>
