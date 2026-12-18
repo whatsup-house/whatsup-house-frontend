@@ -177,7 +177,7 @@ export default function HomeCalendarSection() {
     <section className="hidden lg:block max-w-[1280px] mx-auto px-8 pt-8 pb-4">
       {/* 상단 섹션 헤더 */}
       <div className="flex items-center justify-between gap-4">
-        <div>
+        <div className="min-w-0">
           <div className="flex items-center gap-2.5">
             <div className="w-1 h-6 rounded-full bg-primary shrink-0" />
             <h2 className="text-xl font-bold text-foreground">{t('title')}</h2>
@@ -272,7 +272,7 @@ export default function HomeCalendarSection() {
           </div>
 
           {/* 캘린더 하단 범례 및 오늘 이동 */}
-          <div className="mt-5 pt-4 border-t border-tag-bg/60 flex items-center justify-between gap-3 text-xs text-tag-text">
+          <div className="mt-5 pt-4 border-t border-tag-bg/60 flex flex-wrap items-center justify-between gap-3 text-xs text-tag-text">
             <div className="flex items-center gap-4">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-calendar-dot" />
@@ -299,7 +299,7 @@ export default function HomeCalendarSection() {
         <div className="col-span-6 bg-card rounded-card border border-tag-bg/60 p-6 shadow-sm flex flex-col">
           {/* 선택 날짜 상단 바 */}
           <div className="flex items-center justify-between gap-3 pb-4 border-b border-tag-bg/60">
-            <div className="flex items-center gap-2 text-foreground">
+            <div className="flex items-center gap-2 text-foreground min-w-0">
               <CalendarDays size={18} className="text-primary shrink-0" />
               <span className="text-base font-bold">
                 {t('selectedDateTitle', { date: formattedSelectedDate })}

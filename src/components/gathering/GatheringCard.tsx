@@ -40,7 +40,7 @@ export default function GatheringCard({ gathering, session }: GatheringCardProps
               alt={title}
               className="object-cover"
               style={thumbnailPosition ? { objectPosition: thumbnailPosition } : undefined}
-              sizes="(min-width: 1280px) 400px, (min-width: 768px) 45vw, 100vw"
+              sizes="(min-width: 1280px) 400px, (min-width: 1024px) 62vw, (min-width: 768px) 48vw, 100vw"
             />
           ) : (
             <div className="w-full h-full bg-tag-bg" />

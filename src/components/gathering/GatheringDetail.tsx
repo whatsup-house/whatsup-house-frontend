@@ -185,7 +185,7 @@ export default function GatheringDetail({
                   src={activePhoto}
                   alt={`${title} ${activeIndex + 1}`}
                   className="object-cover"
-                  sizes="(min-width: 1024px) 760px, 100vw"
+                  sizes="(min-width: 1200px) 730px, (min-width: 1024px) 60vw, 100vw"
                   onError={() => markBroken(activePhoto)}
                 />
               )}
@@ -285,13 +285,13 @@ export default function GatheringDetail({
       <aside className="px-4 pt-5 lg:col-start-2 lg:row-start-1 lg:row-span-2 lg:sticky lg:top-24 lg:rounded-card lg:bg-card lg:p-6 lg:border lg:border-tag-bg/60 lg:shadow-sm lg:max-h-[calc(100dvh-7rem)] lg:overflow-y-auto">
         {/* 데스크탑 상단 행: 호스트 배지 + 공유 버튼 */}
         <div className="hidden lg:flex items-center justify-between gap-2">
-          <span className="bg-primary-light text-primary text-xs font-semibold px-3 py-1 rounded-full">
+          <span className="bg-primary-light text-primary text-xs font-semibold px-3 py-1 rounded-full whitespace-nowrap">
             {t('hostedBy')}
           </span>
           <button
             type="button"
             onClick={handleShare}
-            className="inline-flex items-center gap-1.5 rounded-full border border-tag-bg px-3 py-1.5 text-xs font-medium text-tag-text hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-tag-bg px-3 py-1.5 text-xs font-medium text-tag-text whitespace-nowrap hover:border-foreground/30 hover:text-foreground transition-colors cursor-pointer"
             aria-label={t('share')}
           >
             <Share2 size={14} />
@@ -327,7 +327,7 @@ export default function GatheringDetail({
           {session ? (
             <Card className="border border-tag-bg/50 overflow-hidden lg:shadow-none lg:bg-background/50">
               <div className="p-4">
-                <div className="flex items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
                   <p className="text-sm font-semibold text-foreground">
                     {formatLocalizedShortDate(session.eventDate, locale)} {formatTimeRange(session.startTime, session.endTime)}
                   </p>

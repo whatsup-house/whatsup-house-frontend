@@ -1,4 +1,5 @@
 import type { Page } from '@playwright/test'
+import dayjs from 'dayjs'
 import type {
   AdminHeroCarouselSlide,
   AdminHomeReview,
@@ -37,9 +38,52 @@ export const MOCK_ADMIN_HOME_REVIEWS: AdminHomeReview[] = [
 // DB seed의 gatherings 테이블 UUID
 export const MOCK_GATHERING_ID = 'c2000000-0000-0000-0000-000000000001'
 export const MOCK_CLOSED_GATHERING_ID = 'c2000000-0000-0000-0000-000000000002'
-export const MOCK_OPEN_DATE = '2026-08-14'
-export const MOCK_CLOSED_DATE = '2026-08-17'
-export const MOCK_CONFIRMED_DATE = '2026-08-18'
+export const MOCK_OPEN_SESSION_ID = 's2000000-0000-0000-0000-000000000001'
+export const MOCK_CLOSED_SESSION_ID = 's2000000-0000-0000-0000-000000000002'
+// 달력 현재 월에 점(dot)이 찍히고 다가오는 회차로 인식되도록 오늘 기준 날짜를 사용한다.
+export const MOCK_OPEN_DATE = dayjs().date() < dayjs().daysInMonth()
+  ? dayjs().add(1, 'day').format('YYYY-MM-DD')
+  : dayjs().format('YYYY-MM-DD')
+export const MOCK_CLOSED_DATE = dayjs().add(10, 'day').format('YYYY-MM-DD')
+export const MOCK_CONFIRMED_DATE = dayjs().add(14, 'day').format('YYYY-MM-DD')
+
+export const mockOpenSession = {
+  id: MOCK_OPEN_SESSION_ID,
+  eventDate: MOCK_OPEN_DATE,
+  startTime: '19:30:00',
+  endTime: '21:30:00',
+  location: {
+    id: 'a2000000-0000-0000-0000-000000000001',
+    name: '팜팜발리',
+    address: '서울 마포구 와우산로 21길 20',
+    naverMapUrl: null,
+    kakaoMapUrl: null,
+  },
+  maxAttendees: 16,
+  price: 20000,
+  applyDeadlineAt: null,
+  status: 'OPEN' as const,
+  confirmedCount: 5,
+}
+
+export const mockClosedSession = {
+  id: MOCK_CLOSED_SESSION_ID,
+  eventDate: MOCK_CLOSED_DATE,
+  startTime: '15:00:00',
+  endTime: '17:30:00',
+  location: {
+    id: 'a2000000-0000-0000-0000-000000000002',
+    name: '서울대입구역',
+    address: '서울 관악구 봉천로 559',
+    naverMapUrl: null,
+    kakaoMapUrl: null,
+  },
+  maxAttendees: 20,
+  price: 15000,
+  applyDeadlineAt: null,
+  status: 'CLOSED' as const,
+  confirmedCount: 20,
+}
 
 export const mockGathering = {
   id: MOCK_GATHERING_ID,
@@ -49,9 +93,14 @@ export const mockGathering = {
   startTime: '19:30:00',
   endTime: '21:30:00',
   price: 20000,
+  basePrice: 20000,
   maxAttendees: 16,
   status: 'OPEN',
+  gatheringType: 'REGULAR' as const,
+  tags: ['소셜', '대화'],
+  createdAt: '2026-05-01T10:00:00',
   thumbnailUrl: '/home/home-2.png',
+  imageUrls: ['/home/home-2.png', '/home/home-3.png'],
   location: { id: 'a2000000-0000-0000-0000-000000000001', name: '팜팜발리' },
   locationAddress: '서울 마포구 와우산로 21길 20',
   howToRun: ['자기소개', '미션', '네트워킹'],
@@ -59,6 +108,7 @@ export const mockGathering = {
   mileageReward: 500,
   averageRating: 4.5,
   reviewCount: 8,
+  sessions: [mockOpenSession],
 }
 
 // 게더링 입금 계좌 (KAN-391). 없으면 유저 화면은 폴백 계좌(우리은행 1002-157-849052)를 쓴다.
@@ -77,10 +127,15 @@ export const mockClosedGathering = {
   startTime: '15:00:00',
   endTime: '17:30:00',
   price: 15000,
+  basePrice: 15000,
   maxAttendees: 20,
+  tags: ['소셜', '취미'],
+  createdAt: '2026-05-02T10:00:00',
   thumbnailUrl: '/home/home-3.png',
+  imageUrls: ['/home/home-3.png'],
   location: { id: 'a2000000-0000-0000-0000-000000000002', name: '서울대입구역' },
   locationAddress: '서울 관악구 봉천로 559',
+  sessions: [mockClosedSession],
 }
 
 // DB seed의 users 테이블 — user1 (일반 유저)
@@ -515,14 +570,27 @@ export async function mockGatheringApis(page: Page) {
   await page.route('**/api/gatherings', (route) =>
     route.fulfill({ json: apiRes([mockGathering, mockClosedGathering]) })
   )
+  await page.route('**/api/gatherings?*', (route) => {
+    const status = new URL(route.request().url()).searchParams.get('status')
+    if (status === 'DONE') {
+      return route.fulfill({ json: apiRes([]) })
+    }
+    return route.fulfill({ json: apiRes([mockGathering, mockClosedGathering]) })
+  })
   await page.route(`**/api/gatherings/${MOCK_GATHERING_ID}/form`, (route) =>
     route.fulfill({ json: apiRes(mockGatheringForm) })
+  )
+  await page.route(`**/api/gatherings/${MOCK_GATHERING_ID}/reviews**`, (route) =>
+    route.fulfill({ json: apiRes(mockAllReviewsPage) })
   )
   await page.route(`**/api/gatherings/${MOCK_GATHERING_ID}`, (route) =>
     route.fulfill({ json: apiRes(mockGathering) })
   )
   await page.route(`**/api/gatherings/${MOCK_CLOSED_GATHERING_ID}`, (route) =>
     route.fulfill({ json: apiRes(mockClosedGathering) })
+  )
+  await page.route('**/api/dining/regions', (route) =>
+    route.fulfill({ json: apiRes(['성수', '을지로', '강남', '홍대']) })
   )
 }
 

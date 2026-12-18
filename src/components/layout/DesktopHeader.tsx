@@ -91,8 +91,8 @@ export default function DesktopHeader() {
 
   return (
     <header className="sticky top-0 z-40 hidden lg:block shrink-0 bg-card/90 backdrop-blur-md border-b border-tag-bg">
-      <div className="max-w-[1280px] mx-auto flex h-16 items-center justify-between gap-3 xl:gap-6 px-4 xl:px-8">
-        <Link href="/" className="flex items-center gap-2.5 shrink-0">
+      <div className="max-w-[1280px] mx-auto flex h-16 items-center justify-between gap-2 xl:gap-6 px-4 xl:px-8">
+        <Link href="/" className="flex items-center gap-2 xl:gap-2.5 shrink-0">
           <Image
             src="/assets/whatsup-logo.png"
             alt=""
@@ -100,7 +100,7 @@ export default function DesktopHeader() {
             height={36}
             className="size-9 shrink-0 rounded-full object-cover"
           />
-          <span className="font-brand-kr text-lg font-bold text-foreground whitespace-nowrap">
+          <span className="font-brand-kr text-base xl:text-lg font-bold text-foreground whitespace-nowrap">
             {tCommon('brand')}
           </span>
         </Link>
@@ -125,7 +125,7 @@ export default function DesktopHeader() {
                       }
                     : undefined
                 }
-                className={`inline-flex items-center gap-1.5 rounded-full px-2.5 xl:px-3.5 py-1.5 text-sm whitespace-nowrap transition-colors ${
+                className={`inline-flex items-center gap-1.5 rounded-full px-2 xl:px-3.5 py-1.5 text-[13px] xl:text-sm whitespace-nowrap transition-colors ${
                   isActive
                     ? 'bg-primary-light/70 font-bold text-primary'
                     : 'font-medium text-tag-text hover:bg-tag-bg/60 hover:text-foreground'
@@ -170,7 +170,7 @@ export default function DesktopHeader() {
                   animalType={profile?.animalType}
                   alt={t('profileAlt')}
                 />
-                <span className="max-w-[96px] xl:max-w-[120px] truncate">{displayNickname}</span>
+                <span className="max-w-[76px] xl:max-w-[120px] truncate">{displayNickname}</span>
               </Link>
             </div>
           ) : isInitialized ? (
